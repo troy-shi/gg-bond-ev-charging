@@ -467,3 +467,11 @@ data/processed/              processed CSVs + qa_report.json + snapshot_metadata
 docs/M2_report.md            this report
 sketches/                    sketches for the storyboard, intro, and Q1–Q7 (PNG)
 ```
+
+## 8. AI-use statement
+
+Each team member reports their own AI use below: the tool, what it was used for, and how the output was checked. A member who used no AI writes "No AI used."
+
+- **Zhangzhuoyue Shi** (data pipeline; report §0–§2, §3.7, §4–§8; storyboard, intro and Q7 sketches): `<to be completed by Zhangzhuoyue>`
+- **Zihang Yu** (Q1–Q3 sketches; report §3.1–§3.3): `<to be completed by Zihang>`
+- **Yaxi Wang** (Q4–Q6 sketches; report §3.4–§3.6): `<to be completed by Yaxi>`

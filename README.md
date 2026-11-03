@@ -61,3 +61,11 @@ Filters: `fuel_type_code = ELEC`, `access_code = public`, `status_code = E` (ava
 | `q7_sensitivity.csv` | Q7 cutoff setting | Q7 |
 
 Column definitions and data-handling decisions are in §1 of the [M2 report](docs/M2_report.md).
+
+## AI-use statement
+
+Each team member reports their own AI use below: the tool, what it was used for, and how the output was checked. A member who used no AI writes "No AI used."
+
+- **Zhangzhuoyue Shi** (data pipeline; report §0–§2, §3.7, §4–§8; storyboard, intro and Q7 sketches): `<to be completed by Zhangzhuoyue>`
+- **Zihang Yu** (Q1–Q3 sketches; report §3.1–§3.3): `<to be completed by Zihang>`
+- **Yaxi Wang** (Q4–Q6 sketches; report §3.4–§3.6): `<to be completed by Yaxi>`
