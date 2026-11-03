@@ -10,8 +10,11 @@ CS-GY 6313 Information Visualization | Fall 2026 | **Team 9: GG BOND**
 | Yaxi Wang | yw10340 | [Wyxx0305](https://github.com/Wyxx0305) |
 
 **GitHub repository:** https://github.com/troy-shi/gg-bond-ev-charging (private; shared with `ctsilva` and `kimryan0416`)
+
 **Data access and run instructions:** see the repository `README.md`.
+
 **AI use:** each member's AI use is described in [§8](#8-ai-use-statement); sketches made with AI assistance carry a note below the image.
+
 **Section owners:** each section names the member responsible for it, and each member drew three sketches (Zhangzhuoyue Shi: storyboard, intro, Q7; Zihang Yu: Q1–Q3; Yaxi Wang: Q4–Q6). First drafts of the shared sections (§0–§2, §4–§7) were prepared by Zhangzhuoyue Shi with AI assistance (see §8); the named owner is responsible for reviewing and maintaining the section.
 
 ---
