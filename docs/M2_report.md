@@ -122,9 +122,9 @@ The article is a single scroll. Each step answers one question and sets up the n
 
 ★ = one of the three essential coordinated interactions.
 
-> **[Insert storyboard sketch here: `sketches/storyboard.png`]**
+![Storyboard sketch: eight steps from Intro to Q7 with transitions](../sketches/storyboard.png)
 
-> **[Insert intro explainer sketch here: `sketches/intro.png`]** (station vs. port vs. charging level vs. connector, as four labeled cards)
+![Intro explainer sketch: station, port, charging level, connector](../sketches/intro.png)
 
 ---
 
@@ -165,7 +165,7 @@ Sample, `state_summary.csv` (top 5 and bottom 3 by total ports):
 | Hover | County/state name, stations, L1/L2/DC fast ports, completeness |
 | Note | "Source: AFDC snapshot 2026-10-30. Circle area = ports." |
 
-> **[Insert sketch Q1 here: `sketches/q1.jpg`]**
+![Q1 sketch: county port map and aligned state bars](../sketches/q1.png)
 
 ### 3.2 Q2. Population-adjusted supply ★
 
@@ -200,7 +200,7 @@ Distribution of `ports_per_100k` (eligible counties): 0 → 795; (0, 10] → 166
 | Linking | Click a county in either view → highlighted in both (thick outline / enlarged dot) + **detail box**: name, ports, population, rate, rank by count, rank by rate, Δ rank |
 | Note (always visible) | "Ports per 100,000 residents measures supply relative to residents, not highway travel demand. Rates in small counties can change greatly when a single station is added." |
 
-> **[Insert sketch Q2 here: `sketches/q2.jpg`]**
+![Q2 sketch: linked choropleth and ranked dot plot with count/rate toggle](../sketches/q2.png)
 
 ### 3.3 Q3. Recorded opening dates of current stations (**revised, see C1**)
 
@@ -236,7 +236,7 @@ Distribution of `ports_per_100k` (eligible counties): 0 → 795; (0, 10] → 166
 | Note **under the chart, always visible** | "This chart groups stations in the current snapshot by their recorded opening year. Closed stations are absent. Some dates are approximate or reflect when a station first appeared in the database; 8,629 stations share just two dates. These counts do not reconstruct the full history of charging supply." |
 | Interaction | Hover only (exact count, share, bulk-date count) |
 
-> **[Insert sketch Q3 here: `sketches/q3.jpg`]**
+![Q3 sketch: opening-year bars with bulk-date segments and permanent note](../sketches/q3.png)
 
 ### 3.4 Q4. Charging-level mix
 
@@ -272,7 +272,7 @@ Early observation: a high DC fast **share** does not mean high DC fast **supply*
 | Hover | Absolute ports by level, total, population |
 | Missing | Undefined share → gray "n/a" row (none at state level in this snapshot, but the style is defined) |
 
-> **[Insert sketch Q4 here: `sketches/q4.jpg`]**
+![Q4 sketch: 100% level-share bars and aligned DC fast rate dot plot](../sketches/q4.png)
 
 ### 3.5 Q5. Networks and connectors ★
 
@@ -318,7 +318,7 @@ Nationally there are 98 networks (median 32 per state). ChargePoint operates 58.
 | Hover | e.g. "J1772: 77 of 413 stations (18.6%)". Numerator and denominator always shown |
 | Notes | "A station can list several connectors, so rows can sum to more than 100%. Listed connectors describe stations, not individual ports, and do not guarantee access for every vehicle." + "Stations with no connector listed: n" |
 
-> **[Insert sketch Q5 here: `sketches/q5.jpg`]**
+![Q5 sketch: state dropdown, network bars and connector heatmap](../sketches/q5.png)
 
 ### 3.6 Q6. Income and rural-urban context
 
@@ -359,7 +359,7 @@ Excluded: De Baca County, NM (income not published by ACS) and Solano County, CA
 | Hover | County, state, RUCC code + description, population, ports, income ± MOE |
 | Note | Per-capita note from §1.5 + "Association only; income or rurality does not imply cause. Small income differences are within the ACS margin of error." |
 
-> **[Insert sketch Q6 here: `sketches/q6.jpg`]**
+![Q6 sketch: income vs. ports per 100k scatterplots, metro and nonmetro](../sketches/q6.png)
 
 ### 3.7 Q7. Counties for closer review ★ (**cutoffs revised, see C2/C3**)
 
@@ -426,7 +426,7 @@ Observations:
 | Linking | Click a map county ↔ the table row highlights and scrolls; the sliders update map, table, and counter |
 | Caption (always visible) | "These counties meet the selected screening criteria and may merit closer review. This does not prove a charging shortage. Travel demand, EV ownership, neighboring chargers, operating conditions, and uncertainty in the estimates are not fully represented." |
 
-> **[Insert sketch Q7 here: `sketches/q7.png`]**
+![Q7 sketch: threshold sliders, screening map and table](../sketches/q7.png)
 
 ---
 
@@ -455,7 +455,7 @@ All other views use hover tooltips only.
 - Export `county_summary` joined with simplified 1:20m county geometry as TopoJSON for D3.
 - Build Q2, Q5, and Q7 (the interactive views) first, then the four static views.
 - Write the intro section and the transitions from the storyboard.
-- Task split: `<fill in who owns which questions>`.
+- Task split: each member implements the views they sketched. Zhangzhuoyue Shi: intro and Q7 (sliders + map + table); Zihang Yu: Q2 (linked map + dot plot), Q1, Q3; Yaxi Wang: Q5 (dropdown + bars + heatmap), Q4, Q6.
 
 ## 7. Repository contents
 
@@ -465,5 +465,5 @@ scripts/01_build_tables.py   cleaning, spatial join, all processed tables, QA re
 scripts/02_make_samples.py   sample tables and numbers used in this report
 data/processed/              processed CSVs + qa_report.json + snapshot_metadata.json
 docs/M2_report.md            this report
-sketches/                    hand-drawn sketches (photos/scans)
+sketches/                    sketches for the storyboard, intro, and Q1–Q7 (PNG)
 ```

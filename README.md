@@ -20,7 +20,7 @@ scripts/sketch_render/       local renderer that exports those layouts to PNG
 data/raw/                     raw downloads (git-ignored; recreate with 00_download.sh)
 data/processed/               processed CSVs, qa_report.json, snapshot_metadata.json
 docs/                         milestone reports and generated sample tables
-sketches/                     hand-drawn sketches (photos/scans)
+sketches/                     sketches for the storyboard, intro, and Q1–Q7 (PNG)
 ```
 
 ## How to run

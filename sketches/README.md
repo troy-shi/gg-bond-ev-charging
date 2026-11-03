@@ -1,8 +1,8 @@
 # Sketches
 
-Put the team's hand-drawn sketches here (photos or scans, `.jpg`/`.png`), named so the report links resolve:
+Put the team's sketches here as `.png` (convert photos or scans to PNG), named so the report links resolve:
 
-`storyboard.jpg`, `q1.jpg`, `q2.jpg`, `q3.jpg`, `q4.jpg`, `q5.jpg`, `q6.jpg`, `q7.jpg`
+`storyboard.png`, `intro.png`, `q1.png`, `q2.png`, `q3.png`, `q4.png`, `q5.png`, `q6.png`, `q7.png`
 
 Each sketch follows the "Sketch: views and encodings" table for its question in `docs/M2_report.md`. Before scanning, check that each one shows:
 
