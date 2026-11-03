@@ -23,11 +23,11 @@ The table below lists every change to the questions, designs, and data handling 
 | C1 | **Q3 question** | "How has public charging grown since 2015, and where has DC fast capacity expanded fastest?" Cumulative line chart by level + year-slider map. | **"Among stations present in our snapshot, how many have recorded opening dates in each year since 2015?"** Annual bar chart of station counts, with a permanent on-chart note. | Feedback point 1. The snapshot excludes closed stations, and `open_date` is approximate. We also found that **8.0% of all stations share one opening date (2021-01-27)** and 2.3% share another (2020-06-12). These look like bulk database loads (§1.3). Today's port counts cannot be assigned to past years. |
 | C2 | **Q7 framing** | "Potential supply gaps." | **"Counties for closer review."** The rule, actual cutoff values, sensitivity counts, and a permanent caption sit next to the map and table. | Feedback point 2. A screen identifies places to look at; it does not prove a shortage. |
 | C3 | **Q7 default cutoffs** | Total and DC fast rates at or below the 25th percentile; sliders from 10th to 50th. | Defaults are **30th percentile (total rate) and 40th percentile (DC fast rate)**. Rate sliders run from **25th to 60th**. Income is unchanged (50th; 25th–75th). | Data finding: **25.3%** of counties have zero recorded ports and **39.0%** have zero DC fast ports. Every rate percentile below those shares gives a cutoff of exactly 0. Under the old defaults, all 526 selected counties had no stations at all, and the 10th–25th part of the slider did nothing (§3.7). |
-| C4 | **Essential interactions** | Interaction in every view (toggle, linked maps, year slider, level filter, …). | **Three coordinated interactions only:** Q2 linked map ↔ dot plot, Q5 state dropdown, Q7 threshold sliders. Q1, Q3, Q4, and Q6 use hover only. | Feedback point 3. Keeps the scope feasible for three people. |
+| C4 | **Essential interactions** | Interaction in every view (toggle, linked maps, year slider, level filter, …). | **Three core coordinated interactions:** Q2 linked map ↔ dot plot, Q5 state dropdown, Q7 threshold sliders. **Two secondary interactions** were added in the final M2 sketches: Q4 metric switch + state selection, and Q6 brushing + county-type filter. Q1 and Q3 use hover only. | Feedback point 3. The three core views carry the main comparisons and are built first in M3. The Q4 and Q6 additions widen the scope, so they are built after the core views and can fall back to hover-only versions if time runs short (§6). |
 | C5 | **Q1** | Station/port toggle on the map. | Port-count map plus two aligned state bar charts (stations, ports). No toggle. | Showing both measures side by side makes "many locations vs. many ports" visible without any interaction. |
-| C6 | **Q4** | Stacked bars + linked DC fast map. | Stacked 100% share bars + aligned DC fast rate dot plot, in the same state order. No map. | Saves a map, and a shared row order supports direct comparison. |
-| C7 | **Q5** | Heatmap with state **and charging-level** filters; claimed to show "where NACS has spread". | State dropdown only. We dropped the level filter and the NACS-spread claim. | `ev_connector_types` lists connectors per **station**, not per port or per level, and has no history. It cannot support a level filter or an adoption timeline. |
-| C8 | **Q6** | One scatterplot with a total/DC fast toggle; color for rural/urban. | Two side-by-side scatterplots (total, DC fast) with shared axes. Metro/nonmetro shown with **color and shape**. | Removes a toggle, allows direct comparison, and does not rely on color alone. |
+| C6 | **Q4** | Stacked bars + linked DC fast map. | **State map** colored by DC fast ports per 100,000 residents, with a **metric switch** to Level 2 share, and a **selected-state detail panel** (DC fast rate, stations, ports, population, charging-level mix). This replaces the stacked-bar + dot-plot design in our earlier M2 draft. | The map shows the geographic pattern, and the detail panel keeps absolute counts and the level mix next to the rate, so a high share is not mistaken for high supply. |
+| C7 | **Q5** | Heatmap with state **and charging-level** filters; claimed to show "where NACS has spread". | State dropdown only, with the **top 10 networks plus "All other networks"**. We dropped the level filter and the NACS-spread claim. | `ev_connector_types` lists connectors per **station**, not per port or per level, and has no history. It cannot support a level filter or an adoption timeline. |
+| C8 | **Q6** | One scatterplot with a total/DC fast toggle; color for rural/urban. | Two side-by-side scatterplots (total, DC fast) with shared axes. Metro/nonmetro shown with **color and shape**. **Brushing** either plot highlights the same counties in both plots and on a **linked county map**, with a **county-type filter** and a **selection summary**. | Removes a toggle and allows direct comparison without relying on color alone. Brushing lets readers see where a band of income and supply sits geographically. |
 | C9 | **Port-count missingness** | "Missing counts stay distinct from verified zeros." | AFDC writes zero ports at a level as a **blank**. A blank level is recoded to 0 when the station reports ports at another level. A station with **all three** levels blank is "incomplete" (1 station). | Data finding: the file contains no explicit zeros, and 83,665 of 83,666 stations report at least one level (§1.3). |
 | C10 | **ACS source** | Census Data API. | ACS **table-based Summary File** (same tables and estimates). | The Census API now requires a key. The summary file is keyless and reproducible. |
 | C11 | **Storyline** | Implicit. | Explicit storyboard (§2) with a short introduction that defines station / port / level / connector. | Recommended design direction: "Keep one storyline." |
@@ -116,11 +116,11 @@ The article is a single scroll. Each step answers one question and sets up the n
 | Q2 | Linked choropleth + ranked dot plot ★ | Rankings reshuffle; small counties jump | "When did these stations appear?" |
 | Q3 | Opening-year bars | Most stations in today's data are recent, with caveats | "Not all chargers are equal. How fast, and which plug?" |
 | Q4 | State map (DC fast/100k or Level 2 share) + selected-state panel | DC fast supply per resident varies more than five-fold (LA 9.1 vs. VT 52.1) | "Who runs them, and which cars can plug in?" |
-| Q5 | Network bars + connector heatmap ★ | A few networks dominate; plug standards differ by network | "Does supply follow income or rurality?" |
-| Q6 | Two scatterplots with shared axes; brushing highlights counties on a map | Weak positive association; nonmetro counties lower | "Which counties combine all three conditions?" |
+| Q5 | State dropdown → top-10 network bars + connector heatmap ★ | A few networks dominate; plug standards differ by network | "Does supply follow income or rurality?" |
+| Q6 | Two scatterplots with shared axes; brushing + county-type filter → linked county map and selection summary | Weak positive association; nonmetro counties lower | "Which counties combine all three conditions?" |
 | Q7 | Sliders → summary + map + table ★ | An adjustable shortlist, not a verdict | Conclusion |
 
-★ = one of the three essential coordinated interactions. Q4 (click a state) and Q6 (brush a scatterplot) add secondary interactions, shown with dashed red frames in the storyboard.
+★ = one of the three core coordinated interactions. Q4 (metric switch + state selection) and Q6 (brushing + county-type filter) add secondary interactions, shown with dashed red frames in the storyboard.
 
 ![Storyboard sketch: eight steps from Intro to Q7 with transitions](../sketches/storyboard.png)
 
@@ -264,7 +264,7 @@ Sample (four lowest DC fast rates, three large states, three highest):
 | CA | 69,630 | 284 | 49,688 | 19,658 | n/a | n/a | n/a | 39,287,377 | n/a |
 | VT | 1,360 | 16 | 1,007 | 337 | 0.012 | 0.740 | 0.248 | 647,106 | 52.1 |
 
-Early observation: a high DC fast **share** does not mean high DC fast **supply**. Louisiana has the highest share (49.6%) but the lowest rate (9.1 per 100k). This is why the two measures sit side by side.
+Early observation: a high DC fast **share** does not mean high DC fast **supply**. Louisiana has the highest share (49.6%) but the lowest rate (9.1 per 100k). This is why the Q4 detail panel shows the charging-level mix next to the DC fast rate, and the map can switch between the two measures.
 
 California's counts are recorded subtotals: one station has all three port-count fields missing. Following our incomplete-data rule, we do not display California's level shares or per-capita rate as complete estimates, and the map shows California in gray.
 
@@ -473,32 +473,47 @@ Observations:
 
 ---
 
-## 4. Essential interactions (feedback point 3)
+## 4. Interactions (feedback point 3)
+
+**Core coordinated interactions** (built first in M3):
 
 | # | Interaction | Views linked | Why it is essential |
 |---|---|---|---|
 | 1 | Count/rate toggle + county selection | Q2 map ↔ Q2 dot plot ↔ detail box | The core comparison of the project (count vs. per capita) |
-| 2 | State dropdown | Q5 network bars ↔ connector heatmap | 52 states × ~32 networks cannot be shown at once |
+| 2 | State dropdown | Q5 network bars ↔ connector heatmap | 52 areas × ~32 networks cannot be shown at once |
 | 3 | Threshold sliders + county selection | Q7 sliders → summary panel + map + table; map ↔ table | Shows that the shortlist depends on the cutoffs |
 
-Q4 (click a state to open its profile) and Q6 (brush a scatterplot to highlight counties on the map) add secondary interactions. Q1 and Q3 use hover tooltips only.
+**Secondary interactions** (added in the final Q4 and Q6 sketches; built after the core views):
+
+| # | Interaction | Views linked | Fallback if time runs short |
+|---|---|---|---|
+| 4 | Metric switch (DC fast ports/100k ↔ Level 2 share) + click a state | Q4 state map → selected-state detail panel | Map colored by DC fast ports/100k with hover only |
+| 5 | Brush a scatterplot + county-type filter (All / Metro / Nonmetro) | Q6 both scatterplots ↔ linked county map ↔ selection summary | Two static scatterplots with hover only |
+
+Q1 and Q3 use hover tooltips only.
+
+**Scope note.** The final sketches have five interactive views instead of the three in our earlier plan. This goes beyond the "two or three coordinated interactions" suggested in the feedback, so we order the work by priority: the three core interactions first, then the two secondary ones. The fallback column keeps every question answerable even if Q4 or Q6 ships without its interaction.
 
 ## 5. Design checks applied to every sketch
 
 | Check | How we meet it |
 |---|---|
-| Readable labels | Dot plot and table scroll with sticky axes/headers; heatmap shows top 10 networks + "other"; values printed in cells/segments |
-| Consistent scales | Q2 scale fixed per measure; Q4 share axis fixed 0–100%; Q5 heatmap fixed 0–100% across states; Q6 two panels share identical axes |
-| Missing data explicit | Separate legend entries for "no stations recorded" (0), "port counts incomplete", "not evaluated", "missing/invalid date"; excluded counts printed |
-| Not color-only | Q6 shape + color; Q7 fill + pattern; Q4 segment labels + fixed order; zero hatch on maps |
-| Units and sources | Every axis has units; every view shows "AFDC snapshot 2026-10-30; ACS 2020–2024" |
+| Readable labels | Q2 dot plot and Q7 table scroll with sticky axes/headers; Q5 shows the top 10 networks + "All other networks" with values printed in each cell; Q4 detail panel prints counts and shares as numbers |
+| Consistent scales | Q2 scale fixed per measure; Q4 map legend uses fixed bins for each metric (DC fast/100k: 0–10, >10–20, …, >50), so states stay comparable when the selection changes; Q5 heatmap fixed 0–100% across states; Q6 two panels share identical income and square-root rate axes, unchanged by brushing or filtering |
+| Missing data explicit | Separate styles for "no stations recorded" (0), "port counts incomplete" (Q1 hollow dashed circle, Q4 gray "Incomplete counts"), "not evaluated" (Q7), "missing/invalid date" (Q3), "n/a" vs. 0% (Q5), and "Excluded (2)" counties (Q6 map); excluded counts printed |
+| Not color-only | Q6 shape + color (circle = metro, triangle = nonmetro), repeated in the linked map legend; Q7 fill + dot marker; Q4 selected state outlined and named in the detail panel; zero hatch on maps; values printed in Q5 cells |
+| Units and sources | Every axis and legend has units; every view shows "AFDC snapshot 2026-10-30; ACS 2020–2024" |
 
 ## 6. Plan for Milestone 3 (Nov 16)
 
-- Export `county_summary` joined with simplified 1:20m county geometry as TopoJSON for D3.
-- Build Q2, Q5, and Q7 (the interactive views) first, then the four static views.
+- **Data for D3:** export `county_summary` joined with simplified 1:20m county geometry as TopoJSON (Q1, Q2, Q6 map, Q7), and `state_summary` with 1:20m state geometry (Q4).
+- **Build order:**
+  1. Core interactions: Q2 (toggle + linked map and dot plot), Q5 (dropdown + bars + heatmap), Q7 (sliders + summary + map + table).
+  2. Secondary interactions: Q4 (metric switch + state selection + detail panel) and Q6 (brushing + county-type filter + linked map + selection summary). Q6 needs one shared selection state for the two plots, the map and the summary.
+  3. Static views with hover: Q1 and Q3.
+- **Fallback:** if Q4 or Q6 is not stable by Nov 16, submit the hover-only version listed in §4 and finish the interaction for Milestone 4.
 - Write the intro section and the transitions from the storyboard.
-- Task split: each member implements the views they sketched. Zhangzhuoyue Shi: intro and Q7 (sliders + map + table); Zihang Yu: Q2 (linked map + dot plot), Q1, Q3; Yaxi Wang: Q5 (dropdown + bars + heatmap), Q4, Q6.
+- **Task split:** each member implements the views they sketched. Zhangzhuoyue Shi: intro and Q7; Zihang Yu: Q2, Q1, Q3; Yaxi Wang: Q5, Q4, Q6. Because Yaxi's three views are now all interactive, the team will review progress after the core views are done and rebalance Q4 or Q6 if needed.
 
 ## 7. Repository contents
 
