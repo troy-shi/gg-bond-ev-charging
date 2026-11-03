@@ -155,18 +155,19 @@ The article is a single scroll. Each step answers one question and sets up the n
 
 Sketch convention: every sketch shows the title, axis labels with units, the legend, the data source and snapshot date, the permanent notes, and the interactions marked in red.
 
-### 3.1 Q1. Geographic distribution
+### 3.1 Q1. Geographic Distribution
 
-*Section owner: Zihang Yu*
+**Research question.** Where are public charging stations and ports concentrated across states, and what local patterns appear within states?
 
-**Question (unchanged):** Where are public charging stations and ports concentrated across states, and what local patterns appear within states?
+**Data and transformations.** We use the shared `county_summary.csv` and `state_summary.csv` tables described in Section 1. The underlying AFDC snapshot is dated October 30, 2026 and covers available public electric charging stations in the 50 states and Washington, DC. A station represents a physical charging location, while a port represents capacity to charge one vehicle at a time. Comparing both measures allows us to distinguish the number of locations from the number of charging ports they provide.[^ai-q123]
 
-**Processed data:** `county_summary.csv` (unit: county) and `state_summary.csv` (unit: state).
-**Transformation:** station → county by point-in-polygon; sum ports by level; count distinct station IDs; carry a completeness flag.
+The shared pipeline assigns stations to counties using a spatial join, counts distinct station IDs, and sums ports across Level 1, Level 2, and DC fast charging. State measures are read from the shared state summary. County aggregates retain counties with no recorded stations, as well as flags for incomplete port counts. Under the team's cleaning rule, a blank level count is treated as zero when another level has a reported count; a station with all three level counts blank remains incomplete. Missing port information is therefore kept distinct from a verified zero.
 
-Sample, `state_summary.csv` (top 5 and bottom 3 by total ports):
+**Processed-data sample.** Table 1 shows the five states with the most recorded ports and the three with the fewest. These selected rows demonstrate the structure and range of the processed table; they are not a random sample. Station and port values are counts. Ports per station is calculated as total ports divided by stations and rounded to two decimal places.
 
-| state | state_name | stations | total_ports | ports_per_station |
+**Table 1. Selected rows from `state_summary.csv`.**
+
+| State | State name | Stations | Total ports | Ports per station |
 |---|---|---:|---:|---:|
 | CA | California | 20,380 | 69,630 | 3.42 |
 | NY | New York | 5,540 | 20,563 | 3.71 |
@@ -177,95 +178,111 @@ Sample, `state_summary.csv` (top 5 and bottom 3 by total ports):
 | ND | North Dakota | 108 | 283 | 2.62 |
 | AK | Alaska | 70 | 194 | 2.77 |
 
-(The county-level columns for Q1 are in the Q2 sample below; it is the same table.)
+**Visualization design.** The planned view combines a county proportional-symbol map with two aligned horizontal state bar charts. The map will use an Albers USA projection, county boundaries in light gray, and insets for Alaska and Hawaii. Each county's circle area will be proportional to its total ports, so the radius will use a square-root transformation. Reference circles will represent 100, 1,000, and 10,000 ports. Counties with no recorded stations will have no circle; an incomplete port count will be represented by a hollow dashed symbol with a separate legend entry.
 
-**Sketch: views and encodings**
+The two bar panels will show stations and ports on separately labeled linear axes, with planned domains of 0–21,000 stations and 0–70,000 ports. Both panels will share a state order sorted by total ports, allowing direct comparison without changing the measure. The final view will include all 51 state/DC rows; the sketch shows only the selected sample rows. Hover details will provide the county or state name, station count, ports by level, and completeness status. Q1 will use hover details without an additional coordinated control.
 
-| Element | Specification |
-|---|---|
-| Title | "Where public chargers are: ports by county" |
-| Map | Albers USA, county outlines in light gray. **Circle at each county centroid; area ∝ total ports** (sqrt scale, 0 – 18,829). Counties with 0 stations: no circle. Solano (incomplete): hollow dashed circle + legend entry "port count incomplete". |
-| Bars (right) | Two aligned horizontal bar charts with one state per row, sorted by total ports. Left panel: **stations** (x: 0–21k). Right panel: **ports** (x: 0–70k). Each panel has its own labeled axis. |
-| Legend | Three reference circles (100, 1,000, 10,000 ports) + "incomplete" symbol |
-| Hover | County/state name, stations, L1/L2/DC fast ports, completeness |
-| Note | "Source: AFDC snapshot 2026-10-30. Circle area = ports." |
+![Q1 sketch: county proportional-symbol map and aligned state station/port bars.](../sketches/q1.png)
 
-![Q1 sketch: county port map and aligned state bars](../sketches/02_q1.png)
+*Figure 1. Proposed Q1 layout. The geographic outline and sample circle positions are schematic; the state bars use the reported sample values. The implemented map will use actual county geometry and joined county data.*
 
-### 3.2 Q2. Population-adjusted supply ★
+**Preliminary interpretation and limitations.** The shared snapshot shows substantial concentration at the state level: California accounts for approximately 26.5% of reported ports, and the five leading states together account for approximately 49.7%. Station and port counts also describe different aspects of supply: Massachusetts has more recorded stations than Texas, but fewer total ports. These comparisons describe the distribution of recorded infrastructure. They do not establish whether an area has enough charging capacity for residents, visitors, or highway traffic, and they do not measure reliability, price, or waiting time.
 
-*Section owner: Zihang Yu*
+This view motivates Q2: places with large populations may have many ports in absolute terms, so we next compare supply relative to the number of residents.
 
-**Question (unchanged):** How do county rankings differ between total ports and ports per 100,000 residents?
+### 3.2 Q2. Population-Adjusted Supply
 
-**Processed data:** `county_summary.csv` (unit: county).
-**Transformation:** join ACS population; compute `ports_per_100k`; rank both measures **on the same 3,143 eligible counties** (complete ports, population > 0), so that rank changes come only from the denominator.
+**Research question.** How do county rankings differ between total ports and ports per 100,000 residents?
 
-| county_fips | county_name | state | stations | l1 | l2 | dcfc | total_ports | population | ports_per_100k | rank_total | rank_per_100k | supply_status |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 06037 | Los Angeles County | CA | 4,883 | 57 | 15,272 | 3,500 | 18,829 | 9,808,667 | 191.96 | 1 | 150 | complete |
-| 17031 | Cook County | IL | 813 | 0 | 1,656 | 982 | 2,638 | 5,182,090 | 50.91 | 12 | 1,016 | complete |
-| 36061 | New York County | NY | 386 | 0 | 1,601 | 62 | 1,663 | 1,629,477 | 102.06 | 21 | 436 | complete |
-| 08047 | Gilpin County | CO | 38 | 0 | 97 | 2 | 99 | 5,901 | 1,677.68 | 408 | **1** | complete |
-| 31171 | Thomas County | NE | 2 | 0 | 0 | 2 | 2 | 564 | 354.61 | 2,059 | 49 | complete |
-| 39049 | Franklin County | OH | 428 | 0 | 883 | 207 | 1,090 | 1,333,048 | 81.77 | 43 | 592 | complete |
-| 47157 | Shelby County | TN | 81 | 0 | 126 | 86 | 212 | 919,173 | 23.06 | 233 | 1,750 | complete |
-| 01025 | Clarke County | AL | 1 | 0 | 0 | 2 | 2 | 22,543 | 8.87 | 2,059 | 2,220 | complete |
-| 01009 | Blount County | AL | 0 | 0 | 0 | 0 | 0 | 59,518 | 0.00 | 2,349 | 2,349 | no stations recorded in this snapshot |
-| 06095 | Solano County | CA | 161 | — | — | — | — | 451,918 | — | — | — | port counts incomplete |
+**Data and transformations.** We use `county_summary.csv`, with one row per county or county-equivalent, and ACS 2020–2024 five-year population estimates. The per-capita measure is calculated as:
 
-Distribution of `ports_per_100k` (eligible counties): 0 → 795; (0, 10] → 166; (10, 25] → 488; (25, 50] → 665; (50, 100] → 578; (100, 200] → 313; > 200 → 138.
+`ports_per_100k = 100,000 × total_ports / population`
 
-**Sketch: views and encodings**
+Both rankings are calculated on the same set of 3,143 counties with complete port counts and a positive population. This common eligible set ensures that differences between rankings reflect the population adjustment rather than a change in the counties being compared. Solano County, California is excluded from both rankings because its port counts are incomplete. Counties with zero recorded stations remain eligible when their population and completeness conditions are satisfied.
 
-| Element | Specification |
-|---|---|
-| Title | "Same chargers, different story: counts vs. ports per 100,000 residents" |
-| Control | Segmented toggle **[Total ports | Ports per 100k]** shared by both views |
-| Map (left) | County choropleth, sequential single hue. Bins for the rate: (0,10], (10,25], (25,50], (50,100], (100,200], >200. Bins for the count: quantile bins. **0 = light gray with a diagonal hatch**, labeled "no stations recorded". **Incomplete = white with a dashed outline.** Legend shows all bins, including zero and incomplete. |
-| Dot plot (right) | One row per county, sorted by the selected measure. x = selected measure (count: 0–18,829 sqrt; rate: 0–1,700 sqrt), with the scale fixed per measure. Scrollable list with a sticky axis. Counties with population under 10,000 drawn as **hollow dots**, plus a legend entry. |
-| Linking | Click a county in either view → highlighted in both (thick outline / enlarged dot) + **detail box**: name, ports, population, rate, rank by count, rank by rate, Δ rank |
-| Note (always visible) | "Ports per 100,000 residents measures supply relative to residents, not highway travel demand. Rates in small counties can change greatly when a single station is added." |
+Rank 1 represents the highest value. Tied values share the lowest numerical rank occupied by the tied group. For the detail panel, we define rank improvement as `rank_total − rank_per_100k`; a positive result indicates a better rank after population adjustment. Displayed rates are rounded to two decimal places, while calculations and rankings should use the unrounded processed values.
 
-![Q2 sketch: linked choropleth and ranked dot plot with count/rate toggle](../sketches/03_q2.png)
+**Processed-data sample.** Table 2 includes large counties, small-population counties, a zero-station county, and an incomplete-data case. Population is measured in residents; the rate is ports per 100,000 residents. A dash indicates an undefined value rather than zero.
 
-### 3.3 Q3. Recorded opening dates of current stations (**revised, see C1**)
+**Table 2. Selected rows from `county_summary.csv`.**
 
-*Section owner: Zihang Yu*
+| County | State | Total ports | Population | Ports per 100,000 | Rank by ports | Rank per capita | Data status |
+|---|---|---:|---:|---:|---:|---:|---|
+| Los Angeles County | CA | 18,829 | 9,808,667 | 191.96 | 1 | 150 | Complete |
+| Cook County | IL | 2,638 | 5,182,090 | 50.91 | 12 | 1,016 | Complete |
+| New York County | NY | 1,663 | 1,629,477 | 102.06 | 21 | 436 | Complete |
+| Gilpin County | CO | 99 | 5,901 | 1,677.68 | 408 | 1 | Complete |
+| Thomas County | NE | 2 | 564 | 354.61 | 2,059 | 49 | Complete |
+| Franklin County | OH | 1,090 | 1,333,048 | 81.77 | 43 | 592 | Complete |
+| Shelby County | TN | 212 | 919,173 | 23.06 | 233 | 1,750 | Complete |
+| Clarke County | AL | 2 | 22,543 | 8.87 | 2,059 | 2,220 | Complete |
+| Blount County | AL | 0 | 59,518 | 0.00 | 2,349 | 2,349 | No stations recorded |
+| Solano County | CA | — | 451,918 | — | — | — | Ports incomplete |
 
-**Question:** Among stations present in our snapshot, how many have recorded opening dates in each year since 2015?
+**Visualization design.** A county choropleth will be linked to a ranked dot plot through a two-option control: **Total ports** and **Ports per 100,000 residents**. The map will use a sequential light-to-dark palette. In rate mode, the positive-value bins will be (0, 10], (10, 25], (25, 50], (50, 100], (100, 200], and above 200. Count mode will use quantile bins for positive counts, with the calculated bin endpoints displayed in its legend. Zero-station counties will have a separate light-gray hatched style, and incomplete counts will use white with a dashed outline. The legend will explicitly distinguish these cases.
 
-**Processed data:** `opening_year_summary.csv` (unit: opening-year group).
-**Transformation:** parse `open_date` → year; group years before 2015 into one bin; mark the snapshot year as partial; count stations on dates shared by ≥ 500 stations (bulk-load flag). Invalid and future dates go to a separate "missing or invalid" group (0 in this snapshot).
+The dot plot will contain one row per eligible county, sorted by the selected measure. Its horizontal axis will use a square-root scale to accommodate the wide range while retaining zeros. Planned domains are 0–18,829 ports in count mode and 0–1,700 ports per 100,000 residents in rate mode; each domain will remain fixed within its mode. The county list will scroll while the axis remains visible. Counties with populations below 10,000 will use hollow dots, accompanied by a legend explaining the small-denominator flag.
 
-| opening_year_group | stations | stations_on_bulk_dates | share_of_stations | is_partial_year | note |
-|---|---:|---:|---:|---|---|
-| before 2015 | 1,932 | 0 | 2.3% | False | |
-| 2015 | 1,111 | 0 | 1.3% | False | |
-| 2016 | 1,199 | 0 | 1.4% | False | |
-| 2017 | 1,399 | 0 | 1.7% | False | |
-| 2018 | 1,701 | 0 | 2.0% | False | |
-| 2019 | 2,348 | 0 | 2.8% | False | |
-| 2020 | 5,281 | **1,935** | 6.3% | False | |
-| 2021 | 12,990 | **6,694** | 15.5% | False | |
-| 2022 | 9,262 | 0 | 11.1% | False | |
-| 2023 | 11,601 | 0 | 13.9% | False | |
-| 2024 | 11,903 | 0 | 14.2% | False | |
-| 2025 | 12,824 | 0 | 15.3% | False | |
-| 2026 | 10,115 | 0 | 12.1% | **True** | partial year: through 2026-10-30 |
-| missing or invalid date | 0 | 0 | 0.0% | False | |
+**Essential interaction.** Changing the measure will update the map colors and legend, the dot positions, the horizontal axis, and the county order. Clicking a county in either view will highlight it in both and display its name, total ports, population, rate, both ranks, and rank improvement. Stable county identifiers will maintain selection across measure changes. Incomplete counties will remain visible on the map with an explanation of why they have no ranked dot.
 
-**Sketch: views and encodings**
+![Q2 sketch: linked county choropleth, ranked dots, measure toggle, and county detail panel.](../sketches/q2.png)
 
-| Element | Specification |
-|---|---|
-| Title | "When today's stations were recorded as opening" |
-| Bars | x = year 2015 … 2026; y = **station count** (0–14,000). Bulk-date stations are a **hatched segment** on top of the 2020 and 2021 bars, labeled "single shared date (likely bulk entry)". 2026 is drawn with a lighter fill and a dashed outline, labeled "partial year (through Oct 30)". |
-| Side summaries | Two small labeled boxes to the left/right of the axis: "Before 2015: 1,932" and "Missing/invalid date: 0" (kept even when 0) |
-| Note **under the chart, always visible** | "This chart groups stations in the current snapshot by their recorded opening year. Closed stations are absent. Some dates are approximate or reflect when a station first appeared in the database; 8,629 stations share just two dates. These counts do not reconstruct the full history of charging supply." |
-| Interaction | Hover only (exact count, share, bulk-date count) |
+*Figure 2. Proposed Q2 layout in per-capita mode. Map fills are illustrative rather than observed geographic values. The ranked-dot sample and detail example use reported county values.*
 
-![Q3 sketch: opening-year bars with bulk-date segments and permanent note](../sketches/04_q3.png)
+**Preliminary interpretation and limitations.** Population adjustment changes the comparison considerably. Los Angeles County ranks first by total ports but 150th per capita. Gilpin County has 99 ports and 5,901 residents, placing it 408th by count and first per capita. Thomas County has only two ports, yet its population of 564 places it 49th per capita. These examples explain why the population denominator and raw count must remain visible beside the rate.
+
+A permanent note will state that ports per 100,000 residents measure recorded supply relative to residents. The measure does not account for EV ownership, highway traffic, visitors, or charging demand. In small counties, adding a single station can substantially change the rate and rank. The two views therefore support different comparisons without establishing which county has adequate charging service.
+
+Having compared where current supply is located and how population adjustment changes the ranking, Q3 examines the recorded opening dates of stations present in the snapshot.
+
+### 3.3 Q3. Recorded Opening Dates of Current Stations
+
+**Research question.** Among stations present in our snapshot, how many have recorded opening dates in each year since 2015?
+
+This wording refines the earlier question about historical growth. The available data are a current snapshot rather than a complete record of openings, closures, and changes in charging capacity. We therefore describe the recorded opening years of stations that remain in the dataset, rather than treating them as a reconstruction of historical charging supply.
+
+**Data and transformations.** We use `opening_year_summary.csv`, with one row per opening-year group. The shared pipeline parses each station's `open_date`, extracts the year, groups years before 2015 into one category, and counts stations in each group. Invalid or future dates are assigned to a separate missing/invalid category. The snapshot year is flagged as partial because the observation period ends on October 30, 2026.
+
+We also retain a flag for stations whose recorded opening date is shared by at least 500 stations. In this snapshot, two dates meet that condition: January 27, 2021 (6,694 stations) and June 12, 2020 (1,935 stations). These concentrations suggest possible batch database entries; they do not establish that all of those stations physically opened on the same day. Flagged stations remain included in their annual totals and are shown as a distinct segment within each relevant bar.
+
+**Processed-data table.** The table contains only 14 groups, so Table 3 shows every row, including the zero-count missing/invalid category.
+
+**Table 3. Rows from `opening_year_summary.csv`.**
+
+| Recorded opening-year group | Stations | Stations on flagged shared dates | Partial year |
+|---|---:|---:|---|
+| Before 2015 | 1,932 | 0 | No |
+| 2015 | 1,111 | 0 | No |
+| 2016 | 1,199 | 0 | No |
+| 2017 | 1,399 | 0 | No |
+| 2018 | 1,701 | 0 | No |
+| 2019 | 2,348 | 0 | No |
+| 2020 | 5,281 | 1,935 | No |
+| 2021 | 12,990 | 6,694 | No |
+| 2022 | 9,262 | 0 | No |
+| 2023 | 11,601 | 0 | No |
+| 2024 | 11,903 | 0 | No |
+| 2025 | 12,824 | 0 | No |
+| 2026 | 10,115 | 0 | Yes |
+| Missing or invalid date | 0 | 0 | No |
+
+The groups sum to 83,666 stations, matching the shared snapshot total. The two flagged dates together account for 8,629 stations, approximately 10.3% of the snapshot.
+
+**Visualization design.** The proposed chart is titled **“When today's stations were recorded as opening.”** Its horizontal axis will show the years 2015–2026, and its vertical axis will show station counts on a linear scale from 0 to 14,000. The 2020 and 2021 bars will contain hatched upper segments for stations on the flagged shared dates. Those segments are part of each annual total, not additional observations. The legend will distinguish other recorded dates, likely bulk-entry dates, and the partial year.
+
+The 2026 bar will use a lighter fill and dashed outline, with a visible label stating **“Partial year: through October 30.”** Two side summaries will report **“Before 2015: 1,932”** and **“Missing/invalid date: 0.”** These summaries preserve information that falls outside the main year axis. Hover details will show the exact station count, share of the current snapshot, and flagged-date count. No year slider or historical port-capacity animation is planned.
+
+![Q3 sketch: station counts by recorded opening year, with flagged-date segments and a partial-year style.](../sketches/q3.png)
+
+*Figure 3. Proposed Q3 chart using the reported opening-year totals. Hatching identifies possible bulk-entry dates within the 2020 and 2021 counts; the dashed 2026 bar marks an incomplete calendar year.*
+
+**Preliminary interpretation and limitations.** The table describes when stations in the current dataset were recorded as opening. For example, the 2021 group contains 12,990 stations, but 6,694 of them share a single recorded date. That feature requires a visible explanation rather than an interpretation of the bar as evidence of a corresponding construction surge. The 2026 count also cannot be compared directly with full-year counts as if all years covered the same observation period.
+
+The chart will carry this permanent note:
+
+> This chart groups stations in the current snapshot by their recorded opening year. Closed stations are absent. Some dates are approximate or may reflect database entry; 8,629 stations share just two dates. These counts do not reconstruct the full history of charging supply.
+
+Today's port counts will not be assigned to past opening years, because the snapshot does not establish how many ports were present when each station opened. The next section turns to the charging-level composition of the current recorded supply.
 
 ### 3.4 Q4. Charging-level mix
 
