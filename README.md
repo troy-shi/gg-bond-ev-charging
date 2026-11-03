@@ -6,9 +6,9 @@ CS-GY 6313 Information Visualization, Fall 2026 — **Team 9: GG BOND**
 
 | Name | NetID | GitHub | Milestone 2 work |
 |---|---|---|---|
-| Zihang Yu | zy3493 | [Zihangyu600](https://github.com/Zihangyu600) | Q1–Q3 sketches; report §3.1–§3.3 |
-| Zhangzhuoyue Shi | zs3699 | [troy-shi](https://github.com/troy-shi) | Data pipeline and processed tables; Q7, storyboard and intro sketches; report §0–§2, §3.7, §4–§8; repository setup |
-| Yaxi Wang | yw10340 | [Wyxx0305](https://github.com/Wyxx0305) | Q4–Q6 sketches; report §3.4–§3.6 |
+| Zihang Yu | zy3493 | [Zihangyu600](https://github.com/Zihangyu600) | Q1–Q3 sketches; report §1.3–§1.5, §3.1–§3.3, §5, §6; change-log rows C1, C5, C12 |
+| Zhangzhuoyue Shi | zs3699 | [troy-shi](https://github.com/troy-shi) | Data pipeline and processed tables; storyboard, intro and Q7 sketches; report §1.1–§1.2, §2, §3.7, §7; change-log rows C2, C3, C9–C11; repository setup and final edit |
+| Yaxi Wang | yw10340 | [Wyxx0305](https://github.com/Wyxx0305) | Q4–Q6 sketches; report §3.4–§3.6, §4; change-log rows C4, C6–C8 |
 
 The team planned and reviewed the milestone together. Some files were committed by one member on behalf of the team, so the commit history does not show every member's full contribution.
 
@@ -76,6 +76,6 @@ Column definitions and data-handling decisions are in §1 of the [M2 report](doc
 
 Each team member reports their own AI use below: the tool, what it was used for, and how the output was checked. A member who used no AI writes "No AI used."
 
-- **Zhangzhuoyue Shi** (data pipeline; report §0–§2, §3.7, §4–§8; storyboard, intro and Q7 sketches): Claude (Anthropic), used through Claude Code, wrote and debugged the data-processing scripts in `scripts/` and drafted the structure and wording of the README and of report §0–§2 and §3.7–§7. I reviewed and re-ran the code, checked the numbers against the raw AFDC/ACS files, and revised the text. For the Q7, storyboard and intro sketches, Claude gave design suggestions, wrote the sketch specifications and a data sheet, and helped verify the values; I made the final sketches in Excalidraw.
-- **Zihang Yu** (Q1–Q3 sketches; report §3.1–§3.3): `<to be completed by Zihang>`
-- **Yaxi Wang** (Q4–Q6 sketches; report §3.4–§3.6): Based on the previous discussion, I made a new improvement. AI helped me to optimize the general layout of the whole sketch, which was a little sketching before, helped me to add the elements of cars and charging piles, and adjusted the color of my sketch to simplify the color and make it look less complex.
+- **Zhangzhuoyue Shi** (data pipeline; storyboard, intro and Q7 sketches; report §1.1–§1.2, §2, §3.7, §7; compiled the report): Claude (Anthropic), used through Claude Code, wrote and debugged the data-processing scripts in `scripts/` and drafted the structure and wording of the README and of report §0–§2 and §3.7–§7. I reviewed and re-ran the code, checked the numbers against the raw AFDC/ACS files, and revised the text. For the Q7, storyboard and intro sketches, Claude gave design suggestions, wrote the sketch specifications and a data sheet, and helped verify the values; I made the final sketches in Excalidraw.
+- **Zihang Yu** (Q1–Q3 sketches; report §1.3–§1.5, §3.1–§3.3, §5, §6): `<to be completed by Zihang>`
+- **Yaxi Wang** (Q4–Q6 sketches; report §3.4–§3.6, §4): Based on the previous discussion, I made a new improvement. AI helped me to optimize the general layout of the whole sketch, which was a little sketching before, helped me to add the elements of cars and charging piles, and adjusted the color of my sketch to simplify the color and make it look less complex.

@@ -12,27 +12,30 @@ CS-GY 6313 Information Visualization | Fall 2026 | **Team 9: GG BOND**
 **GitHub repository:** https://github.com/troy-shi/gg-bond-ev-charging (private; shared with `ctsilva` and `kimryan0416`)
 **Data access and run instructions:** see the repository `README.md`.
 **AI use:** each member's AI use is described in [§8](#8-ai-use-statement); sketches made with AI assistance carry a note below the image.
+**Section owners:** each section names the member responsible for it, and each member drew three sketches (Zhangzhuoyue Shi: storyboard, intro, Q7; Zihang Yu: Q1–Q3; Yaxi Wang: Q4–Q6). First drafts of the shared sections (§0–§2, §4–§7) were prepared by Zhangzhuoyue Shi with AI assistance (see §8); the named owner is responsible for reviewing and maintaining the section.
 
 ---
 
 ## 0. What changed since Milestone 1
 
+*Section owners: rows are owned by the member responsible for that question (last column); compiled by Zhangzhuoyue Shi.*
+
 The table below lists every change to the questions, designs, and data handling since the V1 proposal (Oct 19). It covers the three points in the instructor feedback and the issues we found once we processed the real data.
 
-| # | Area | V1 proposal | Milestone 2 decision | Why |
-|---|---|---|---|---|
-| C1 | **Q3 question** | "How has public charging grown since 2015, and where has DC fast capacity expanded fastest?" Cumulative line chart by level + year-slider map. | **"Among stations present in our snapshot, how many have recorded opening dates in each year since 2015?"** Annual bar chart of station counts, with a permanent on-chart note. | Feedback point 1. The snapshot excludes closed stations, and `open_date` is approximate. We also found that **8.0% of all stations share one opening date (2021-01-27)** and 2.3% share another (2020-06-12). These look like bulk database loads (§1.3). Today's port counts cannot be assigned to past years. |
-| C2 | **Q7 framing** | "Potential supply gaps." | **"Counties for closer review."** The rule, actual cutoff values, sensitivity counts, and a permanent caption sit next to the map and table. | Feedback point 2. A screen identifies places to look at; it does not prove a shortage. |
-| C3 | **Q7 default cutoffs** | Total and DC fast rates at or below the 25th percentile; sliders from 10th to 50th. | Defaults are **30th percentile (total rate) and 40th percentile (DC fast rate)**. Rate sliders run from **25th to 60th**. Income is unchanged (50th; 25th–75th). | Data finding: **25.3%** of counties have zero recorded ports and **39.0%** have zero DC fast ports. Every rate percentile below those shares gives a cutoff of exactly 0. Under the old defaults, all 526 selected counties had no stations at all, and the 10th–25th part of the slider did nothing (§3.7). |
-| C4 | **Essential interactions** | Interaction in every view (toggle, linked maps, year slider, level filter, …). | **Three core coordinated interactions:** Q2 linked map ↔ dot plot, Q5 state dropdown, Q7 threshold sliders. **Two secondary interactions** were added in the final M2 sketches: Q4 metric switch + state selection, and Q6 brushing + county-type filter. Q1 and Q3 use hover only. | Feedback point 3. The three core views carry the main comparisons and are built first in M3. The Q4 and Q6 additions widen the scope, so they are built after the core views and can fall back to hover-only versions if time runs short (§6). |
-| C5 | **Q1** | Station/port toggle on the map. | Port-count map plus two aligned state bar charts (stations, ports). No toggle. | Showing both measures side by side makes "many locations vs. many ports" visible without any interaction. |
-| C6 | **Q4** | Stacked bars + linked DC fast map. | **State map** colored by DC fast ports per 100,000 residents, with a **metric switch** to Level 2 share, and a **selected-state detail panel** (DC fast rate, stations, ports, population, charging-level mix). This replaces the stacked-bar + dot-plot design in our earlier M2 draft. | The map shows the geographic pattern, and the detail panel keeps absolute counts and the level mix next to the rate, so a high share is not mistaken for high supply. |
-| C7 | **Q5** | Heatmap with state **and charging-level** filters; claimed to show "where NACS has spread". | State dropdown only, with the **top 10 networks plus "All other networks"**. We dropped the level filter and the NACS-spread claim. | `ev_connector_types` lists connectors per **station**, not per port or per level, and has no history. It cannot support a level filter or an adoption timeline. |
-| C8 | **Q6** | One scatterplot with a total/DC fast toggle; color for rural/urban. | Two side-by-side scatterplots (total, DC fast) with shared axes. Metro/nonmetro shown with **color and shape**. **Brushing** either plot highlights the same counties in both plots and on a **linked county map**, with a **county-type filter** and a **selection summary**. | Removes a toggle and allows direct comparison without relying on color alone. Brushing lets readers see where a band of income and supply sits geographically. |
-| C9 | **Port-count missingness** | "Missing counts stay distinct from verified zeros." | AFDC writes zero ports at a level as a **blank**. A blank level is recoded to 0 when the station reports ports at another level. A station with **all three** levels blank is "incomplete" (1 station). | Data finding: the file contains no explicit zeros, and 83,665 of 83,666 stations report at least one level (§1.3). |
-| C10 | **ACS source** | Census Data API. | ACS **table-based Summary File** (same tables and estimates). | The Census API now requires a key. The summary file is keyless and reproducible. |
-| C11 | **Storyline** | Implicit. | Explicit storyboard (§2) with a short introduction that defines station / port / level / connector. | Recommended design direction: "Keep one storyline." |
-| C12 | **Per-capita caveat** | Mentioned in text. | A note next to Q2 and Q6 states what "per 100,000 residents" measures and what it does not. | Recommended design direction: "Ask what per-capita supply answers." |
+| # | Area | V1 proposal | Milestone 2 decision | Why | Owner |
+|---|---|---|---|---|---|
+| C1 | **Q3 question** | "How has public charging grown since 2015, and where has DC fast capacity expanded fastest?" Cumulative line chart by level + year-slider map. | **"Among stations present in our snapshot, how many have recorded opening dates in each year since 2015?"** Annual bar chart of station counts, with a permanent on-chart note. | Feedback point 1. The snapshot excludes closed stations, and `open_date` is approximate. We also found that **8.0% of all stations share one opening date (2021-01-27)** and 2.3% share another (2020-06-12). These look like bulk database loads (§1.3). Today's port counts cannot be assigned to past years. | Zihang Yu |
+| C2 | **Q7 framing** | "Potential supply gaps." | **"Counties for closer review."** The rule, actual cutoff values, sensitivity counts, and a permanent caption sit next to the map and table. | Feedback point 2. A screen identifies places to look at; it does not prove a shortage. | Zhangzhuoyue Shi |
+| C3 | **Q7 default cutoffs** | Total and DC fast rates at or below the 25th percentile; sliders from 10th to 50th. | Defaults are **30th percentile (total rate) and 40th percentile (DC fast rate)**. Rate sliders run from **25th to 60th**. Income is unchanged (50th; 25th–75th). | Data finding: **25.3%** of counties have zero recorded ports and **39.0%** have zero DC fast ports. Every rate percentile below those shares gives a cutoff of exactly 0. Under the old defaults, all 526 selected counties had no stations at all, and the 10th–25th part of the slider did nothing (§3.7). | Zhangzhuoyue Shi |
+| C4 | **Essential interactions** | Interaction in every view (toggle, linked maps, year slider, level filter, …). | **Three core coordinated interactions:** Q2 linked map ↔ dot plot, Q5 state dropdown, Q7 threshold sliders. **Two secondary interactions** were added in the final M2 sketches: Q4 metric switch + state selection, and Q6 brushing + county-type filter. Q1 and Q3 use hover only. | Feedback point 3. The three core views carry the main comparisons and are built first in M3. The Q4 and Q6 additions widen the scope, so they are built after the core views and can fall back to hover-only versions if time runs short (§6). | Yaxi Wang |
+| C5 | **Q1** | Station/port toggle on the map. | Port-count map plus two aligned state bar charts (stations, ports). No toggle. | Showing both measures side by side makes "many locations vs. many ports" visible without any interaction. | Zihang Yu |
+| C6 | **Q4** | Stacked bars + linked DC fast map. | **State map** colored by DC fast ports per 100,000 residents, with a **metric switch** to Level 2 share, and a **selected-state detail panel** (DC fast rate, stations, ports, population, charging-level mix). This replaces the stacked-bar + dot-plot design in our earlier M2 draft. | The map shows the geographic pattern, and the detail panel keeps absolute counts and the level mix next to the rate, so a high share is not mistaken for high supply. | Yaxi Wang |
+| C7 | **Q5** | Heatmap with state **and charging-level** filters; claimed to show "where NACS has spread". | State dropdown only, with the **top 10 networks plus "All other networks"**. We dropped the level filter and the NACS-spread claim. | `ev_connector_types` lists connectors per **station**, not per port or per level, and has no history. It cannot support a level filter or an adoption timeline. | Yaxi Wang |
+| C8 | **Q6** | One scatterplot with a total/DC fast toggle; color for rural/urban. | Two side-by-side scatterplots (total, DC fast) with shared axes. Metro/nonmetro shown with **color and shape**. **Brushing** either plot highlights the same counties in both plots and on a **linked county map**, with a **county-type filter** and a **selection summary**. | Removes a toggle and allows direct comparison without relying on color alone. Brushing lets readers see where a band of income and supply sits geographically. | Yaxi Wang |
+| C9 | **Port-count missingness** | "Missing counts stay distinct from verified zeros." | AFDC writes zero ports at a level as a **blank**. A blank level is recoded to 0 when the station reports ports at another level. A station with **all three** levels blank is "incomplete" (1 station). | Data finding: the file contains no explicit zeros, and 83,665 of 83,666 stations report at least one level (§1.3). | Zhangzhuoyue Shi |
+| C10 | **ACS source** | Census Data API. | ACS **table-based Summary File** (same tables and estimates). | The Census API now requires a key. The summary file is keyless and reproducible. | Zhangzhuoyue Shi |
+| C11 | **Storyline** | Implicit. | Explicit storyboard (§2) with a short introduction that defines station / port / level / connector. | Recommended design direction: "Keep one storyline." | Zhangzhuoyue Shi |
+| C12 | **Per-capita caveat** | Mentioned in text. | A note next to Q2 and Q6 states what "per 100,000 residents" measures and what it does not. | Recommended design direction: "Ask what per-capita supply answers." | Zihang Yu |
 
 Not changed: the problem context, the seven questions' scope (apart from the Q3 wording), the data sources, and the optional second denominator (EV registrations / traffic). We keep that last one optional and do not plan it for this project.
 
@@ -41,6 +44,8 @@ Not changed: the problem context, the seven questions' scope (apart from the Q3 
 ## 1. Data snapshot and processing
 
 ### 1.1 Sources (frozen snapshot)
+
+*Section owner: Zhangzhuoyue Shi*
 
 | Source | What we use | Vintage / retrieval | Rows used |
 |---|---|---|---|
@@ -53,6 +58,8 @@ Not changed: the problem context, the seven questions' scope (apart from the Q3 
 Access URLs and a one-command download script (`scripts/00_download.sh`) are in the README. County identifiers match across all three county sources (3,144 = 3,144 = 3,144). This includes Connecticut's nine planning regions (`09110`–`09190`), which ACS 2024, the 2024 boundaries, and RUCC 2023 all use.
 
 ### 1.2 Pipeline (`scripts/01_build_tables.py`)
+
+*Section owner: Zhangzhuoyue Shi*
 
 | Step | Operation | Records after step |
 |---|---|---|
@@ -71,6 +78,8 @@ QA output is written to `data/processed/qa_report.json`. Three stations sit in a
 
 ### 1.3 What the data told us (findings that changed the plan)
 
+*Section owner: Zihang Yu*
+
 1. **Opening dates are complete but partly synthetic.** No station is missing `open_date`. However, **6,694 stations (8.0%) share 2021-01-27** and **1,935 (2.3%) share 2020-06-12**. Almost all of them are ChargePoint stations (99.9% and 98.9%), which points to a network data feed being loaded on those days rather than to real opening dates. Only those two dates are shared by 500 or more stations. We flag them as likely bulk-load dates (`stations_on_bulk_dates`) and show them as a separate bar segment in Q3. → **C1**
 2. **Zero ports are blanks.** In all three level fields the minimum non-blank value is 1. A blank therefore means "none at this level". Only one station (Vallejo Ferry Terminal, Solano County, CA) has all three blank. Under our rule ("an incomplete sum is not presented as complete") this makes **Solano County "port counts incomplete"**: it is excluded from Q2 ranks and Q7, and is shown with the missing-data style. → **C9**
 3. **A quarter of counties have no recorded charging.** 795 of 3,144 counties (25.3%) have zero stations, and 1,225 (39.0%) have zero DC fast ports. This makes low percentiles degenerate. → **C3**
@@ -78,6 +87,8 @@ QA output is written to `data/processed/qa_report.json`. Three stations sit in a
 5. **Small denominators dominate per-capita ranks.** Gilpin County, CO (pop. 5,901; casinos) ranks **#1** per capita with 99 ports, against #408 by count. Thomas County, NE (pop. 564) jumps from #2,059 to #49 with just 2 ports. → Q2 shows raw counts and population beside every rate and flags counties under 10,000 residents.
 
 ### 1.4 Processed tables (each supports one or more questions)
+
+*Section owner: Zihang Yu*
 
 | Table | Unit of observation | Rows | Supports |
 |---|---|---|---|
@@ -89,6 +100,8 @@ QA output is written to `data/processed/qa_report.json`. Three stations sit in a
 | `q7_sensitivity.csv` | One cutoff setting | 13 | **Q7** |
 
 ### 1.5 Measure definitions
+
+*Section owner: Zihang Yu*
 
 | Measure | Definition | Undefined when |
 |---|---|---|
@@ -107,6 +120,8 @@ QA output is written to `data/processed/qa_report.json`. Three stations sit in a
 ---
 
 ## 2. Storyboard
+
+*Section owner: Zhangzhuoyue Shi*
 
 The article is a single scroll. Each step answers one question and sets up the next one.
 
@@ -138,6 +153,8 @@ The article is a single scroll. Each step answers one question and sets up the n
 Sketch convention: every sketch shows the title, axis labels with units, the legend, the data source and snapshot date, the permanent notes, and the interactions marked in red.
 
 ### 3.1 Q1. Geographic distribution
+
+*Section owner: Zihang Yu*
 
 **Question (unchanged):** Where are public charging stations and ports concentrated across states, and what local patterns appear within states?
 
@@ -174,6 +191,8 @@ Sample, `state_summary.csv` (top 5 and bottom 3 by total ports):
 
 ### 3.2 Q2. Population-adjusted supply ★
 
+*Section owner: Zihang Yu*
+
 **Question (unchanged):** How do county rankings differ between total ports and ports per 100,000 residents?
 
 **Processed data:** `county_summary.csv` (unit: county).
@@ -208,6 +227,8 @@ Distribution of `ports_per_100k` (eligible counties): 0 → 795; (0, 10] → 166
 ![Q2 sketch: linked choropleth and ranked dot plot with count/rate toggle](../sketches/03_q2.png)
 
 ### 3.3 Q3. Recorded opening dates of current stations (**revised, see C1**)
+
+*Section owner: Zihang Yu*
 
 **Question:** Among stations present in our snapshot, how many have recorded opening dates in each year since 2015?
 
@@ -244,6 +265,8 @@ Distribution of `ports_per_100k` (eligible counties): 0 → 795; (0, 10] → 166
 ![Q3 sketch: opening-year bars with bulk-date segments and permanent note](../sketches/04_q3.png)
 
 ### 3.4 Q4. Charging-level mix
+
+*Section owner: Yaxi Wang*
 
 **Question (unchanged):** Which states have a higher share of Level 2 ports, and which have relatively little DC fast supply per resident?
 
@@ -292,6 +315,8 @@ New York illustrates the difference between charging-level mix and supply per re
 Source: AFDC snapshot 2026-10-30; ACS 2020–2024 five-year estimates. The image is a static sketch of the planned interactions.
 
 ### 3.5 Q5. Networks and connectors ★
+
+*Section owner: Yaxi Wang*
 
 **Question (unchanged; scope narrowed, see C7):** Which networks have the most recorded stations in a selected state, and which connector types are listed at those stations?
 
@@ -347,6 +372,8 @@ Source: AFDC snapshot 2026-10-30. The image is a static sketch of the planned st
 
 ### 3.6 Q6. Income and rural-urban context
 
+*Section owner: Yaxi Wang*
+
 **Question (unchanged):** How does county income relate to ports per resident, and how do the patterns differ between metro and nonmetro counties?
 
 **Processed data:** `county_summary.csv` (unit: county; 3,142 counties with income, population, and complete ports).
@@ -400,6 +427,8 @@ The example selection covers household incomes of $60,000–$100,000 and total c
 Source: AFDC snapshot 2026-10-30; ACS 2020–2024 five-year estimates; USDA RUCC 2023. The image is a static sketch of the planned linked interactions.
 
 ### 3.7 Q7. Counties for closer review ★ (**cutoffs revised, see C2/C3**)
+
+*Section owner: Zhangzhuoyue Shi*
 
 **Question:** Which counties combine low total charging supply per resident, low DC fast supply per resident, and lower household income, and how does the selected set change with the cutoffs?
 
@@ -476,6 +505,8 @@ Observations:
 
 ## 4. Interactions (feedback point 3)
 
+*Section owner: Yaxi Wang*
+
 **Core coordinated interactions** (built first in M3):
 
 | # | Interaction | Views linked | Why it is essential |
@@ -497,6 +528,8 @@ Q1 and Q3 use hover tooltips only.
 
 ## 5. Design checks applied to every sketch
 
+*Section owner: Zihang Yu*
+
 | Check | How we meet it |
 |---|---|
 | Readable labels | Q2 dot plot and Q7 table scroll with sticky axes/headers; Q5 shows the top 10 networks + "All other networks" with values printed in each cell; Q4 detail panel prints counts and shares as numbers |
@@ -507,6 +540,8 @@ Q1 and Q3 use hover tooltips only.
 
 ## 6. Plan for Milestone 3 (Nov 16)
 
+*Section owner: Zihang Yu*
+
 - **Data for D3:** export `county_summary` joined with simplified 1:20m county geometry as TopoJSON (Q1, Q2, Q6 map, Q7), and `state_summary` with 1:20m state geometry (Q4).
 - **Build order:**
   1. Core interactions: Q2 (toggle + linked map and dot plot), Q5 (dropdown + bars + heatmap), Q7 (sliders + summary + map + table).
@@ -514,9 +549,11 @@ Q1 and Q3 use hover tooltips only.
   3. Static views with hover: Q1 and Q3.
 - **Fallback:** if Q4 or Q6 is not stable by Nov 16, submit the hover-only version listed in §4 and finish the interaction for Milestone 4.
 - Write the intro section and the transitions from the storyboard.
-- **Task split:** each member implements the views they sketched. Zhangzhuoyue Shi: intro and Q7; Zihang Yu: Q2, Q1, Q3; Yaxi Wang: Q5, Q4, Q6. Because Yaxi's three views are now all interactive, the team will review progress after the core views are done and rebalance Q4 or Q6 if needed.
+- **Task split:** each member implements the D3 views for the three sketches they drew: Zhangzhuoyue Shi — intro, storyboard transitions and Q7; Zihang Yu — Q1, Q2 and Q3; Yaxi Wang — Q4, Q5 and Q6. Report sections stay with the owners named under each heading. Because Yaxi's three views are all interactive, the team will review progress after the core views are done and rebalance Q4 or Q6 if needed.
 
 ## 7. Repository contents
+
+*Section owner: Zhangzhuoyue Shi*
 
 ```
 scripts/00_download.sh       download all raw data (URLs inside)
@@ -531,8 +568,10 @@ sketches/                    sketches for the storyboard, intro, and Q1–Q7 (PN
 
 ## 8. AI-use statement
 
+*Each member writes their own entry.*
+
 Each team member reports their own AI use below: the tool, what it was used for, and how the output was checked. A member who used no AI writes "No AI used."
 
-- **Zhangzhuoyue Shi** (data pipeline; report §0–§2, §3.7, §4–§8; storyboard, intro and Q7 sketches): Claude (Anthropic), used through Claude Code, wrote and debugged the data-processing scripts in `scripts/` and drafted the structure and wording of the README and of report §0–§2 and §3.7–§7. I reviewed and re-ran the code, checked the numbers against the raw AFDC/ACS files, and revised the text. For the Q7, storyboard and intro sketches, Claude gave design suggestions, wrote the sketch specifications and a data sheet, and helped verify the values; I made the final sketches in Excalidraw.
-- **Zihang Yu** (Q1–Q3 sketches; report §3.1–§3.3): `<to be completed by Zihang>`
-- **Yaxi Wang** (Q4–Q6 sketches; report §3.4–§3.6): Based on the previous discussion, I made a new improvement. AI helped me to optimize the general layout of the whole sketch, which was a little sketching before, helped me to add the elements of cars and charging piles, and adjusted the color of my sketch to simplify the color and make it look less complex.
+- **Zhangzhuoyue Shi** (data pipeline; storyboard, intro and Q7 sketches; report §1.1–§1.2, §2, §3.7, §7; compiled the report): Claude (Anthropic), used through Claude Code, wrote and debugged the data-processing scripts in `scripts/` and drafted the structure and wording of the README and of report §0–§2 and §3.7–§7. I reviewed and re-ran the code, checked the numbers against the raw AFDC/ACS files, and revised the text. For the Q7, storyboard and intro sketches, Claude gave design suggestions, wrote the sketch specifications and a data sheet, and helped verify the values; I made the final sketches in Excalidraw.
+- **Zihang Yu** (Q1–Q3 sketches; report §1.3–§1.5, §3.1–§3.3, §5, §6): `<to be completed by Zihang>`
+- **Yaxi Wang** (Q4–Q6 sketches; report §3.4–§3.6, §4): Based on the previous discussion, I made a new improvement. AI helped me to optimize the general layout of the whole sketch, which was a little sketching before, helped me to add the elements of cars and charging piles, and adjusted the color of my sketch to simplify the color and make it look less complex.
