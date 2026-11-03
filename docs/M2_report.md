@@ -122,10 +122,6 @@ The article is a single scroll. Each step answers one question and sets up the n
 
 ★ = one of the three essential coordinated interactions.
 
-![Storyboard sketch: eight steps from Intro to Q7 with transitions](../sketches/storyboard.png)
-
-![Intro explainer sketch: station, port, charging level, connector](../sketches/intro.png)
-
 ---
 
 ## 3. Questions, processed data, and sketches
@@ -272,7 +268,7 @@ Early observation: a high DC fast **share** does not mean high DC fast **supply*
 | Hover | Absolute ports by level, total, population |
 | Missing | Undefined share → gray "n/a" row (none at state level in this snapshot, but the style is defined) |
 
-![Q4 sketch: 100% level-share bars and aligned DC fast rate dot plot](../sketches/q4.png)
+![Q4 sketch: 100% level-share bars and aligned DC fast rate dot plot](../sketches/Q4.png)
 
 ### 3.5 Q5. Networks and connectors ★
 
@@ -318,7 +314,7 @@ Nationally there are 98 networks (median 32 per state). ChargePoint operates 58.
 | Hover | e.g. "J1772: 77 of 413 stations (18.6%)". Numerator and denominator always shown |
 | Notes | "A station can list several connectors, so rows can sum to more than 100%. Listed connectors describe stations, not individual ports, and do not guarantee access for every vehicle." + "Stations with no connector listed: n" |
 
-![Q5 sketch: state dropdown, network bars and connector heatmap](../sketches/q5.png)
+![Q5 sketch: state dropdown, network bars and connector heatmap](../sketches/Q5.png)
 
 ### 3.6 Q6. Income and rural-urban context
 
@@ -359,7 +355,7 @@ Excluded: De Baca County, NM (income not published by ACS) and Solano County, CA
 | Hover | County, state, RUCC code + description, population, ports, income ± MOE |
 | Note | Per-capita note from §1.5 + "Association only; income or rurality does not imply cause. Small income differences are within the ACS margin of error." |
 
-![Q6 sketch: income vs. ports per 100k scatterplots, metro and nonmetro](../sketches/q6.png)
+![Q6 sketch: income vs. ports per 100k scatterplots, metro and nonmetro](../sketches/Q6.png)
 
 ### 3.7 Q7. Counties for closer review ★ (**cutoffs revised, see C2/C3**)
 
@@ -419,12 +415,16 @@ Observations:
 
 | Element | Specification |
 |---|---|
-| Title | "Counties that may merit a closer look" |
-| Control panel (top) | Three sliders labeled with **percentile and actual value** (e.g. "Total ports/100k ≤ 30th pct = 9.4"), the **rule in plain text**, a counter "575 counties selected (526 with no stations) · +0 / −0 vs. default", and a **Reset** button |
-| Map | County map: selected + 0 stations = dark fill; selected + some stations = medium fill with a dot pattern; not selected = very light; **not evaluated = white with a dashed outline**. Legend lists all four. |
-| Table | Sortable columns: county, state, stations, ports, DC fast, population, ports/100k, DC fast/100k, income, metro/nonmetro, status. A filter chip toggles "show not evaluated". |
-| Linking | Click a map county ↔ the table row highlights and scrolls; the sliders update map, table, and counter |
+| Layout | Header with the title and a **"Changed since M1"** note (C2, C3). Below it: **01 Screening criteria** (left column), **02 Review the selected counties** (top right), **County map** (right), **03 Inspect county records** (full-width table), then the caption and source line. |
+| Title | "Counties that may merit a closer look" · subtitle "Screening view (not a verdict) · red = interaction" |
+| Changed since M1 | Framed as "closer look", not "supply gaps"; default cutoffs 25th → 30th (total) and 40th (DC fast) percentile; rate sliders 10th–50th → 25th–60th, because 25% / 39% of counties have zero supply. |
+| 01 Screening criteria | Three sliders, each labeled with **percentile and actual value**: total ports/100k ≤ 30th pct = 9.4; DC fast ports/100k ≤ 40th pct = 2.4; median household income ≤ 50th pct = $65,671. Rate sliders run 25th–60th, income 25th–75th. The **rule in plain text** (`total_rate ≤ cutoff AND dc_fast_rate ≤ cutoff AND income ≤ cutoff`), a note that percentiles use the fixed set of 3,142 eligible counties (equal weight) and that ties at a cutoff are included, and a **Reset** button. |
+| 02 Review the selected counties | Large count "575 counties selected", "526 with no stations · +0 / −0 vs. default", a stacked bar splitting the selection into 526 with no stations and 49 with some stations, and "501 nonmetro / 74 metro". |
+| County map | Albers USA. Fill = Q7 status: selected + no stations = dark fill; selected + some stations = dark fill with a dot; not selected = light; **not evaluated = white with a dashed outline**. Legend lists all four with counts (526, 49, 2,567, 2). Call-outs for the two not-evaluated counties: Solano, CA (port counts incomplete) and De Baca, NM (no income estimate). The sketch uses schematic marks concentrated in the South and Central U.S.; the D3 version draws all 3,144 county polygons. Hover: county, rates, income, status. |
+| 03 Inspect county records | Sortable table with columns county, state, stations, ports, DC fast, population, ports/100k, DC fast/100k, income, metro/nonmetro, status. Default sort: ports/100k ascending, missing values last. A filter chip toggles "show not evaluated"; "selected (0)" marks counties with no stations recorded. |
+| Linking (red) | Dragging a slider updates the summary panel, the map, and the table. Clicking a county on the map highlights its table row and scrolls it into view (and the reverse). Example of sensitivity shown on the sketch: income → 75th pct gives 775 counties, +200 / −0 vs. default. |
 | Caption (always visible) | "These counties meet the selected screening criteria and may merit closer review. This does not prove a charging shortage. Travel demand, EV ownership, neighboring chargers, operating conditions, and uncertainty in the estimates are not fully represented." |
+| Source | "AFDC station snapshot 2026-10-30 · ACS 2020–2024 5-yr · USDA RUCC 2023" |
 
 ![Q7 sketch: threshold sliders, screening map and table](../sketches/q7.png)
 
@@ -436,7 +436,7 @@ Observations:
 |---|---|---|---|
 | 1 | Count/rate toggle + county selection | Q2 map ↔ Q2 dot plot ↔ detail box | The core comparison of the project (count vs. per capita) |
 | 2 | State dropdown | Q5 network bars ↔ connector heatmap | 52 states × ~32 networks cannot be shown at once |
-| 3 | Threshold sliders + county selection | Q7 sliders → map + table + counter | Shows that the shortlist depends on the cutoffs |
+| 3 | Threshold sliders + county selection | Q7 sliders → summary panel + map + table; map ↔ table | Shows that the shortlist depends on the cutoffs |
 
 All other views use hover tooltips only.
 
