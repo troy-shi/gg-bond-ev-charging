@@ -2,7 +2,7 @@
 
 Put the team's sketches here as `.png` (convert photos or scans to PNG), named so the report links resolve:
 
-`storyboard.png`, `intro.png`, `q1.png`, `q2.png`, `q3.png`, `q4.png`, `q5.png`, `q6.png`, `q7.png`
+`00_storyboard.png`, `01_intro.png`, `02_q1.png`, `03_q2.png`, `04_q3.png`, `05_q4.png`, `06_q5.png`, `07_q6.png`, `08_q7.png` (numbered in the order they appear in the report)
 
 Each sketch follows the "Sketch: views and encodings" table for its question in `docs/M2_report.md`. Before scanning, check that each one shows:
 

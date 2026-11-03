@@ -123,11 +123,11 @@ The article is a single scroll. Each step answers one question and sets up the n
 
 ★ = one of the three core coordinated interactions. Q4 (metric switch + state selection) and Q6 (brushing + county-type filter) add secondary interactions, shown with dashed red frames in the storyboard.
 
-![Storyboard sketch: eight steps from Intro to Q7 with transitions](../sketches/storyboard.png)
+![Storyboard sketch: eight steps from Intro to Q7 with transitions](../sketches/00_storyboard.png)
 
 *Prepared by Zhangzhuoyue Shi from written specifications and a data sheet drafted with Claude (Anthropic); see [§8](#8-ai-use-statement) for AI use.*
 
-![Intro explainer sketch: station, port, charging level, connector](../sketches/intro.png)
+![Intro explainer sketch: station, port, charging level, connector](../sketches/01_intro.png)
 
 *Prepared by Zhangzhuoyue Shi from written specifications and a data sheet drafted with Claude (Anthropic); see [§8](#8-ai-use-statement) for AI use.*
 
@@ -170,7 +170,7 @@ Sample, `state_summary.csv` (top 5 and bottom 3 by total ports):
 | Hover | County/state name, stations, L1/L2/DC fast ports, completeness |
 | Note | "Source: AFDC snapshot 2026-10-30. Circle area = ports." |
 
-![Q1 sketch: county port map and aligned state bars](../sketches/q1.png)
+![Q1 sketch: county port map and aligned state bars](../sketches/02_q1.png)
 
 ### 3.2 Q2. Population-adjusted supply ★
 
@@ -205,7 +205,7 @@ Distribution of `ports_per_100k` (eligible counties): 0 → 795; (0, 10] → 166
 | Linking | Click a county in either view → highlighted in both (thick outline / enlarged dot) + **detail box**: name, ports, population, rate, rank by count, rank by rate, Δ rank |
 | Note (always visible) | "Ports per 100,000 residents measures supply relative to residents, not highway travel demand. Rates in small counties can change greatly when a single station is added." |
 
-![Q2 sketch: linked choropleth and ranked dot plot with count/rate toggle](../sketches/q2.png)
+![Q2 sketch: linked choropleth and ranked dot plot with count/rate toggle](../sketches/03_q2.png)
 
 ### 3.3 Q3. Recorded opening dates of current stations (**revised, see C1**)
 
@@ -241,7 +241,7 @@ Distribution of `ports_per_100k` (eligible counties): 0 → 795; (0, 10] → 166
 | Note **under the chart, always visible** | "This chart groups stations in the current snapshot by their recorded opening year. Closed stations are absent. Some dates are approximate or reflect when a station first appeared in the database; 8,629 stations share just two dates. These counts do not reconstruct the full history of charging supply." |
 | Interaction | Hover only (exact count, share, bulk-date count) |
 
-![Q3 sketch: opening-year bars with bulk-date segments and permanent note](../sketches/q3.png)
+![Q3 sketch: opening-year bars with bulk-date segments and permanent note](../sketches/04_q3.png)
 
 ### 3.4 Q4. Charging-level mix
 
@@ -285,7 +285,7 @@ California's counts are recorded subtotals: one station has all three port-count
 | Missing data | States with incomplete port counts are gray and labeled "Incomplete counts". Their rates and level shares are not presented as complete estimates. |
 | Hover | Shows the state name and the selected measure's value, or its incomplete-data status. |
 
-![Q4 sketch: state map with a metric switch and selected-state charging profile](../sketches/Q4.png)
+![Q4 sketch: state map with a metric switch and selected-state charging profile](../sketches/05_q4.png)
 
 New York illustrates the difference between charging-level mix and supply per resident: 83.7% of its recorded ports are Level 2, while its DC fast rate is 16.8 ports per 100,000 residents.
 
@@ -337,7 +337,7 @@ Nationally there are 98 networks (median 32 per state). ChargePoint operates 58.
 | Hover | Shows the connector count and denominator, for example: "Tesla Destination / J1772: 77 of 413 stations (18.6%)." |
 | Missing data | A percentage is shown as "n/a" when no stations in that group have known connector information. This is different from 0%, which means none of the stations with known information list that connector. |
 
-![Q5 sketch: top 10 networks and other networks, with station bars and a connector heatmap](../sketches/Q5.png)
+![Q5 sketch: top 10 networks and other networks, with station bars and a connector heatmap](../sketches/06_q5.png)
 
 **Reading notes:** A station can list several connector types, so the percentages in a row can add up to more than 100%. These percentages describe stations, not individual charging ports, and a listed connector does not guarantee access for every vehicle.
 
@@ -391,7 +391,7 @@ Excluded: De Baca County, NM (income not published by ACS) and Solano County, CA
 | Hover | Shows county and state, population, port counts, charging rates, metro/nonmetro status, and income with its ACS margin of error. |
 | Exclusions | The analysis includes 3,142 counties. De Baca County, NM is excluded because income is unavailable, and Solano County, CA is excluded because port counts are incomplete. |
 
-![Q6 sketch: linked income and charging-supply scatterplots, county map, and selection summary](../sketches/Q6.png)
+![Q6 sketch: linked income and charging-supply scatterplots, county map, and selection summary](../sketches/07_q6.png)
 
 The example selection covers household incomes of $60,000–$100,000 and total charging rates of 100–400 ports per 100,000 residents. It contains 273 counties: 104 metro and 169 nonmetro. The map locates this same selection.
 
@@ -468,7 +468,7 @@ Observations:
 | Caption (always visible) | "These counties meet the selected screening criteria and may merit closer review. This does not prove a charging shortage. Travel demand, EV ownership, neighboring chargers, operating conditions, and uncertainty in the estimates are not fully represented." |
 | Source | "AFDC station snapshot 2026-10-30 · ACS 2020–2024 5-yr · USDA RUCC 2023" |
 
-![Q7 sketch: threshold sliders, screening map and table](../sketches/q7.png)
+![Q7 sketch: threshold sliders, screening map and table](../sketches/08_q7.png)
 
 *Prepared by Zhangzhuoyue Shi from written specifications and a data sheet drafted with Claude (Anthropic); see [§8](#8-ai-use-statement) for AI use.*
 
