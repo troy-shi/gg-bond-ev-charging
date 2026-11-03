@@ -1,7 +1,16 @@
 # Public EV Charging Infrastructure in the United States
 
 CS-GY 6313 Information Visualization, Fall 2026 — **Team 9: GG BOND**
-Zihang Yu (zy3493) · Zhangzhuoyue Shi (zs3699) · Yaxi Wang (yw10340)
+
+## Team
+
+| Name | NetID | GitHub | Milestone 2 work |
+|---|---|---|---|
+| Zihang Yu | zy3493 | [Zihangyu600](https://github.com/Zihangyu600) | Q1–Q3 sketches; report §3.1–§3.3 |
+| Zhangzhuoyue Shi | zs3699 | [troy-shi](https://github.com/troy-shi) | Data pipeline and processed tables; Q7, storyboard and intro sketches; report §0–§2, §3.7, §4–§8; repository setup |
+| Yaxi Wang | yw10340 | [Wyxx0305](https://github.com/Wyxx0305) | Q4–Q6 sketches; report §3.4–§3.6 |
+
+The team planned and reviewed the milestone together. Some files were committed by one member on behalf of the team, so the commit history does not show every member's full contribution.
 
 A D3 visual narrative on how public EV charging supply is distributed across the 50 states and DC: where it is, how it compares with population, when today's stations were recorded as opening, which charging levels, networks and connectors exist, how supply relates to income and rurality, and which counties may merit a closer look.
 
