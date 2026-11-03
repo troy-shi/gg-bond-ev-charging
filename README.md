@@ -68,4 +68,4 @@ Each team member reports their own AI use below: the tool, what it was used for,
 
 - **Zhangzhuoyue Shi** (data pipeline; report §0–§2, §3.7, §4–§8; storyboard, intro and Q7 sketches): `<to be completed by Zhangzhuoyue>`
 - **Zihang Yu** (Q1–Q3 sketches; report §3.1–§3.3): `<to be completed by Zihang>`
-- **Yaxi Wang** (Q4–Q6 sketches; report §3.4–§3.6): `<to be completed by Yaxi>`
+- **Yaxi Wang** (Q4–Q6 sketches; report §3.4–§3.6): `<Based on the previous discussion, I made a new improvement. AI helped me to optimize the general layout of the whole sketch, which was a little sketching before, helped me to add the elements of cars and charging piles, and adjusted the color of my sketch to simplify the color and make it look less complex.>`
