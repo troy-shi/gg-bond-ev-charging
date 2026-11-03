@@ -253,22 +253,34 @@ Sample (four lowest DC fast rates, three large states, three highest):
 | TX | 13,160 | 0 | 7,452 | 5,708 | 0.000 | 0.566 | 0.434 | 30,188,424 | 18.9 |
 | FL | 15,490 | 33 | 9,957 | 5,500 | 0.002 | 0.643 | 0.355 | 22,416,077 | 24.5 |
 | NV | 2,866 | 3 | 1,580 | 1,283 | 0.001 | 0.551 | 0.448 | 3,184,612 | 40.3 |
-| CA | 69,630 | 284 | 49,688 | 19,658 | 0.004 | 0.714 | 0.282 | 39,287,377 | 50.0 |
+| CA | 69,630 | 284 | 49,688 | 19,658 | n/a | n/a | n/a | 39,287,377 | n/a |
 | VT | 1,360 | 16 | 1,007 | 337 | 0.012 | 0.740 | 0.248 | 647,106 | 52.1 |
 
 Early observation: a high DC fast **share** does not mean high DC fast **supply**. Louisiana has the highest share (49.6%) but the lowest rate (9.1 per 100k). This is why the two measures sit side by side.
 
+California's counts are recorded subtotals: one station has all three port-count fields missing. Following our incomplete-data rule, we do not display California's level shares or per-capita rate as complete estimates, and the map shows California in gray.
+
 **Sketch: views and encodings**
+
+**Design update:** We changed Q4 from stacked bars and a dot plot to a state map with a detail panel. This lets readers explore the geographic pattern and check the charging-level mix of a selected state.
 
 | Element | Specification |
 |---|---|
-| Title | "Level 2 dominates; fast-charging supply per resident varies more than five-fold" |
-| Left panel | 100% stacked horizontal bar per state, **fixed 0–100% axis**, fixed segment order L1 → L2 → DC fast, with the share printed inside segments ≥ 8%. Three distinct hues + segment labels in the legend. |
-| Right panel | Dot plot of DC fast ports per 100k (x: 0–60), **same row order** as the left panel. Sort selector: by L2 share (default) or by DC fast rate. National value as a vertical reference line (23.8 per 100k). |
-| Hover | Absolute ports by level, total, population |
-| Missing | Undefined share → gray "n/a" row (none at state level in this snapshot, but the style is defined) |
+| Title | "A clearer view of charging." |
+| Main view | A U.S. state map, with Alaska and Hawaii shown as insets and DC shown separately. |
+| Map color | Color represents DC fast ports per 100,000 residents by default. Darker green indicates a higher value. The legend shows the intervals used. |
+| Metric switch | Readers can switch between "DC fast ports / 100k" and "Level 2 share". The map colors and legend update to match the selected measure. |
+| State selection | Clicking a state highlights its boundary and updates the detail panel. The sketch shows New York as an example. |
+| Detail panel | Shows the state's DC fast rate, public station count, recorded port count, population, and charging-level mix. |
+| Charging-level mix | A stacked bar shows the shares of Level 1, Level 2, and DC fast ports. Counts and percentages are listed below it. |
+| Missing data | States with incomplete port counts are gray and labeled "Incomplete counts". Their rates and level shares are not presented as complete estimates. |
+| Hover | Shows the state name and the selected measure's value, or its incomplete-data status. |
 
-![Q4 sketch: 100% level-share bars and aligned DC fast rate dot plot](../sketches/Q4.png)
+![Q4 sketch: state map with a metric switch and selected-state charging profile](../sketches/Q4.png)
+
+New York illustrates the difference between charging-level mix and supply per resident: 83.7% of its recorded ports are Level 2, while its DC fast rate is 16.8 ports per 100,000 residents.
+
+Source: AFDC snapshot 2026-10-30; ACS 2020–2024 five-year estimates. The image is a static sketch of the planned interactions.
 
 ### 3.5 Q5. Networks and connectors ★
 
