@@ -182,7 +182,7 @@ The shared pipeline assigns stations to counties using a spatial join, counts di
 
 The two bar panels will show stations and ports on separately labeled linear axes, with planned domains of 0–21,000 stations and 0–70,000 ports. Both panels will share a state order sorted by total ports, allowing direct comparison without changing the measure. The final view will include all 51 state/DC rows; the sketch shows only the selected sample rows. Hover details will provide the county or state name, station count, ports by level, and completeness status. Q1 will use hover details without an additional coordinated control.
 
-![Q1 sketch: county proportional-symbol map and aligned state station/port bars.](https://github.com/troy-shi/gg-bond-ev-charging/blob/main/sketches/03_q1.png)
+![Q1 sketch: county proportional-symbol map and aligned state station/port bars.]![Q1: Geographic distribution](../sketches/02_q1.png)
 
 *Figure 1. Proposed Q1 layout. The geographic outline and sample circle positions are schematic; the state bars use the reported sample values. The implemented map will use actual county geometry and joined county data.*
 
@@ -225,7 +225,7 @@ The dot plot will contain one row per eligible county, sorted by the selected me
 
 **Essential interaction.** Changing the measure will update the map colors and legend, the dot positions, the horizontal axis, and the county order. Clicking a county in either view will highlight it in both and display its name, total ports, population, rate, both ranks, and rank improvement. Stable county identifiers will maintain selection across measure changes. Incomplete counties will remain visible on the map with an explanation of why they have no ranked dot.
 
-![Q2 sketch: linked county choropleth, ranked dots, measure toggle, and county detail panel.](https://github.com/troy-shi/gg-bond-ev-charging/blob/main/sketches/03_q2.png)
+![Q2 sketch: linked county choropleth, ranked dots, measure toggle, and county detail panel.]![Q2: Population-adjusted supply](../sketches/03_q2.png)
 
 *Figure 2. Proposed Q2 layout in per-capita mode. Map fills are illustrative rather than observed geographic values. The ranked-dot sample and detail example use reported county values.*
 
@@ -272,7 +272,7 @@ The groups sum to 83,666 stations, matching the shared snapshot total. The two f
 
 The 2026 bar will use a lighter fill and dashed outline, with a visible label stating **“Partial year: through October 30.”** Two side summaries will report **“Before 2015: 1,932”** and **“Missing/invalid date: 0.”** These summaries preserve information that falls outside the main year axis. Hover details will show the exact station count, share of the current snapshot, and flagged-date count. No year slider or historical port-capacity animation is planned.
 
-![Q3 sketch: station counts by recorded opening year, with flagged-date segments and a partial-year style.](https://github.com/troy-shi/gg-bond-ev-charging/blob/main/sketches/03_q3.png)
+![Q3 sketch: station counts by recorded opening year, with flagged-date segments and a partial-year style.]![Q3: Recorded opening dates of current stations](../sketches/04_q3.png)
 
 *Figure 3. Proposed Q3 chart using the reported opening-year totals. Hatching identifies possible bulk-entry dates within the 2020 and 2021 counts; the dashed 2026 bar marks an incomplete calendar year.*
 
