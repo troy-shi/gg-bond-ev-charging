@@ -319,14 +319,22 @@ Nationally there are 98 networks (median 32 per state). ChargePoint operates 58.
 
 | Element | Specification |
 |---|---|
-| Title | "Who operates the stations, and which plugs they list — [State]" |
-| Control | Dropdown: "United States (all)" + 50 states + DC |
-| Left: bars | Top 10 networks by distinct stations + one "All other networks" bar; x = stations (axis rescales per state, labeled). "Non-Networked" bar in neutral gray. |
-| Right: heatmap | Same row order as the bars; columns = connectors (CCS1, CHAdeMO, J1772, NACS, Other). Cell color = % of the network's stations with known connectors that list it, **fixed 0–100% sequential scale** across all states, with the % printed in each cell. |
-| Hover | e.g. "J1772: 77 of 413 stations (18.6%)". Numerator and denominator always shown |
-| Notes | "A station can list several connectors, so rows can sum to more than 100%. Listed connectors describe stations, not individual ports, and do not guarantee access for every vehicle." + "Stations with no connector listed: n" |
+| Title | "Find the right connection." |
+| State selector | A dropdown includes "United States (all)", the 50 states, and DC. The sketch shows New York. Selecting a different area updates both the bars and the heatmap. |
+| Network rows | Show the top 10 network categories by distinct station count, followed by "All other networks". "Non-Networked" remains a separate category and uses a gray bar. |
+| Bars | Bar length represents the number of distinct stations. Counts are printed beside the bars, and the axis starts at zero. |
+| Heatmap | Rows match the network bars. Columns are CCS1, CHAdeMO, J1772, NACS, and Other. Each cell shows the percentage of stations with known connector information that list that connector. |
+| Color scale | A fixed 0–100% sequential green scale is used across states. Darker cells indicate higher percentages. Each cell also displays its value. |
+| Hover | Shows the connector count and denominator, for example: "Tesla Destination / J1772: 77 of 413 stations (18.6%)." |
+| Missing data | A percentage is shown as "n/a" when no stations in that group have known connector information. This is different from 0%, which means none of the stations with known information list that connector. |
 
-![Q5 sketch: state dropdown, network bars and connector heatmap](../sketches/Q5.png)
+![Q5 sketch: top 10 networks and other networks, with station bars and a connector heatmap](../sketches/Q5.png)
+
+**Reading notes:** A station can list several connector types, so the percentages in a row can add up to more than 100%. These percentages describe stations, not individual charging ports, and a listed connector does not guarantee access for every vehicle.
+
+"Other*" counts stations listing at least one connector outside CCS1, CHAdeMO, J1772, and NACS. Each station is counted once in this column, even if it lists several other connector types. For "All other networks", percentages are calculated from the combined station counts, rather than by averaging the networks' percentages. New York has 0 stations with missing connector information in this snapshot.
+
+Source: AFDC snapshot 2026-10-30. The image is a static sketch of the planned state selection and hover interactions.
 
 ### 3.6 Q6. Income and rural-urban context
 
@@ -357,17 +365,30 @@ Excluded: De Baca County, NM (income not published by ACS) and Solano County, CA
 
 **Sketch: views and encodings**
 
+**Design update:** We kept the two scatterplots and added a smaller linked county map and a selection summary. The scatterplots show the relationship between income and charging supply, while the map shows where the selected counties are located.
+
 | Element | Specification |
 |---|---|
-| Title | "Higher-income counties tend to have more chargers per resident, but the spread is wide" |
-| Layout | Two scatterplots side by side: **All ports per 100k** \| **DC fast ports per 100k**, with **identical x and y scales** |
-| x | Median household income, $20k–$190k, linear, ticks every $40k |
-| y | Ports per 100k, **sqrt scale** 0–1,700 (keeps zeros visible on the axis; high outliers labeled) |
-| Marks | Metro = filled **circle**, Nonmetro = hollow **triangle**, plus two contrasting colors (shape + color, not color alone). Opacity 0.5 for overplotting. Zero-rate counties sit on the baseline. |
-| Hover | County, state, RUCC code + description, population, ports, income ± MOE |
-| Note | Per-capita note from §1.5 + "Association only; income or rurality does not imply cause. Small income differences are within the ACS margin of error." |
+| Title | "Charging in context." |
+| Main views | Two scatterplots show all charging ports per 100,000 residents and DC fast ports per 100,000 residents. Each point represents one county. |
+| Horizontal axis | Median household income in 2024 USD, using a linear scale shared by both plots. |
+| Vertical axis | Ports per 100,000 residents, using the same square-root scale from 0 to 1,700 in both plots. Counties with zero recorded ports remain visible on the baseline. |
+| Marks | Metro counties use green circles. Nonmetro counties use gold filled triangles. Color and shape both identify county type. |
+| County-type filter | A dropdown lets readers view all counties, metro counties, or nonmetro counties. |
+| Brushing | Readers can drag a rectangle in either scatterplot to select counties. The same counties are highlighted in both plots and on the map; counties outside the selection are faded. |
+| Linked map | A smaller county map below the scatterplots locates the selected counties. Green and gold match the metro and nonmetro categories above. Excluded counties use a separate gray style. |
+| Selection summary | Shows the number of selected counties, the metro/nonmetro split, the selected ranges, and the median total and DC fast rates across the selected counties. |
+| Reset | "Clear selection / Reset" clears the brush and returns the county-type filter to All. |
+| Hover | Shows county and state, population, port counts, charging rates, metro/nonmetro status, and income with its ACS margin of error. |
+| Exclusions | The analysis includes 3,142 counties. De Baca County, NM is excluded because income is unavailable, and Solano County, CA is excluded because port counts are incomplete. |
 
-![Q6 sketch: income vs. ports per 100k scatterplots, metro and nonmetro](../sketches/Q6.png)
+![Q6 sketch: linked income and charging-supply scatterplots, county map, and selection summary](../sketches/Q6.png)
+
+The example selection covers household incomes of $60,000–$100,000 and total charging rates of 100–400 ports per 100,000 residents. It contains 273 counties: 104 metro and 169 nonmetro. The map locates this same selection.
+
+**Interpretation:** Ports per 100,000 residents measures recorded public charging supply relative to the resident population. It does not account for EV ownership, traffic, visitors, or charger availability. The plots show association, not causation. Small differences in income may fall within the ACS margin of error.
+
+Source: AFDC snapshot 2026-10-30; ACS 2020–2024 five-year estimates; USDA RUCC 2023. The image is a static sketch of the planned linked interactions.
 
 ### 3.7 Q7. Counties for closer review ★ (**cutoffs revised, see C2/C3**)
 
