@@ -9,7 +9,7 @@ CS-GY 6313 Information Visualization | Fall 2026 | **Team 9: GG BOND**
 | Zhangzhuoyue Shi | zs3699 |
 | Yaxi Wang | yw10340 |
 
-**GitHub repository:** https://github.com/troy-shi/gg-bond-ev-charging (private; shared with `ctsilva` and `kimryan0416`)
+**GitHub repository:** https://github.com/troy-shi/gg-bond-ev-charging (public)
 **Data access and run instructions:** see the repository `README.md`.
 
 ---
