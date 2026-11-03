@@ -24,7 +24,8 @@ A D3 visual narrative on how public EV charging supply is distributed across the
 scripts/00_download.sh        downloads every raw dataset into data/raw/
 scripts/01_build_tables.py    cleaning, county spatial join, all processed tables, QA report
 scripts/02_make_samples.py    sample tables + headline numbers used in the report (docs/samples/)
-scripts/03_make_sketch_layouts.py  Excalidraw layout drafts for storyboard, intro, Q7
+scripts/03_make_sketch_layouts.py  AI-generated Excalidraw reference layouts for storyboard, intro, Q7 (see AI-use statement)
+scripts/04_make_sketch_pptx.js     AI-generated reference slides for the same sketches (pptxgenjs)
 scripts/sketch_render/       local renderer that exports those layouts to PNG
 data/raw/                     raw downloads (git-ignored; recreate with 00_download.sh)
 data/processed/               processed CSVs, qa_report.json, snapshot_metadata.json
@@ -75,6 +76,6 @@ Column definitions and data-handling decisions are in §1 of the [M2 report](doc
 
 Each team member reports their own AI use below: the tool, what it was used for, and how the output was checked. A member who used no AI writes "No AI used."
 
-- **Zhangzhuoyue Shi** (data pipeline; report §0–§2, §3.7, §4–§8; storyboard, intro and Q7 sketches): `<to be completed by Zhangzhuoyue>`
+- **Zhangzhuoyue Shi** (data pipeline; report §0–§2, §3.7, §4–§8; storyboard, intro and Q7 sketches): Claude (Anthropic), used through Claude Code, wrote and debugged the scripts in `scripts/` (download, cleaning, point-in-polygon county join, processed tables, sample tables) and drafted the structure and wording of the README and of report §0–§2 and §3.7–§7. I reviewed the code, re-ran the pipeline, checked the QA counts and sample rows against the raw AFDC/ACS files, and revised the text. For the Q7, storyboard and intro sketches, Claude wrote the sketch specifications, step-by-step drawing instructions and a data sheet with every value, and produced reference layouts (`scripts/03_make_sketch_layouts.py`, `scripts/04_make_sketch_pptx.js`). The final images were assembled in Excalidraw from these materials, and I checked every value on them against the processed data. The course discourages AI-generated sketches, so we disclose this use here.
 - **Zihang Yu** (Q1–Q3 sketches; report §3.1–§3.3): `<to be completed by Zihang>`
-- **Yaxi Wang** (Q4–Q6 sketches; report §3.4–§3.6): `<Based on the previous discussion, I made a new improvement. AI helped me to optimize the general layout of the whole sketch, which was a little sketching before, helped me to add the elements of cars and charging piles, and adjusted the color of my sketch to simplify the color and make it look less complex.>`
+- **Yaxi Wang** (Q4–Q6 sketches; report §3.4–§3.6): Based on the previous discussion, I made a new improvement. AI helped me to optimize the general layout of the whole sketch, which was a little sketching before, helped me to add the elements of cars and charging piles, and adjusted the color of my sketch to simplify the color and make it look less complex.
