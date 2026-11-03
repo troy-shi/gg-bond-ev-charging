@@ -115,12 +115,20 @@ The article is a single scroll. Each step answers one question and sets up the n
 | Q1 | County port map + state bars | Supply is concentrated on the coasts and in big metros | "But big places have more people. What if we divide by residents?" |
 | Q2 | Linked choropleth + ranked dot plot ★ | Rankings reshuffle; small counties jump | "When did these stations appear?" |
 | Q3 | Opening-year bars | Most stations in today's data are recent, with caveats | "Not all chargers are equal. How fast, and which plug?" |
-| Q4 | Level shares + DC fast rate | States differ in fast-charging supply | "Who runs them, and which cars can plug in?" |
+| Q4 | State map (DC fast/100k or Level 2 share) + selected-state panel | DC fast supply per resident varies more than five-fold (LA 9.1 vs. VT 52.1) | "Who runs them, and which cars can plug in?" |
 | Q5 | Network bars + connector heatmap ★ | A few networks dominate; plug standards differ by network | "Does supply follow income or rurality?" |
-| Q6 | Two scatterplots | Weak positive association; nonmetro counties lower | "Which counties combine all three conditions?" |
-| Q7 | Sliders + map + table ★ | An adjustable shortlist, not a verdict | Conclusion |
+| Q6 | Two scatterplots with shared axes; brushing highlights counties on a map | Weak positive association; nonmetro counties lower | "Which counties combine all three conditions?" |
+| Q7 | Sliders → summary + map + table ★ | An adjustable shortlist, not a verdict | Conclusion |
 
-★ = one of the three essential coordinated interactions.
+★ = one of the three essential coordinated interactions. Q4 (click a state) and Q6 (brush a scatterplot) add secondary interactions, shown with dashed red frames in the storyboard.
+
+![Storyboard sketch: eight steps from Intro to Q7 with transitions](../sketches/storyboard.png)
+
+*Prepared by Zhangzhuoyue Shi from written specifications and a data sheet drafted with Claude (Anthropic); see [§8](#8-ai-use-statement) for AI use.*
+
+![Intro explainer sketch: station, port, charging level, connector](../sketches/intro.png)
+
+*Prepared by Zhangzhuoyue Shi from written specifications and a data sheet drafted with Claude (Anthropic); see [§8](#8-ai-use-statement) for AI use.*
 
 ---
 
@@ -461,6 +469,8 @@ Observations:
 
 ![Q7 sketch: threshold sliders, screening map and table](../sketches/q7.png)
 
+*Prepared by Zhangzhuoyue Shi from written specifications and a data sheet drafted with Claude (Anthropic); see [§8](#8-ai-use-statement) for AI use.*
+
 ---
 
 ## 4. Essential interactions (feedback point 3)
@@ -471,7 +481,7 @@ Observations:
 | 2 | State dropdown | Q5 network bars ↔ connector heatmap | 52 states × ~32 networks cannot be shown at once |
 | 3 | Threshold sliders + county selection | Q7 sliders → summary panel + map + table; map ↔ table | Shows that the shortlist depends on the cutoffs |
 
-All other views use hover tooltips only.
+Q4 (click a state to open its profile) and Q6 (brush a scatterplot to highlight counties on the map) add secondary interactions. Q1 and Q3 use hover tooltips only.
 
 ## 5. Design checks applied to every sketch
 
