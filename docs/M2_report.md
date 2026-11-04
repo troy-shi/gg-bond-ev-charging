@@ -155,11 +155,13 @@ The article is a single scroll. Each step answers one question and sets up the n
 
 Sketch convention: every sketch shows the title, axis labels with units, the legend, the data source and snapshot date, the permanent notes, and the interactions marked in red.
 
-### 3.1 Q1. Geographic Distribution
+### 3.1 Q1. Geographic distribution
+
+*Section owner: Zihang Yu*
 
 **Research question.** Where are public charging stations and ports concentrated across states, and what local patterns appear within states?
 
-**Data and transformations.** We use the shared `county_summary.csv` and `state_summary.csv` tables described in Section 1. The underlying AFDC snapshot is dated October 30, 2026 and covers available public electric charging stations in the 50 states and Washington, DC. A station represents a physical charging location, while a port represents capacity to charge one vehicle at a time. Comparing both measures allows us to distinguish the number of locations from the number of charging ports they provide.[^ai-q123]
+**Data and transformations.** We use the shared `county_summary.csv` and `state_summary.csv` tables described in Section 1. The underlying AFDC snapshot is dated October 30, 2026 and covers available public electric charging stations in the 50 states and Washington, DC. A station represents a physical charging location, while a port represents capacity to charge one vehicle at a time. Comparing both measures allows us to distinguish the number of locations from the number of charging ports they provide. (AI use for Q1–Q3: see [§8](#8-ai-use-statement).)
 
 The shared pipeline assigns stations to counties using a spatial join, counts distinct station IDs, and sums ports across Level 1, Level 2, and DC fast charging. State measures are read from the shared state summary. County aggregates retain counties with no recorded stations, as well as flags for incomplete port counts. Under the team's cleaning rule, a blank level count is treated as zero when another level has a reported count; a station with all three level counts blank remains incomplete. Missing port information is therefore kept distinct from a verified zero.
 
@@ -190,7 +192,9 @@ The two bar panels will show stations and ports on separately labeled linear axe
 
 This view motivates Q2: places with large populations may have many ports in absolute terms, so we next compare supply relative to the number of residents.
 
-### 3.2 Q2. Population-Adjusted Supply
+### 3.2 Q2. Population-adjusted supply ★
+
+*Section owner: Zihang Yu*
 
 **Research question.** How do county rankings differ between total ports and ports per 100,000 residents?
 
@@ -235,7 +239,9 @@ A permanent note will state that ports per 100,000 residents measure recorded su
 
 Having compared where current supply is located and how population adjustment changes the ranking, Q3 examines the recorded opening dates of stations present in the snapshot.
 
-### 3.3 Q3. Recorded Opening Dates of Current Stations
+### 3.3 Q3. Recorded opening dates of current stations (**revised, see C1**)
+
+*Section owner: Zihang Yu*
 
 **Research question.** Among stations present in our snapshot, how many have recorded opening dates in each year since 2015?
 
