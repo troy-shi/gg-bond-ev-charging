@@ -186,7 +186,7 @@ The two bar panels will show stations and ports on separately labeled linear axe
 
 ![Q1 sketch: county proportional-symbol map and aligned state station/port bars.](../sketches/02_q1.png)
 
-*Figure 1. Proposed Q1 layout. The geographic outline and sample circle positions are schematic; the state bars use the reported sample values. The implemented map will use actual county geometry and joined county data.* *AI use: this sketch was generated with AI assistance; see [§8](#8-ai-use-statement).*
+*Figure 1. Proposed Q1 layout. The geographic outline and sample circle positions are schematic; the state bars use the reported sample values. The implemented map will use actual county geometry and joined county data.* *AI use: this sketch was generated with AI assistance (Codex, OpenAI); see [§8](#8-ai-use-statement).*
 
 **Preliminary interpretation and limitations.** The shared snapshot shows substantial concentration at the state level: California accounts for approximately 26.5% of reported ports, and the five leading states together account for approximately 49.7%. Station and port counts also describe different aspects of supply: Massachusetts has more recorded stations than Texas, but fewer total ports. These comparisons describe the distribution of recorded infrastructure. They do not establish whether an area has enough charging capacity for residents, visitors, or highway traffic, and they do not measure reliability, price, or waiting time.
 
@@ -231,7 +231,7 @@ The dot plot will contain one row per eligible county, sorted by the selected me
 
 ![Q2 sketch: linked county choropleth, ranked dots, measure toggle, and county detail panel.](../sketches/03_q2.png)
 
-*Figure 2. Proposed Q2 layout in per-capita mode. Map fills are illustrative rather than observed geographic values. The ranked-dot sample and detail example use reported county values.* *AI use: this sketch was generated with AI assistance; see [§8](#8-ai-use-statement).*
+*Figure 2. Proposed Q2 layout in per-capita mode. Map fills are illustrative rather than observed geographic values. The ranked-dot sample and detail example use reported county values.* *AI use: this sketch was generated with AI assistance (Codex, OpenAI); see [§8](#8-ai-use-statement).*
 
 **Preliminary interpretation and limitations.** Population adjustment changes the comparison considerably. Los Angeles County ranks first by total ports but 150th per capita. Gilpin County has 99 ports and 5,901 residents, placing it 408th by count and first per capita. Thomas County has only two ports, yet its population of 564 places it 49th per capita. These examples explain why the population denominator and raw count must remain visible beside the rate.
 
@@ -280,7 +280,7 @@ The 2026 bar will use a lighter fill and dashed outline, with a visible label st
 
 ![Q3 sketch: station counts by recorded opening year, with flagged-date segments and a partial-year style.](../sketches/04_q3.png)
 
-*Figure 3. Proposed Q3 chart using the reported opening-year totals. Hatching identifies possible bulk-entry dates within the 2020 and 2021 counts; the dashed 2026 bar marks an incomplete calendar year.* *AI use: this sketch was generated with AI assistance; see [§8](#8-ai-use-statement).*
+*Figure 3. Proposed Q3 chart using the reported opening-year totals. Hatching identifies possible bulk-entry dates within the 2020 and 2021 counts; the dashed 2026 bar marks an incomplete calendar year.* *AI use: this sketch was generated with AI assistance (Codex, OpenAI); see [§8](#8-ai-use-statement).*
 
 **Preliminary interpretation and limitations.** The table describes when stations in the current dataset were recorded as opening. For example, the 2021 group contains 12,990 stations, but 6,694 of them share a single recorded date. That feature requires a visible explanation rather than an interpretation of the bar as evidence of a corresponding construction surge. The 2026 count also cannot be compared directly with full-year counts as if all years covered the same observation period.
 
@@ -336,7 +336,7 @@ California's counts are recorded subtotals: one station has all three port-count
 
 ![Q4 sketch: state map with a metric switch and selected-state charging profile](../sketches/05_q4.png)
 
-*AI use: AI helped refine the layout, visual elements and colors of this sketch; see [§8](#8-ai-use-statement).*
+*AI use: Codex (OpenAI) helped refine the layout, visual elements and colors of this sketch; see [§8](#8-ai-use-statement).*
 
 New York illustrates the difference between charging-level mix and supply per resident: 83.7% of its recorded ports are Level 2, while its DC fast rate is 16.8 ports per 100,000 residents.
 
@@ -392,7 +392,7 @@ Nationally there are 98 networks (median 32 per state). ChargePoint operates 58.
 
 ![Q5 sketch: top 10 networks and other networks, with station bars and a connector heatmap](../sketches/06_q5.png)
 
-*AI use: AI helped refine the layout, visual elements and colors of this sketch; see [§8](#8-ai-use-statement).*
+*AI use: Codex (OpenAI) helped refine the layout, visual elements and colors of this sketch; see [§8](#8-ai-use-statement).*
 
 **Reading notes:** A station can list several connector types, so the percentages in a row can add up to more than 100%. These percentages describe stations, not individual charging ports, and a listed connector does not guarantee access for every vehicle.
 
@@ -450,7 +450,7 @@ Excluded: De Baca County, NM (income not published by ACS) and Solano County, CA
 
 ![Q6 sketch: linked income and charging-supply scatterplots, county map, and selection summary](../sketches/07_q6.png)
 
-*AI use: AI helped refine the layout, visual elements and colors of this sketch; see [§8](#8-ai-use-statement).*
+*AI use: Codex (OpenAI) helped refine the layout, visual elements and colors of this sketch; see [§8](#8-ai-use-statement).*
 
 The example selection covers household incomes of $60,000–$100,000 and total charging rates of 100–400 ports per 100,000 residents. It contains 273 counties: 104 metro and 169 nonmetro. The map locates this same selection.
 
@@ -605,5 +605,5 @@ sketches/                    sketches for the storyboard, intro, and Q1–Q7 (PN
 Each team member reports their own AI use below: the tool, what it was used for, and how the output was checked. A member who used no AI writes "No AI used."
 
 - **Zhangzhuoyue Shi** (data pipeline; storyboard, intro and Q7 sketches; report §1.1–§1.2, §2, §3.7, §7; compiled the report): Claude (Anthropic), used through Claude Code, wrote and debugged the data-processing scripts in `scripts/` and drafted the structure and wording of the README and of report §0–§2 and §3.7–§7. I reviewed and re-ran the code, checked the numbers against the raw AFDC/ACS files, and revised the text. For the Q7, storyboard and intro sketches, Claude gave design suggestions, wrote the sketch specifications and a data sheet, and helped verify the values; I made the final sketches in Excalidraw.
-- **Zihang Yu** (Q1–Q3 sketches; report §1.3–§1.5, §3.1–§3.3, §5, §6): AI assistance was used to draft and organize the English prose, format sample tables, and describe visualization designs in Sections 3.1–3.3. The accompanying sketches were also generated with AI assistance.
-- **Yaxi Wang** (Q4–Q6 sketches; report §3.4–§3.6, §4): Based on the previous discussion, I made a new improvement. AI helped me to optimize the general layout of the whole sketch, which was a little sketching before, helped me to add the elements of cars and charging piles, and adjusted the color of my sketch to simplify the color and make it look less complex.
+- **Zihang Yu** (Q1–Q3 sketches; report §1.3–§1.5, §3.1–§3.3, §5, §6): AI assistance (Codex, OpenAI) was used to draft and organize the English prose, format sample tables, and describe visualization designs in Sections 3.1–3.3. The accompanying sketches were also generated with AI assistance.
+- **Yaxi Wang** (Q4–Q6 sketches; report §3.4–§3.6, §4): Based on the previous discussion, I made a new improvement. AI (Codex, OpenAI) helped me to optimize the general layout of the whole sketch, which was a little sketching before, helped me to add the elements of cars and charging piles, and adjusted the color of my sketch to simplify the color and make it look less complex.
