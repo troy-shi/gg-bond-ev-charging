@@ -572,7 +572,7 @@ Q1 and Q3 use hover tooltips only.
 
 ## 6. Plan for Milestone 3 (Nov 16)
 
-*Section owner: Zihang Yu*
+*Section owner: Zihang Yu (text); the M3 task split below was agreed by all three members.*
 
 - **Data for D3:** export `county_summary` joined with simplified 1:20m county geometry as TopoJSON (Q1, Q2, Q6 map, Q7), and `state_summary` with 1:20m state geometry (Q4).
 - **Build order:**
@@ -580,7 +580,7 @@ Q1 and Q3 use hover tooltips only.
   2. Secondary interactions: Q4 (metric switch + state selection + detail panel) and Q6 (brushing + county-type filter + linked map + selection summary). Q6 needs one shared selection state for the two plots, the map and the summary.
   3. Static views with hover: Q1 and Q3.
 - **Fallback:** if Q4 or Q6 is not stable by Nov 16, submit the hover-only version listed in §4 and finish the interaction for Milestone 4.
-- Write the intro section and the transitions from the storyboard.
+- Write the intro section and the transitions from the storyboard (Zhangzhuoyue Shi).
 - **Task split:** each member implements the D3 views for the three sketches they drew: Zhangzhuoyue Shi — intro, storyboard transitions and Q7; Zihang Yu — Q1, Q2 and Q3; Yaxi Wang — Q4, Q5 and Q6. Report sections stay with the owners named under each heading. Because Yaxi's three views are all interactive, the team will review progress after the core views are done and rebalance Q4 or Q6 if needed.
 
 ## 7. Repository contents
