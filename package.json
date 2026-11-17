@@ -1,0 +1,17 @@
+{
+  "name": "gg-bond-ev-charging",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "observable preview --host 127.0.0.1",
+    "build": "observable build",
+    "test": "node --test tests/q4.test.js"
+  },
+  "dependencies": {
+    "@observablehq/framework": "^1.13.4",
+    "d3": "^7.9.0"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}
