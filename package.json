@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "observable preview --host 127.0.0.1",
     "build": "observable build",
-    "test": "node --test tests/*.test.js",
+    "test": "node --test",
     "data:q5": "node scripts/build_q5_data.js",
-    "data:q6": "node scripts/build_q6_data.js"
+    "data:q6": "node scripts/build_q6_data.js",
+    "data:q123": "node scripts/build_q123_data.js"
   },
   "dependencies": {
     "@observablehq/framework": "^1.13.4",
