@@ -62,7 +62,7 @@ npm run build       # production site in dist/
 npm run data:q123   # optional: recopy frozen tables and validate joins/totals
 ```
 
-The [M3 report](docs/M3_report.md) includes screenshots, findings, limitations and the detailed [Milestone 3 AI-use statement](docs/M3_report.md#4-ai-use-statement). See [`docs/Q1_Q3_HANDOFF.md`](docs/Q1_Q3_HANDOFF.md) for Chinese review/submission instructions. Q7 is a separate teammate's pending contribution.
+The [M3 report](docs/M3_report.md) includes screenshots, findings, limitations and the detailed [Milestone 3 AI-use statement](docs/M3_report.md#ai-use-statement). See [`docs/Q1_Q3_HANDOFF.md`](docs/Q1_Q3_HANDOFF.md) for Chinese review/submission instructions. Q7 is a separate teammate's pending contribution.
 
 ## Rebuild the original data pipeline (optional)
 
@@ -105,7 +105,7 @@ Column definitions and data-handling decisions are in §1 of the [M2 report](doc
 
 ## AI-use statement
 
-**Milestone 3:** Q1–Q3 implementation, documentation, tests and screenshots used substantial assistance from OpenAI Codex. See the detailed, member-specific disclosure in [M3 report §4](docs/M3_report.md#4-ai-use-statement). The entries below are retained as the Milestone 2 record.
+**Milestone 3:** Q1–Q3 implementation, documentation, tests and screenshots used substantial assistance from OpenAI Codex. See the detailed, member-specific disclosure in [M3 report AI-use statement](docs/M3_report.md#ai-use-statement). The entries below are retained as the Milestone 2 record.
 
 Each team member reports their own AI use below: the tool, what it was used for, and how the output was checked. A member who used no AI writes "No AI used."
 

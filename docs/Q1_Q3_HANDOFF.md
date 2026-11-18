@@ -25,7 +25,7 @@ npm run dev
 2. Q2：默认选中 Gilpin County。点击 `Total ports`，应仍保留同一个县；它的总量排名 #408、人均排名 #1。从菜单选择 Los Angeles County, CA，应看到 #1 与 #150；Thomas County, NE 应看到 2 个端口、564 人口、#2,059 与 #49。小人口警告不等于数据错误。
 3. Q2：选择 Solano County, CA，应显示端口缺失、不参与排名，而不是 0。选择 Blount County, AL，应显示 0 端口且参与排名。点击地图、点图或使用下拉菜单会更新同一个县的详情。
 4. Q3：2021 年总数 12,990 包含 6,694 条共享日期记录；2020 年总数 5,281 包含 1,935 条共享日期记录。斜线段不是额外增加的站点。2026 年只到 10 月 30 日，不能当作完整年度比较；这个图也不能还原全部充电建设历史。
-5. 阅读 `docs/M3_report.md` 的 §3.1–§3.3 与 §4。AI 说明如实披露本次代码、报告、测试和截图的 AI 辅助程度；你完成个人检查或修改之后，应按实际情况更新自己的贡献描述。
+5. 阅读 `docs/M3_report.md` 的 §3.1–§3.3 与 AI-use statement 小标题。AI 说明如实披露本次代码、报告、测试和截图的 AI 辅助程度；你完成个人检查或修改之后，应按实际情况更新自己的贡献描述。
 
 ## 已准备的提交内容
 
@@ -50,7 +50,7 @@ Repository: https://github.com/troy-shi/gg-bond-ev-charging
 Report: [已合并分支上的 docs/M3_report.md 链接]
 Run instructions: repository README, “How to run the D3 visualizations”
 Q1–Q3 implementation and write-up: Zihang Yu (zy3493)
-AI-use disclosure: report Section 4
+AI-use disclosure: report “AI-use statement” subsection
 ```
 
 这是 Q1–Q3 的交付，不能据此宣称整个团队作业已经完成。Q7 实现与其负责人的 M3 AI-use statement 仍需由对应成员补齐。截图所示截止时间为 2026-11-16 23:59；页面可访问到 12 月 11 日不表示截止日延期。提交前确认课程的迟交安排，最后点击课程平台的 Submit 并检查成功回执。
