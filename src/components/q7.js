@@ -8,6 +8,7 @@ const integer = d3.format(','), decimal = d3.format('.1f');
 const money = v => `$${integer(Math.trunc(v))}`;
 const num = v => v === null || v === undefined || Number.isNaN(v) ? '—' : integer(v);
 const rate = v => v === null || v === undefined ? '—' : decimal(v);
+const moneyMoe = d => d.income === null ? '—' : d.incomeMoe === null ? money(d.income) : `${money(d.income)} ± ${integer(d.incomeMoe)}`;
 const colors = {dark: '#193c34', light: '#dfe7dd', white: '#ffffff', outline: '#193c34'};
 const STATUSES = [
   {key: 'selected-none', label: 'Selected, no stations recorded', short: 'Selected · 0 stations'},
@@ -32,7 +33,7 @@ const COLUMNS = [
   {key: 'population', title: 'Population', get: d => d.population, show: num},
   {key: 'total', title: 'Ports / 100k', get: d => d.total, show: rate},
   {key: 'dc', title: 'DC fast / 100k', get: d => d.dc, show: rate},
-  {key: 'income', title: 'Income', get: d => d.income, show: v => v === null ? '—' : money(v)},
+  {key: 'income', title: 'Income ± MOE', get: d => d.income, label: d => moneyMoe(d) + (d.near ? ' · near cutoff' : '')},
   {key: 'type', title: 'Metro / nonmetro', text: true, get: d => d.type},
   {key: 'status', title: 'Status', text: true, get: d => statusText[d.status]}
 ];
@@ -53,7 +54,7 @@ export function createQ7(rows, geography) {
     <section class="panel q7-summary" aria-label="Selection summary"><h2><span class="q7-step">02</span> Review the selected counties</h2>
       <div class="q7-card"><div class="q7-big"><strong class="q7-count"></strong> <span>counties selected</span></div>
       <div class="q7-delta"></div></div>
-      <div class="q7-bar" role="img"></div><div class="q7-split"></div>
+      <div class="q7-bar" role="img"></div><div class="q7-split"></div><p class="q7-uncertain"></p>
       <span class="q7-announcement sr-only" role="status" aria-live="polite"></span></section>
     <section class="panel q7-map-panel" aria-label="County map"><h2>County map</h2>
       <div class="q7-map-wrap"></div><ul class="q7-legend"></ul><p class="q7-ne-note"></p></section></div>
@@ -88,7 +89,7 @@ export function createQ7(rows, geography) {
   const line = d3.line().curve(d3.curveLinearClosed);
   const tooltip = root.select('.q7-tooltip');
   let active = null, state, sortKey = 'total', sortDir = 1, showNE = false;
-  const statusOf = new Map();
+  const statusOf = new Map(), nearOf = new Map();
 
   const paths = map.append('g').selectAll('path').data(geography.counties).join('path')
     .attr('class', 'q7-county').attr('data-fips', d => d.id).attr('d', d => d.rings.map(line).join(''))
@@ -130,9 +131,10 @@ export function createQ7(rows, geography) {
       `${d.type} · Population ${num(d.population)}`,
       `All ports: ${num(d.ports)} · ${rate(d.total)} per 100k`,
       `DC fast: ${num(d.dcPorts)} · ${rate(d.dc)} per 100k`,
-      `Median household income: ${d.income === null ? 'unavailable' : money(d.income)}`,
+      `Median household income: ${d.income === null ? 'unavailable' : moneyMoe(d)} (90% MOE)`,
       `Status: ${statusText[st]}`
     ];
+    if (nearOf.get(id)) lines.push('The income cutoff is within this county\'s margin of error.');
     for (const l of lines) tooltip.append('div').text(l);
     tooltip.attr('hidden', null);
     const box = root.node().getBoundingClientRect(), tip = tooltip.node().getBoundingClientRect();
@@ -161,11 +163,11 @@ export function createQ7(rows, geography) {
         const tr = enter.append('tr').attr('data-fips', d => d.id).attr('tabindex', 0)
           .on('click', (event, d) => activate(d.id, false))
           .on('keydown', (event, d) => { if (event.key === 'Enter') activate(d.id, false); });
-        tr.selectAll('td').data(d => COLUMNS.map(c => ({c, d}))).join('td')
-          .attr('class', x => x.c.text ? 'is-text' : null)
-          .text(x => x.c.show ? x.c.show(x.c.get(x.d)) : x.c.get(x.d));
         return tr;
-      }).order().classed('is-active', d => d.id === active);
+      }).order().classed('is-active', d => d.id === active)
+      .selectAll('td').data(d => COLUMNS.map(c => ({c, d}))).join('td')
+      .attr('class', x => x.c.text ? 'is-text' : null)
+      .text(x => x.c.label ? x.c.label(x.d) : x.c.show ? x.c.show(x.c.get(x.d)) : x.c.get(x.d));
   }
 
   function renderActive() {
@@ -190,7 +192,7 @@ export function createQ7(rows, geography) {
     const pct = readPct();
     state = screen(counties, pct);
     const {cut, summary: s} = state;
-    for (const r of state.rows) statusOf.set(r.id, r.status);
+    for (const r of state.rows) { statusOf.set(r.id, r.status); nearOf.set(r.id, r.near); }
     paths.attr('data-status', d => statusOf.get(d.id)).attr('fill', d => fillOf(statusOf.get(d.id)))
       .attr('stroke-dasharray', d => statusOf.get(d.id) === 'not-evaluated' ? '2 1.5' : null);
     dots.attr('display', d => statusOf.get(d.id) === 'selected-some' ? null : 'none');
@@ -203,6 +205,7 @@ export function createQ7(rows, geography) {
     root.select('.q7-count').text(integer(s.selected));
     root.select('.q7-delta').text(`${integer(s.none)} with no stations · +${integer(s.added)} / −${integer(s.removed)} vs default`);
     root.select('.q7-split').text(`${integer(s.nonmetro)} nonmetro / ${integer(s.metro)} metro`);
+    root.select('.q7-uncertain').text(`Borderline: ${integer(s.nearIn)} selected counties have the income cutoff within their margin of error, and ${integer(s.nearOut)} counties that meet both rate cutoffs are just above it within theirs.`);
     const bar = root.select('.q7-bar').attr('aria-label', `${integer(s.none)} selected counties with no stations, ${integer(s.some)} with some stations`);
     bar.selectAll('span').data([['none', s.none, `${integer(s.none)} no stations`], ['some', s.some, `${integer(s.some)} some stations`]])
       .join('span').attr('class', d => `q7-seg q7-seg-${d[0]}`)

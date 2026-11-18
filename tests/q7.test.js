@@ -211,3 +211,45 @@ test('hover tooltip shows county, rates, income and status', () => {
   assert.ok(tip.textContent.includes(d.name));
   assert.ok(tip.textContent.includes('Selected'));
 });
+
+// Borderline counties computed straight from the processed CSV, independent of q7-data.js.
+const nearFromCsv = pct => {
+  const el = csv.filter(r => r.q7_eligible === 'True');
+  const cutOf = (p, k) => d3.quantile(el, p, r => +r[k]);
+  const cut = {total: cutOf(pct.total, 'ports_per_100k'), dc: cutOf(pct.dc, 'dcfc_per_100k'), income: cutOf(pct.income, 'median_hh_income')};
+  const near = el.filter(r => +r.ports_per_100k <= cut.total && +r.dcfc_per_100k <= cut.dc && r.median_hh_income_moe !== ''
+    && Math.abs(+r.median_hh_income - cut.income) <= +r.median_hh_income_moe);
+  const inside = near.filter(r => +r.median_hh_income <= cut.income);
+  return {nearIn: inside.length, nearOut: near.length - inside.length, ids: new Set(inside.map(r => r.county_fips))};
+};
+
+test('income MOE is kept and borderline counties match the CSV', () => {
+  const moe = new Map(csv.map(r => [r.county_fips, r.median_hh_income_moe === '' ? null : +r.median_hh_income_moe]));
+  for (const d of counties) assert.equal(d.incomeMoe, moe.get(d.id), d.id);
+  for (const pct of [Q7_DEFAULT, {total: 0.6, dc: 0.6, income: 0.75}, {total: 0.25, dc: 0.25, income: 0.25}]) {
+    const want = nearFromCsv(pct), {rows, summary} = screen(counties, pct);
+    assert.equal(summary.nearIn, want.nearIn, JSON.stringify(pct));
+    assert.equal(summary.nearOut, want.nearOut, JSON.stringify(pct));
+    assert.deepEqual(new Set(rows.filter(d => d.near && d.status.startsWith('selected')).map(d => d.id)), want.ids);
+  }
+});
+
+test('table, tooltip and summary show income MOE and borderline counties', () => {
+  const {q, qa, set, dom} = mount();
+  const want = nearFromCsv(Q7_DEFAULT);
+  assert.ok(want.nearIn > 0);
+  const note = q('.q7-uncertain').textContent;
+  assert.ok(note.includes(`${fmt(want.nearIn)} selected counties`));
+  assert.ok(note.includes(`${fmt(want.nearOut)} counties`));
+  const col = qa('.q7-table thead th').findIndex(th => th.dataset.key === 'income');
+  const flagged = () => new Set(qa('.q7-table tbody tr')
+    .filter(tr => tr.children[col].textContent.includes('near cutoff')).map(tr => tr.dataset.fips));
+  assert.deepEqual(flagged(), want.ids);
+  const id = [...want.ids][0], d = byId.get(id);
+  assert.ok(q(`.q7-table tbody tr[data-fips="${id}"]`).children[col].textContent.startsWith(`$${fmt(d.income)} ± ${fmt(d.incomeMoe)}`));
+  q(`.q7-county[data-fips="${id}"]`).dispatchEvent(new dom.window.MouseEvent('pointermove', {bubbles: true, clientX: 10, clientY: 10}));
+  assert.ok(q('.q7-tooltip').textContent.includes(`± ${fmt(d.incomeMoe)}`));
+  assert.ok(q('.q7-tooltip').textContent.includes('margin of error'));
+  set('income', 75);
+  assert.deepEqual(flagged(), nearFromCsv({...Q7_DEFAULT, income: 0.75}).ids);
+});
