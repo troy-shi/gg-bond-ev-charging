@@ -11,9 +11,9 @@ const LEVELS = [
 // Storyline: transitions are copied from the storyboard table in docs/M2_report.md §2.
 const OPENING = "Let's start with where chargers are.";
 const STORY = [
-  {name: 'Geographic distribution', next: 'But big places have more people. What if we divide by residents?'},
-  {name: 'Population-adjusted supply', next: 'When did these stations appear?'},
-  {name: 'Opening dates', next: 'Not all chargers are equal. How fast, and which plug?'},
+  {name: 'Geographic distribution', next: 'But big places have more people. What if we divide by residents?', href: './q1'},
+  {name: 'Population-adjusted supply', next: 'When did these stations appear?', href: './q2'},
+  {name: 'Opening dates', next: 'Not all chargers are equal. How fast, and which plug?', href: './q3'},
   {name: 'Charging-level mix', next: 'Who runs them, and which cars can plug in?', href: './q4'},
   {name: 'Networks and connectors', next: 'Does supply follow income or rurality?', href: './q5'},
   {name: 'Income and rural–urban context', next: 'Which counties combine all three conditions?', href: './q6'},
@@ -91,8 +91,7 @@ export function createIntro(states, networks) {
     item.append('span').attr('class', 'intro-q').text(`Q${i + 1}`);
     item.append(() => document.createTextNode(' '));
     const title = item.append('span').attr('class', 'intro-name');
-    if (d.href) title.append('a').attr('href', d.href).text(d.name);
-    else title.text(d.name).append('em').text(' (coming)');
+    title.append('a').attr('href', d.href).text(d.name);
     item.append(() => document.createTextNode(' '));
     item.append('span').attr('class', 'intro-next').text(d.next);
   });

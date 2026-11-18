@@ -52,5 +52,5 @@ export function annualGroups(rows) {
 }
 
 export function navigation(current = '') {
-  return `<nav class="page-nav" aria-label="Project questions"><a href="/" ${current === 'home' ? 'aria-current="page"' : ''}>Overview</a>${[1,2,3,4,5,6].map(n => `<a href="/questions/q${n}" ${current === `q${n}` ? 'aria-current="page"' : ''}>Q${n} · ${['','Geography','Per capita','Opening years','Charging levels','Networks','Income'][n]}</a>`).join('')}</nav>`;
+  return `<nav class="page-nav" aria-label="Project questions"><a href="/" ${current === 'home' ? 'aria-current="page"' : ''}>Overview</a><a href="/questions/intro" ${current === 'intro' ? 'aria-current="page"' : ''}>Intro</a>${[1,2,3,4,5,6,7].map(n => `<a href="/questions/q${n}" ${current === `q${n}` ? 'aria-current="page"' : ''}>Q${n} · ${['','Geography','Per capita','Opening years','Charging levels','Networks','Income','Closer look'][n]}</a>`).join('')}</nav>`;
 }

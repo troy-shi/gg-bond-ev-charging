@@ -73,7 +73,7 @@ test('footnote counts incomplete stations from the data', () => {
   assert.match(ui.querySelector('.intro-note').textContent, new RegExp(`${n} station`));
 });
 
-test('storyline: transitions once each, in order, Q4-Q7 linked', () => {
+test('storyline: transitions once each, in order, Q1-Q7 linked', () => {
   assert.equal(transitions.length, 8);
   const ui = mount();
   const lead = ui.querySelector('.intro-lead').textContent;
@@ -87,7 +87,6 @@ test('storyline: transitions once each, in order, Q4-Q7 linked', () => {
   const text = ui.textContent;
   for (const t of transitions.slice(0, 7)) assert.equal(text.split(t).length - 1, 1, t);
   const hrefs = items.map(li => li.querySelector('a')?.getAttribute('href') ?? null);
-  assert.deepEqual(hrefs, [null, null, null, './q4', './q5', './q6', './q7']);
-  for (const li of items.slice(0, 3)) assert.match(li.textContent, /\(coming\)/);
+  assert.deepEqual(hrefs, items.map((_, i) => `./q${i + 1}`));
   assert.doesNotMatch(text, /\b(gap|shortage)\b/i);
 });
