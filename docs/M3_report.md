@@ -128,7 +128,15 @@ _To be completed by the section owner: D3 visualization (screenshot), link to co
 
 Each member reports their own Milestone 3 AI use: which models were used, where (coding, debugging, writing, proofreading, …), and how the work was divided between the AI and the member.
 
-- **Yaxi Wang** (Q4–Q6): _to be completed._
+- **Yaxi Wang** (Q4–Q6):
+  - **Models:** Codex (OpenAI) while writing the Q4–Q6 code; Claude (Anthropic), through Claude Code, while organizing the repository and this report.
+  - **Coding help (Codex):**
+    - **Syntax fixes.** It corrected syntax errors in my JavaScript/D3 code.
+    - **Colors.** My chart colors did not match the M2 sketches at first. The AI extracted the colors from the sketches, and I used them for the map bins, the heatmap scale and the metro/nonmetro marks.
+    - **Hover tooltips.** I had forgotten how to build hover tooltips in D3. The AI helped me write the pointer-hover code that shows a state's, network's or county's values (Q4–Q6).
+    - **Q6 rectangle selection.** It helped me implement dragging a rectangle (`d3.brush`) in the Q6 scatterplots and linking the selected counties to the other plot and the map.
+  - **Report help (Claude):** helped me move my three Q4–Q6 pages into separate standalone pages and take the page screenshots. It also merged my earlier Q4–Q6 notes into this M3 report and shortened the text.
+  - **My own work:** I chose the questions and designed the views from my M2 sketches, and wrote the main structure of the pages. I also decided what each view shows. I tested every AI suggestion by running the pages, and checked the displayed numbers against the team's processed data. I edited the report text before submission.
 - **Zihang Yu** (Q1–Q3): _to be completed._
 - **Zhangzhuoyue Shi** (Q7): _to be completed._
 
