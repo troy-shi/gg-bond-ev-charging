@@ -13,7 +13,7 @@ CS-GY 6313 Information Visualization | Fall 2026 | **Team 9: GG BOND**
 
 **How to run:** see [§2](#2-how-to-access-and-run-the-visualizations).
 
-**AI use:** each member's AI use is described in [§4](#4-ai-use-statement).
+**AI use:** see the [AI-use statement](#ai-use-statement) below.
 
 **Earlier milestones:** this file is the Milestone 3 record. The Milestone 2 report is unchanged in [`M2_report.md`](M2_report.md), and the M2 sketches remain in [`../sketches/`](../sketches/).
 
@@ -154,7 +154,7 @@ The default selection (income $60,000–$100,000, 100–400 ports per 100,000) h
 
 _To be completed by the section owner: D3 visualization (screenshot), link to code, and description._
 
-## 4. AI-use statement
+### AI-use statement
 
 Each member reports their own Milestone 3 AI use: which models were used, where (coding, debugging, writing, proofreading, …), and how the work was divided between the AI and the member.
 
@@ -172,6 +172,6 @@ Each member reports their own Milestone 3 AI use: which models were used, where 
 
 The Milestone 2 AI-use statement is unchanged in §8 of the [M2 report](M2_report.md#8-ai-use-statement).
 
-## 5. Validation of the Q1–Q3 first draft
+### Validation of the Q1–Q3 first draft
 
 The Q1–Q3 addition passed `npm test` (17 tests across Q1–Q6) and `npm run build` (seven pages). Tests reconcile the 3,144 county geometries, 3,143 Q2-eligible counties, frozen source copies and opening-year total. Real browser checks in local Microsoft Edge exercised map selection, metric switching with selection preserved, county-menu selection, incomplete and zero-station counties, automatic scrolling to the selected dot, and keyboard access to Q3 tooltips. Q1–Q3 were checked at widths 390, 768 and 1440 pixels, and Q4–Q6 were smoke-tested after adding shared navigation. The images are screenshots of running D3 pages, not Milestone 2 sketches.
