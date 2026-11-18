@@ -29,7 +29,7 @@ Key terms: a **station** is a physical charging location; a **port** charges one
 
 ## 2. How to access and run the visualizations
 
-The visualizations are built with D3 inside [Observable Framework](https://observablehq.com/framework/). Requires Node.js (verified with Node 24.21.0 and npm 11.19.0).
+The visualizations are built with D3 inside [Observable Framework](https://observablehq.com/framework/). Requires Node.js 18+ and npm. Q1–Q3 were additionally verified on Windows with Node 20.12.2 and npm 10.5.0.
 
 ```bash
 npm ci
@@ -40,13 +40,17 @@ Then open the page for each question at the local address printed in the termina
 
 | Question | Page | Owner |
 |---|---|---|
-| Q1–Q3 | _to be added_ | Zihang Yu |
+| Q1 | `/questions/q1` | Zihang Yu |
+| Q2 | `/questions/q2` | Zihang Yu |
+| Q3 | `/questions/q3` | Zihang Yu |
 | Q4 | `/questions/q4` | Yaxi Wang |
 | Q5 | `/questions/q5` | Yaxi Wang |
 | Q6 | `/questions/q6` | Yaxi Wang |
 | Q7 | _to be added_ | Zhangzhuoyue Shi |
 
-Each question is a separate page. All data the pages need is already in `src/data/`, so nothing has to be downloaded.
+The root page (`/`) links to Q1–Q6. Each question is a separate page. Browser data is committed in `src/data/`; no AFDC/ACS re-download or API key is needed. Initial install/build may need internet access for npm and Framework dependencies. Q7 remains assigned to its owner and is not implemented in this checkout.
+
+Run `npm test` for data and interaction regression checks and `npm run build` for the production build. To regenerate the copied Q1–Q3 browser tables from the frozen snapshot, run `npm run data:q123`. The Q1/Q2 county map reuses `src/data/q6_map_paths.json`.
 
 ## 3. Questions and visualizations
 
@@ -56,7 +60,15 @@ Each question is a separate page. All data the pages need is already in `src/dat
 
 **Question.** Where are public charging stations and ports concentrated across states, and what local patterns appear within states?
 
-_To be completed by the section owner: D3 visualization (screenshot), link to code, and description._
+![Q1 D3 visualization: county proportional-symbol map and aligned state station and port bars](m3_images/q1.png)
+
+**Code.** [`q1.js`](../src/components/q1.js) · page [`q1.md`](../src/questions/q1.md) · shared [data](../src/components/q123-data.js) and [map helpers](../src/components/q123-ui.js).
+
+**What it shows.** County circle area represents total ports (square-root radius), with reference sizes of 100, 1,000 and 10,000. The Albers USA county map includes Alaska and Hawaii as insets. Counties with no stations have no circle; Solano County, CA uses a hollow dashed symbol for incomplete ports. Two aligned bar panels show all 51 states/DC in the same order, sorted by recorded ports, on separately labeled linear axes (0–21,000 stations and 0–70,000 ports). Their rows scroll together while the axes remain visible. Hover details show the county/state and counts by charging level.
+
+**Findings.** The snapshot has 83,666 stations and a recorded national subtotal of 263,062 ports. California contributes 69,630 recorded ports (26.5%); CA, NY, FL, TX and MA together contribute 49.7% of that subtotal. Comparing both bars distinguishes locations from capacity: Massachusetts has 4,617 stations and 11,842 ports, while Texas has 3,867 stations and 13,160 ports. Los Angeles County has 18,829 recorded ports. There are 795 counties with no recorded stations.
+
+**Limits.** California's ports are an incomplete recorded subtotal, marked with a dagger and dashed outline, because one station has no reported port fields. The percentages refer to recorded subtotals, not unreported capacity. State totals use the AFDC state field; county totals use spatial assignment, exclude two unresolved stations and reassign three cross-border stations. Absolute counts do not establish sufficient supply relative to residents or demand.
 
 ### 3.2 Q2. Population-adjusted supply
 
@@ -64,7 +76,17 @@ _To be completed by the section owner: D3 visualization (screenshot), link to co
 
 **Question.** How do county rankings differ between total ports and ports per 100,000 residents?
 
-_To be completed by the section owner: D3 visualization (screenshot), link to code, and description._
+![Q2 D3 visualization: county choropleth, ranked dots and the selected Gilpin County profile](m3_images/q2.png)
+
+**Code.** [`q2.js`](../src/components/q2.js) · page [`q2.md`](../src/questions/q2.md) · shared [data](../src/components/q123-data.js) and [map helpers](../src/components/q123-ui.js).
+
+**What it shows.** Switching between total ports and ports per 100,000 residents updates the county choropleth, legend, ranked-dot positions, county order and axis. Rate mode uses positive intervals (0,10], (10,25], (25,50], (50,100], (100,200], and >200. Count mode uses positive-count quantiles with exact thresholds 4, 8, 17.5, 34 and 103 (upper endpoints exclusive). Hatched counties have no stations; incomplete ports are white with a dashed outline. Dot positions use a square-root scale, with fixed domains 0–18,829 ports and 0–1,700 ports/100,000. Hollow dots flag populations below 10,000.
+
+**Working interaction.** Select a county on the map, on a dot row (click or Enter/Space), or in the county menu. Both views highlight the same county, and the profile shows its ports, population, rate, both ranks and rank change. Map/menu selection scrolls the dot list to the county. Selection persists when switching measures. National ranks are preserved from the processed table before display rounding, on the same 3,143 eligible counties; ties share the lowest numerical rank. Solano County remains selectable but has no ranked dot because its ports are incomplete. Missing income does not exclude De Baca County from Q2.
+
+**Findings.** Los Angeles County has 18,829 ports, ranking #1 by count and #150 per capita. Gilpin County, CO has 99 ports and 5,901 residents: #408 by count and #1 per capita (1,677.68 ports/100,000). Thomas County, NE has two ports and 564 residents, moving from #2,059 to #49. Rank improvement equals count rank minus rate rank. These examples show why raw counts and population remain visible beside the rate.
+
+**Limits.** The denominator measures residents, not EV ownership, highway traffic, visitors or charging demand. It says nothing about reliability, price or waiting time. A high rate in a small county does not establish adequate service. One incomplete county is excluded from both rankings; zero-station counties remain included.
 
 ### 3.3 Q3. Recorded opening dates of current stations
 
@@ -72,7 +94,15 @@ _To be completed by the section owner: D3 visualization (screenshot), link to co
 
 **Question.** Among stations present in our snapshot, how many have recorded opening dates in each year since 2015?
 
-_To be completed by the section owner: D3 visualization (screenshot), link to code, and description._
+![Q3 D3 visualization: station counts by recorded opening year, shared-date segments and partial 2026](m3_images/q3.png)
+
+**Code.** [`q3.js`](../src/components/q3.js) · page [`q3.md`](../src/questions/q3.md) · [annual-group parsing](../src/components/q123-data.js). The input, `src/data/q3_opening_years.csv`, is copied without changing the frozen `opening_year_summary.csv`.
+
+**What it shows.** Twelve annual bars (2015–2026) use a linear station-count axis from 0 to 14,000. Hatched segments show stations on flagged shared dates **within each annual total**, not additional observations. The 2026 bar has a lighter fill, dashed outline and a permanent partial-year label. Side summaries retain the 1,932 stations before 2015 and 0 missing/invalid dates. All 14 groups sum to 83,666 stations. Hovering or focusing a bar shows exact counts, the share of the current snapshot and the flagged count.
+
+**Findings.** Of the 12,990 stations recorded in 2021, 6,694 share 2021-01-27. In 2020, 1,935 of 5,281 share 2020-06-12. Together these two dates account for 8,629 stations (10.3% of the snapshot). Their concentration suggests possible bulk database entries, so the large 2021 bar should not be interpreted as evidence of a simultaneous construction surge. The 2025 group has 12,824 stations; 2026 has 10,115 through October 30 and is a partial year.
+
+**Limits, printed beside the chart.** This is the recorded opening-year distribution of stations still in the current snapshot. Closed stations are absent, and dates can be approximate or reflect database entry. It does not reconstruct historical charging supply. Today's port counts are not assigned to past years, and a partial 2026 is not directly comparable to complete calendar years.
 
 ### 3.4 Q4. Charging-level mix and DC fast supply
 
@@ -137,7 +167,11 @@ Each member reports their own Milestone 3 AI use: which models were used, where 
     - **Q6 rectangle selection.** It helped me implement dragging a rectangle (`d3.brush`) in the Q6 scatterplots and linking the selected counties to the other plot and the map.
   - **Report help (Claude):** helped me move my three Q4–Q6 pages into separate standalone pages and take the page screenshots. It also merged my earlier Q4–Q6 notes into this M3 report and shortened the text.
   - **My own work:** I chose the questions and designed the views from my M2 sketches, and wrote the main structure of the pages. I also decided what each view shows. I tested every AI suggestion by running the pages, and checked the displayed numbers against the team's processed data. I edited the report text before submission.
-- **Zihang Yu** (Q1–Q3): _to be completed._
+- **Zihang Yu** (Q1–Q3): OpenAI Codex (a GPT-6-based coding agent) was used to implement the Milestone 2 designs as D3/Observable Framework pages. It generated the initial JavaScript components, shared map/data helpers, copied-data preparation script, navigation, CSS and regression tests, and drafted the English descriptions in §3.1–§3.3 and the README run instructions. It also operated automated tests and a local Edge browser to check county joins, published rank examples, zero versus incomplete counties, measure switching, linked selection and small-screen layouts, and to capture screenshots. The questions, frozen dataset and initial visualization specifications came from the team's existing repository. AI assistance was substantial: the first implementation and prose draft of these sections were produced with Codex. These automated checks were run by the assistant; they are not a claim that a team member has already performed an independent review. Before submission, Zihang Yu should inspect the pages, understand the code, verify the interpretations and revise this disclosure to reflect subsequent personal changes or additional AI use.
 - **Zhangzhuoyue Shi** (Q7): _to be completed._
 
 The Milestone 2 AI-use statement is unchanged in §8 of the [M2 report](M2_report.md#8-ai-use-statement).
+
+## 5. Validation of the Q1–Q3 first draft
+
+The Q1–Q3 addition passed `npm test` (17 tests across Q1–Q6) and `npm run build` (seven pages). Tests reconcile the 3,144 county geometries, 3,143 Q2-eligible counties, frozen source copies and opening-year total. Real browser checks in local Microsoft Edge exercised map selection, metric switching with selection preserved, county-menu selection, incomplete and zero-station counties, automatic scrolling to the selected dot, and keyboard access to Q3 tooltips. Q1–Q3 were checked at widths 390, 768 and 1440 pixels, and Q4–Q6 were smoke-tested after adding shared navigation. The images are screenshots of running D3 pages, not Milestone 2 sketches.

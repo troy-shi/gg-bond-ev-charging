@@ -14,6 +14,7 @@ The team planned and reviewed the milestone together. Some files were committed 
 
 A D3 visual narrative on how public EV charging supply is distributed across the 50 states and DC: where it is, how it compares with population, when today's stations were recorded as opening, which charging levels, networks and connectors exist, how supply relates to income and rurality, and which counties may merit a closer look.
 
+- **Milestone 3 report (D3 first draft):** [`docs/M3_report.md`](docs/M3_report.md) — Q1–Q6 implemented; Q7 pending its owner.
 - **Milestone 2 report:** [`docs/M2_report.md`](docs/M2_report.md)
 - **Sketches:** [`sketches/`](sketches/)
 - **Observable notebooks:** _none yet_ (if added, list each URL here with its purpose; notebooks will be public or unlisted)
@@ -33,9 +34,39 @@ docs/                         milestone reports and generated sample tables
 sketches/                     sketches for the storyboard, intro, and Q1–Q7 (PNG)
 ```
 
-## How to run
+## How to run the D3 visualizations (Milestone 3)
 
-Requires Python 3.9+ and `curl`.
+Requires Node.js 18+ and npm. From the repository root:
+
+```bash
+npm ci
+npm run dev
+```
+
+Open the Local URL printed in the terminal (normally `http://127.0.0.1:3000`). The home page links to each implemented question:
+
+| Page | Question | D3 code |
+|---|---|---|
+| `/questions/q1` | County port map and state station/port bars | [`q1.js`](src/components/q1.js) |
+| `/questions/q2` | Count/per-capita county rankings; linked map, dots and profile | [`q2.js`](src/components/q2.js) |
+| `/questions/q3` | Recorded opening years, date-quality flags and partial year | [`q3.js`](src/components/q3.js) |
+| `/questions/q4` | Charging-level mix and DC fast supply | [`q4.js`](src/components/q4.js) |
+| `/questions/q5` | Networks and connectors | [`q5.js`](src/components/q5.js) |
+| `/questions/q6` | Income and rural–urban context | [`q6.js`](src/components/q6.js) |
+
+Frozen browser data is in `src/data/`; **no AFDC/ACS download or API key is needed**. Initial npm install/build may need internet access. Q1–Q3 retain the M2 snapshot and definitions. On Windows, these commands work in PowerShell; `start-q1-q3.cmd` is an optional double-click launcher.
+
+```bash
+npm test            # regression tests, including Q2 linked interactions
+npm run build       # production site in dist/
+npm run data:q123   # optional: recopy frozen tables and validate joins/totals
+```
+
+The [M3 report](docs/M3_report.md) includes screenshots, findings, limitations and the detailed [Milestone 3 AI-use statement](docs/M3_report.md#4-ai-use-statement). See [`docs/Q1_Q3_HANDOFF.md`](docs/Q1_Q3_HANDOFF.md) for Chinese review/submission instructions. Q7 is a separate teammate's pending contribution.
+
+## Rebuild the original data pipeline (optional)
+
+Requires Python 3.9+ and `curl`. This is **not needed** to view the committed visualizations.
 
 ```bash
 python3 -m venv .venv
@@ -73,6 +104,8 @@ Filters: `fuel_type_code = ELEC`, `access_code = public`, `status_code = E` (ava
 Column definitions and data-handling decisions are in §1 of the [M2 report](docs/M2_report.md).
 
 ## AI-use statement
+
+**Milestone 3:** Q1–Q3 implementation, documentation, tests and screenshots used substantial assistance from OpenAI Codex. See the detailed, member-specific disclosure in [M3 report §4](docs/M3_report.md#4-ai-use-statement). The entries below are retained as the Milestone 2 record.
 
 Each team member reports their own AI use below: the tool, what it was used for, and how the output was checked. A member who used no AI writes "No AI used."
 
