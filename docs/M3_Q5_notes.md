@@ -8,7 +8,7 @@ Which networks have the most recorded stations in a selected state, and which co
 
 ## Run and source
 
-From the repository root, run `npm ci` and `npm run dev`. Open `/questions/q5` at the local address printed by Observable Framework. The project homepage links to Q4, Q5 and Q6; Q4 now lives at `/questions/q4`.
+From the repository root, run `npm ci` and `npm run dev`. Open `/questions/q5` at the local address printed by Observable Framework. Q4, Q5 and Q6 are separate pages; there is no project homepage yet.
 
 - [Q5 page](../src/questions/q5.md)
 - [D3 visualization](../src/components/q5.js)
@@ -42,7 +42,7 @@ Source: AFDC 2026-10-30 snapshot, already processed by the team. Dataset access 
 - National total: 83,666 distinct station IDs. Each state's station total matches `state_summary.csv`.
 - All New York displayed rows, including the 627-station remainder and its connector counts, match the supplied sketch.
 - Twelve automated checks pass across Q4, Q5 and Q6, including missing-vs-zero values, station union, weighted remainder, selector changes in every area, and tooltip movement/edge handling in a simulated DOM.
-- Static build succeeds for the overview, Q4, Q5 and Q6 pages, with fifteen internal links validated.
+- Static build succeeds for the Q4, Q5 and Q6 pages.
 - Q5 verification above uses a simulated DOM and a static build. The independent Chrome interaction checks subsequently performed for Q6 do not constitute a full real-browser Q5 regression check.
 
 This is the Q5 section draft, not the completed team-wide M3 report.

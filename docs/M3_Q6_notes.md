@@ -8,7 +8,7 @@ How does county income relate to ports per resident, and how do patterns differ 
 
 ## Run and source
 
-Run `npm ci` and `npm run dev` from the repository root. Open `/questions/q6` at the local address printed by Observable Framework, or use the Q6 link on the overview page.
+Run `npm ci` and `npm run dev` from the repository root. Open `/questions/q6` at the local address printed by Observable Framework. Q4, Q5 and Q6 are separate pages; there is no project homepage yet.
 
 - [Q6 page](../src/questions/q6.md)
 - [D3 visualization](../src/components/q6.js)
