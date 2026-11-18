@@ -105,6 +105,14 @@ Filters: `fuel_type_code = ELEC`, `access_code = public`, `status_code = E` (ava
 
 Column definitions and data-handling decisions are in §1 of the [M2 report](docs/M2_report.md).
 
+### Blank port counts (assumption and uncertainty flag)
+
+AFDC's [field definitions](https://afdc.energy.gov/data_download/alt_fuel_stations_format) describe `ev_level1_evse_num`, `ev_level2_evse_num` and `ev_dc_fast_num` as integer port counts ("for electric stations, the number of … EVSE ports"). The documentation does not say what a blank means, so treating a blank as 0 is our assumption, not a documented convention. The evidence for it, from `scripts/01_build_tables.py` and recorded in `data/processed/qa_report.json`:
+
+- The snapshot contains no explicit zeros in the three fields; the smallest recorded value is 1.
+- 83,664 of 83,666 stations have a blank level next to a reported one, and those blanks are recoded to 0. The one station with all three levels blank stays "port counts incomplete" (Solano County, CA).
+- As a consistency check, the blank levels were compared with each station's listed connectors. Only 3 stations conflict: their DC fast count is blank although they list CCS1, a DC-only plug (`stations_dcfc_blank_with_dc_connector`: Circle K in Wake County NC, McLean County IL and Pima County AZ). Their DC fast counts may be missing rather than zero, so DC fast totals in those 3 counties may be slightly low. None of the three counties is selected in the default Q7 screen.
+
 ## AI-use statement
 
 **Milestone 3:** Q1–Q3 implementation, documentation, tests and screenshots used substantial assistance from OpenAI Codex. See the detailed, member-specific disclosure in [M3 report AI-use statement](docs/M3_report.md#ai-use-statement). The entries below are retained as the Milestone 2 record.

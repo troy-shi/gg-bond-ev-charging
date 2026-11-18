@@ -6,6 +6,12 @@
   "invalid_coordinates": 0,
   "stations_all_port_fields_blank": 1,
   "negative_port_values": 0,
+  "stations_with_a_blank_level_recoded_to_0": 83664,
+  "stations_dcfc_blank_with_dc_connector": [
+    471556,
+    471557,
+    471558
+  ],
   "county_match": {
     "within_polygon": 83648,
     "nearest_within_5km": 16,

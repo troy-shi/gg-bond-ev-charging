@@ -58,6 +58,13 @@ qa["stations_all_port_fields_blank"] = int(all_blank.sum())
 qa["negative_port_values"] = int((st[list(LEVELS)] < 0).sum().sum())
 st.loc[~all_blank, list(LEVELS)] = st.loc[~all_blank, list(LEVELS)].fillna(0)
 st["ports_complete"] = ~all_blank
+# AFDC's field list defines these as integer port counts but does not say what a blank means.
+# Uncertainty flag: DC fast was blank (recoded 0) although the station lists a DC-only connector
+# (CCS1 = J1772COMBO, CHAdeMO), so its DC fast count may be missing rather than zero.
+dc_plug = st["EV Connector Types"].fillna("").str.upper().str.split().apply(lambda t: bool({"J1772COMBO", "CHADEMO"} & set(t)))
+dc_uncertain = ~all_blank & pd.to_numeric(st[LEVELS["dcfc_ports"]], errors="coerce").isna() & dc_plug
+qa["stations_with_a_blank_level_recoded_to_0"] = int((~all_blank & st[list(LEVELS)].eq(0).any(axis=1)).sum())
+qa["stations_dcfc_blank_with_dc_connector"] = sorted(st.loc[dc_uncertain, "ID"].astype(int).tolist())
 st["total_ports"] = st[list(LEVELS)].sum(axis=1, min_count=3)
 
 st["open_date"] = pd.to_datetime(st["Open Date"], errors="coerce")
