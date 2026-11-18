@@ -6,7 +6,7 @@ CS-GY 6313 Information Visualization | Fall 2026 | **Team 9: GG BOND**
 | Name | NetID | GitHub | Milestone 3 questions |
 |---|---|---|---|
 | Zihang Yu | zy3493 | [Zihangyu600](https://github.com/Zihangyu600) | Q1, Q2, Q3 |
-| Zhangzhuoyue Shi | zs3699 | [troy-shi](https://github.com/troy-shi) | Q7 |
+| Zhangzhuoyue Shi | zs3699 | [troy-shi](https://github.com/troy-shi) | Intro, Q7 |
 | Yaxi Wang | yw10340 | [Wyxx0305](https://github.com/Wyxx0305) | Q4, Q5, Q6 |
 
 **GitHub repository:** https://github.com/troy-shi/gg-bond-ev-charging
@@ -40,15 +40,16 @@ Then open the page for each question at the local address printed in the termina
 
 | Question | Page | Owner |
 |---|---|---|
+| Intro | `/questions/intro` | Zhangzhuoyue Shi |
 | Q1 | `/questions/q1` | Zihang Yu |
 | Q2 | `/questions/q2` | Zihang Yu |
 | Q3 | `/questions/q3` | Zihang Yu |
 | Q4 | `/questions/q4` | Yaxi Wang |
 | Q5 | `/questions/q5` | Yaxi Wang |
 | Q6 | `/questions/q6` | Yaxi Wang |
-| Q7 | _to be added_ | Zhangzhuoyue Shi |
+| Q7 | `/questions/q7` | Zhangzhuoyue Shi |
 
-The root page (`/`) links to Q1–Q6. Each question is a separate page. Browser data is committed in `src/data/`; no AFDC/ACS re-download or API key is needed. Initial install/build may need internet access for npm and Framework dependencies. Q7 remains assigned to its owner and is not implemented in this checkout.
+The root page (`/`) and the navigation bar link to the Intro and Q1–Q7. Each question is a separate page. Browser data is committed in `src/data/`; no AFDC/ACS re-download or API key is needed. Initial install/build may need internet access for npm and Framework dependencies.
 
 Run `npm test` for data and interaction regression checks and `npm run build` for the production build. To regenerate the copied Q1–Q3 browser tables from the frozen snapshot, run `npm run data:q123`. The Q1/Q2 county map reuses `src/data/q6_map_paths.json`.
 
@@ -152,7 +153,15 @@ The default selection (income $60,000–$100,000, 100–400 ports per 100,000) h
 
 **Question.** Which counties combine low total charging supply per resident, low DC fast supply per resident, and lower household income, and how does the selected set change with the cutoffs?
 
-_To be completed by the section owner: D3 visualization (screenshot), link to code, and description._
+![Q7 D3 visualization: three percentile sliders, selection summary, county map of screening status and the county table](m3_images/q7.png)
+
+**Code.** [`src/components/q7.js`](../src/components/q7.js) (D3 sliders, map, table) · [`q7-data.js`](../src/components/q7-data.js) (cutoffs and selection) · loader [`src/data/q7_counties.csv.js`](../src/data/q7_counties.csv.js) · page [`src/questions/q7.md`](../src/questions/q7.md) · intro [`src/components/intro.js`](../src/components/intro.js), page [`src/questions/intro.md`](../src/questions/intro.md)
+
+**What it shows.** Three sliders set cutoffs for **total ports per 100,000 residents**, **DC fast ports per 100,000** and **median household income**, each labelled with its percentile and actual value. A county is selected when all three hold (`≤`, ties included); percentiles are taken over the fixed set of 3,142 eligible counties. The summary, the county map and the sortable table update together, and clicking a county on the map highlights its table row and the reverse. The map shows four statuses: selected with no stations, selected with some stations (dot), not selected, and not evaluated (dashed outline). Reset returns to the defaults.
+
+At the defaults (30th, 40th and 50th percentiles: 9.4 and 2.4 ports per 100,000 and $65,671) the screen selects 575 counties: 526 have no recorded station, 49 have some, and 501 are nonmetro. Income moves the set most: the 25th percentile selects 336 counties and the 75th selects 775. Income is shown with its ACS 90% margin of error, and the view counts borderline cases: for 187 selected counties the income cutoff lies within that margin, and 150 more meet both rate cutoffs but sit just above the income cutoff within theirs. The cutoffs therefore mark counties to review, not a definitive class, and the permanent caption says the screen does not prove a shortage. Solano, CA (incomplete port counts) and De Baca, NM (no income estimate) are not evaluated. Rates use population point estimates; 130 counties have a nonzero population MOE that is not shown.
+
+The **Intro** page defines station, port, level and connector with national counts and lists the storyline from Q1 to Q7 with the M2 storyboard transitions, each linked to its page.
 
 ### AI-use statement
 
@@ -168,7 +177,11 @@ Each member reports their own Milestone 3 AI use: which models were used, where 
   - **Report help (Claude):** helped me move my three Q4–Q6 pages into separate standalone pages and take the page screenshots. It also merged my earlier Q4–Q6 notes into this M3 report and shortened the text.
   - **My own work:** I chose the questions and designed the views from my M2 sketches, and wrote the main structure of the pages. I also decided what each view shows. I tested every AI suggestion by running the pages, and checked the displayed numbers against the team's processed data. I edited the report text before submission.
 - **Zihang Yu** (Q1–Q3): OpenAI Codex (a GPT-6-based coding agent) was used to implement the Milestone 2 designs as D3/Observable Framework pages. It generated the initial JavaScript components, shared map/data helpers, copied-data preparation script, navigation, CSS and regression tests, and drafted the English descriptions in §3.1–§3.3 and the README run instructions. It also operated automated tests and a local Edge browser to check county joins, published rank examples, zero versus incomplete counties, measure switching, linked selection and small-screen layouts, and to capture screenshots. The questions, frozen dataset and initial visualization specifications came from the team's existing repository.
-- **Zhangzhuoyue Shi** (Q7): _to be completed._
+- **Zhangzhuoyue Shi** (Intro, Q7):
+  - **Tool and models.** Claude Code (Anthropic). Claude Opus 5.5 coordinated the work and reviewed it. Claude Sonnet 5.5 and Claude Haiku 5.5 sub-agents wrote the D3 code, the tests, the CSS, the page markup and the draft of this section. Each change was checked by a separate AI review pass.
+  - **Sketch.** For the M2 Q7 sketch, Claude suggested the design, wrote the sketch specification and generated a reference layout; I drew the final sketch in Excalidraw (M2 report §8). The D3 view follows that sketch and the M2 §3.7 specification.
+  - **What I did.** I decided the scope (the intro, the transitions between questions, and Q7), chose to build inside the team's Observable Framework site, and set the constraints: no duplicated code, text or data, and a clean repository. After reading the M2 feedback I asked for the income margin of error and the borderline counts to be added. I approved the design and the plan, checked the pages in the browser, and confirmed this write-up.
+  - **Estimated split.** Nearly all code and the draft text were generated by AI. I did not hand-edit the generated code; changes were made by directing the AI and checking the result. My part was choosing the scope and the build approach, setting the constraints, approving the design and plan, checking the pages in the browser, and confirming this write-up.
 
 The Milestone 2 AI-use statement is unchanged in §8 of the [M2 report](M2_report.md#8-ai-use-statement).
 
