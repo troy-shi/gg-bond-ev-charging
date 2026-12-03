@@ -28,6 +28,23 @@ export function selectCounties(counties, type = 'All', brush = null) {
       d[brush.metric] >= brush.rate[0] && d[brush.metric] <= brush.rate[1])));
 }
 
+// A brushed income range is a cutoff: count counties whose ACS 90% margin of error crosses its edges.
+// inside: selected, but income ± MOE reaches past an edge. outside: within the rate range and
+// county type, income outside the range, but income ± MOE reaches into it.
+export function incomeBorderline(counties, type = 'All', brush = null) {
+  const result = {inside: 0, outside: 0};
+  if (!brush) return result;
+  const [lo, hi] = brush.income;
+  for (const d of counties) {
+    if (!d.eligible || (type !== 'All' && d.type !== type) || d.moe === null) continue;
+    if (d[brush.metric] < brush.rate[0] || d[brush.metric] > brush.rate[1]) continue;
+    const low = d.income - d.moe, high = d.income + d.moe;
+    if (d.income >= lo && d.income <= hi) { if (low < lo || high > hi) result.inside++; }
+    else if (high >= lo && low <= hi) result.outside++;
+  }
+  return result;
+}
+
 export function summarize(counties) {
   return {
     count: counties.length,

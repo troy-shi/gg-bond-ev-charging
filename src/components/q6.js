@@ -1,5 +1,5 @@
 import * as d3 from 'd3';
-import {prepareCounties, selectCounties, summarize, initialBrush, incomeDomain, rateDomain} from './q6-data.js';
+import {prepareCounties, selectCounties, summarize, incomeBorderline, initialBrush, incomeDomain, rateDomain} from './q6-data.js';
 
 const colors = {Metro: '#25745c', Nonmetro: '#ba8534', outside: '#d6dfd2', excluded: '#8e9990'};
 const integer = d3.format(','), decimal = d3.format('.1f');
@@ -21,7 +21,7 @@ export function createQ6(rows, geography) {
     <div class="q6-lower"><section class="panel q6-map-panel"><h2>Locate the selected counties</h2><p class="q6-caption">The same counties highlighted in the scatterplots above.</p><div class="q6-map-wrap"></div>
     <div class="q6-map-key"><span><i class="q6-swatch" style="background:#25745c"></i>Metro</span><span><i class="q6-swatch" style="background:#ba8534"></i>Nonmetro</span><span><i class="q6-swatch" style="background:#d6dfd2"></i>Outside selection</span><span><i class="q6-swatch" style="background:#8e9990"></i>Excluded (2)</span><span>AK / HI insets</span></div></section>
     <section class="panel q6-summary" aria-label="Selection summary"><div class="q6-selection-card"><div class="eyebrow">YOUR SELECTION <span>ϟ</span></div><div class="q6-selection-numbers"><div><strong class="q6-count"></strong> counties</div><div><span class="q6-metro"></span><span class="q6-nonmetro"></span></div></div></div>
-    <h3>Selection range</h3><div class="q6-range-row"><span>Household income</span><strong class="q6-income-range"></strong></div><div class="q6-range-row"><span class="q6-rate-label"></span><strong class="q6-rate-range"></strong></div>
+    <h3>Selection range</h3><div class="q6-range-row"><span>Household income</span><strong class="q6-income-range"></strong></div><div class="q6-range-row"><span class="q6-rate-label"></span><strong class="q6-rate-range"></strong></div><p class="q6-borderline"></p>
     <div class="q6-medians"><div><strong class="q6-total-median"></strong><span>Median total ports / 100k</span></div><div><strong class="q6-dc-median"></strong><span>Median DC fast / 100k</span></div></div>
     <p class="q6-selection-help"></p><span class="q6-announcement sr-only" role="status" aria-live="polite"></span></section></div>
     <div class="q6-tooltip" role="tooltip" hidden></div>`);
@@ -155,6 +155,10 @@ export function createQ6(rows, geography) {
     root.select('.q6-income-range').text(selection ? selection.income.map(money).join('–') : 'All incomes');
     root.select('.q6-rate-label').text(selection?.metric === 'dc' ? 'DC fast ports / 100k' : 'Total ports / 100k');
     root.select('.q6-rate-range').text(selection ? selection.rate.map(decimal).join('–') : 'All rates');
+    const border = incomeBorderline(counties, countyType, selection);
+    root.select('.q6-borderline').property('hidden', !selection).text(selection
+      ? `Income margin of error: for ${integer(border.inside)} selected ${border.inside === 1 ? 'county' : 'counties'}, an edge of the income range lies within the ACS 90% MOE, and ${integer(border.outside)} more just outside it could fall inside. Treat the edges as approximate.`
+      : '');
     root.select('.q6-total-median').text(rate(stats.total));
     root.select('.q6-dc-median').text(rate(stats.dc));
     root.select('.q6-selection-help').text(!stats.count ? 'No counties in this selection. Adjust the brush or reset.' : selection ? 'Drag in either plot to update all three views.' : `Showing all ${countyType === 'All' ? 'eligible' : countyType.toLowerCase()} counties. Drag in a plot to select a range.`);

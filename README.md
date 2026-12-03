@@ -113,6 +113,17 @@ AFDC's [field definitions](https://afdc.energy.gov/data_download/alt_fuel_statio
 - 83,664 of 83,666 stations have a blank level next to a reported one, and those blanks are recoded to 0. The one station with all three levels blank stays "port counts incomplete" (Solano County, CA).
 - As a consistency check, the blank levels were compared with each station's listed connectors. Only 3 stations conflict: their DC fast count is blank although they list CCS1, a DC-only plug (`stations_dcfc_blank_with_dc_connector`: Circle K in Wake County NC, McLean County IL and Pima County AZ). Their DC fast counts may be missing rather than zero, so DC fast totals in those 3 counties may be slightly low. None of the three counties is selected in the default Q7 screen.
 
+### Map geometry
+
+All maps use real Census boundaries, not the schematic shapes in some M2 sketches.
+
+| File | Contents | Source and processing | Used by |
+|---|---|---|---|
+| `src/data/states.geojson` | 50 states + DC, longitude/latitude | Census 2024 cartographic boundary file `cb_2024_us_state_20m`, converted to GeoJSON with the two-letter state code as `id`. Projected in the browser with `d3.geoAlbersUsa()` (Alaska and Hawaii as insets). | Q4 |
+| `src/data/q6_map_paths.json` | 3,144 county outlines + the same 51 state outlines, as SVG coordinates | Counties from `cb_2024_us_county_20m` (5-digit FIPS as `id`), states from `states.geojson`. Both were projected once with `d3.geoAlbersUsa()`, fitted to the state outlines, while preparing the Q6 sketch; the browser draws the stored rings without re-projecting. That one-off projection script ran outside this repository and is not included. | Q1, Q2, Q6, Q7 |
+
+Join coverage is checked by the tests: `tests/q4.test.js` requires the 51 state features to match the 51 rows of `state_summary.csv` one to one, and `tests/q6.test.js` requires the county IDs in `q6_map_paths.json` to equal the 3,144 FIPS codes in `q6_counties.csv` (no county unmapped, no extra shape). The Q1–Q3 and Q7 tests also draw all 3,144 counties.
+
 ## AI-use statement
 
 **Milestone 3:** Q1–Q3 implementation, documentation, tests and screenshots used substantial assistance from OpenAI Codex. See the detailed, member-specific disclosure in [M3 report AI-use statement](docs/M3_report.md#ai-use-statement). The entries below are retained as the Milestone 2 record.

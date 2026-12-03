@@ -119,13 +119,15 @@ export function createQ4(rawRows, geography) {
     const na=swatches.append("div");na.append("span").attr("class","swatch").style("background",missing);na.append("small").text("Incomplete / unavailable");
 
     const profile=root.select(".profile");
-    const rate=metricValue(row,"dc");
-    profile.html(`<div class="state-card"><div class="eyebrow">SELECTED STATE <span class="state-code"></span></div><h2 class="state-name"></h2><div class="rate-line"><strong class="rate"></strong><span>DC fast ports<br><small>per 100k residents</small></span></div></div>
+    // The headline follows the map metric so the panel and the legend name the same measure.
+    const rate=metricValue(row,metric);
+    const rateLabel=metric==="dc"?"DC fast ports<br><small>per 100k residents</small>":"Level 2 share<br><small>of recorded ports</small>";
+    profile.html(`<div class="state-card"><div class="eyebrow">SELECTED STATE <span class="state-code"></span></div><h2 class="state-name"></h2><div class="rate-line"><strong class="rate"></strong><span class="rate-label">${rateLabel}</span></div></div>
       <div class="stat-pair"><div><strong class="stations"></strong><span>public stations</span></div><div><strong class="ports"></strong><span>${row.complete?"recorded ports":"recorded port subtotal"}</span></div></div>
       <div class="mix"><h3>Charging-level mix</h3><p class="mix-caption"></p><div class="battery"><svg viewBox="0 0 400 32" role="img" aria-label="Charging-level shares"></svg></div><div class="level-list"></div></div><p class="population"></p><p class="quality-note"></p>`);
     profile.select(".state-code").text(row.state);
     profile.select(".state-name").text(row.state_name);
-    profile.select(".rate").text(rate==null?"n/a":decimal(rate));
+    profile.select(".rate").text(rate==null?"n/a":metric==="dc"?decimal(rate):percent(rate));
     profile.select(".stations").text(row.stations==null?"n/a":number(row.stations));
     profile.select(".ports").text(row.total_ports==null?"n/a":number(row.total_ports));
     const validMix=row.complete&&row.total_ports>0&&levels.every(l=>Number.isFinite(row[l.key]));

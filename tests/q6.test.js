@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as d3 from 'd3';
 import {JSDOM} from 'jsdom';
-import {prepareCounties, selectCounties, summarize, initialBrush, incomeDomain, rateDomain} from '../src/components/q6-data.js';
+import {prepareCounties, selectCounties, summarize, incomeBorderline, initialBrush, incomeDomain, rateDomain} from '../src/components/q6-data.js';
 import {createQ6} from '../src/components/q6.js';
 const rows = d3.csvParse(fs.readFileSync('src/data/q6_counties.csv', 'utf8'));
 const geography = JSON.parse(fs.readFileSync('src/data/q6_map_paths.json', 'utf8'));
@@ -35,6 +35,17 @@ test('Default selection reproduces the sketch; filters intersect it; empty and z
   const zeros=selectCounties(counties,'All',{metric:'dc',income:incomeDomain,rate:[0,0]});
   assert.ok(zeros.length>0);assert.ok(zeros.every(d=>d.dc===0));
 });
+test('Income MOE near the brushed range is counted on both sides of each edge', () => {
+  assert.deepEqual(incomeBorderline(counties,'All',null),{inside:0,outside:0});
+  const all=incomeBorderline(counties,'All',initialBrush);
+  assert.deepEqual(all,{inside:64,outside:49});
+  const metro=incomeBorderline(counties,'Metro',initialBrush),non=incomeBorderline(counties,'Nonmetro',initialBrush);
+  assert.equal(metro.inside+non.inside,all.inside);assert.equal(metro.outside+non.outside,all.outside);
+  // Independent recount: selected counties whose income ± MOE crosses an edge.
+  const [lo,hi]=initialBrush.income;
+  const inside=selectCounties(counties,'All',initialBrush).filter(d=>d.income-d.moe<lo||d.income+d.moe>hi).length;
+  assert.equal(inside,all.inside);
+});
 test('Actual D3 brush, filter, reset, map and tooltip stay linked', async () => {
   const dom=new JSDOM('<html><body></body></html>',{pretendToBeVisual:true});
   globalThis.document=dom.window.document;
@@ -49,6 +60,7 @@ test('Actual D3 brush, filter, reset, map and tooltip stay linked', async () => 
   };
   assertLinked(selectCounties(counties,'All',initialBrush));
   assert.equal(q('.q6-dc-median').textContent,'61.5');
+  assert.match(q('.q6-borderline').textContent,/64 selected counties.*49 more/);
   const axisBefore=qa('.q6-x-axis,.q6-y-axis').map(n=>n.innerHTML);
   const select=q('select');select.value='Nonmetro';select.dispatchEvent(new dom.window.Event('change'));
   assertLinked(selectCounties(counties,'Nonmetro',initialBrush));
@@ -73,6 +85,7 @@ test('Actual D3 brush, filter, reset, map and tooltip stay linked', async () => 
   await new Promise(resolve => setTimeout(resolve, 10));
   q('.q6-reset').click();
   assert.equal(select.value,'All');assertLinked(selectCounties(counties));
+  assert.equal(q('.q6-borderline').hidden,true);
   assert.ok(qa('.q6-brush').every(n=>d3.brushSelection(n)===null));
   const tip=q('.q6-tooltip');
   ui.getBoundingClientRect=()=>({left:100,top:50,width:900,height:1200});
