@@ -40,6 +40,11 @@ test('Metric click, state click, keyboard selection and DC shortcut update the s
  ui.querySelector('[data-state="CA"]').dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));
  assert.equal(ui.querySelector('.state-name').textContent,'California');assert.equal(ui.querySelector('.rate').textContent,'n/a');
  assert.ok(ui.querySelector('.battery').hidden);assert.match(ui.querySelector('.quality-note').textContent,/1 station/);
+ // The profile headline follows the map metric.
+ const picker=ui.querySelector('select');picker.value='NY';picker.dispatchEvent(new dom.window.Event('change'));
+ assert.equal(ui.querySelector('.rate').textContent,'83.7%');assert.match(ui.querySelector('.rate-label').textContent,/Level 2 share/);
+ ui.querySelector('[data-metric="dc"]').click();
+ assert.match(ui.querySelector('.rate-label').textContent,/DC fast ports/);
  ui.querySelector('[data-state="LA"]').dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
  assert.equal(ui.querySelector('.rate').textContent,'9.1');assert.equal(ui.querySelector('select').value,'LA');
  ui.querySelector('.dc-button').click();assert.equal(ui.querySelector('.state-code').textContent,'DC');
