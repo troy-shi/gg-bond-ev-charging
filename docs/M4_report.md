@@ -68,12 +68,17 @@ Q4, Q5 and Q6: question design, M2 sketches, D3 pages and components, data prepa
 
 ## AI-use statement (Yaxi Wang, Q4–Q6)
 
-- **Models and tools.** Codex (OpenAI) while writing the original Q4–Q6 code for Milestone 3. Claude Opus 5.5 (Anthropic), through Claude Code, for the Milestone 4 changes and this text.
-- **Milestone 3 code (Codex).** Syntax fixes, extracting colors from my M2 sketches, hover tooltips, and the Q6 rectangle brush linked to the other plot and the map. Details are in the M3 report.
-- **Milestone 4 (Claude).** I gave Claude the instructor's Milestone 2 feedback and asked it to check my Q4–Q6 against it. Claude listed the open points. At my request it then:
-  - wrote the code changes in the table above: the Q4 headline, the Q4 footnote, and the Q6 borderline count with its tests;
+- **Models:** Codex (OpenAI) while writing the Q4–Q6 code in Milestone 3; Claude Opus 5.5 (Anthropic), through Claude Code, for the Milestone 4 changes and this report section.
+- **Design help:**
+  - **Page colors.** AI helped me choose the color palette of the Q4–Q6 pages (the dark green and light green theme, the map bins, the heatmap scale and the metro/nonmetro marks), based on the colors of my M2 sketches.
+  - **Car and charging-station illustration.** AI drew the small car and charging-station illustration at the top of the Q4–Q6 pages and chose its colors.
+- **Coding help in Milestone 3 (Codex):**
+  - **Syntax fixes.** It corrected syntax errors in my JavaScript/D3 code.
+  - **Hover tooltips.** It helped me write the pointer-hover code that shows a state's, network's or county's values.
+  - **Q6 rectangle selection.** It helped me implement dragging a rectangle (`d3.brush`) in the Q6 scatterplots and linking the selected counties to the other plot and the map.
+- **Help in Milestone 4 (Claude):** I gave Claude the instructor's Milestone 2 feedback and asked it to check my Q4–Q6 against it. At my request it then:
+  - wrote the code changes listed above (the Q4 headline that follows the map measure, the Q4 footnote, and the Q6 count of counties near the income cutoff, with their tests);
   - traced where the map files came from and wrote the README "Map geometry" section;
-  - computed the numbers in the answers above from the committed data;
-  - drafted this file.
-- **My own work.** I designed the three questions and views. I wrote the main structure of the pages in M3. I chose which feedback points to address, reviewed the changes and the numbers, checked the pages in the browser, and edited this text.
-- **Split.** For Milestone 4, most of the new code and the first draft of this text were written by AI from my instructions. The decisions on what to change and the final review were mine.
+  - computed the numbers in the answers from the committed data, and drafted this report section.
+- **My own work:** I chose the three questions and designed the views from my M2 sketches, and wrote the main structure of the pages. I decided what each view shows and which feedback points to address in Milestone 4. I tested every AI suggestion by running the pages, checked the displayed numbers against the team's processed data, and edited the report text.
+- **Estimated split:** about 30% AI and 70% my own work.
