@@ -28,7 +28,7 @@ Team 9: GG BOND. This file holds Yaxi Wang's Milestone 4 sections for Q4–Q6, t
 
 **What it shows.** For the area chosen in the dropdown (the United States or any state; New York by default), bars give the station count of the ten largest networks plus "All other networks". The aligned heatmap gives, for each network, the share of its stations with known connector information that list CCS1, CHAdeMO, J1772, NACS or another connector. The legend names this denominator, and the tooltip on each cell gives "x of y stations". A station can list several connectors, so a row can add up to more than 100%. Gray cells mean no known connector information.
 
-**Answer.** Nationally, ChargePoint is by far the largest network (48,938 stations), and its stations are overwhelmingly J1772 (90.9%) with few NACS listings (2.8%). Tesla and Tesla Destination stations list NACS at 100%. In New York, ChargePoint leads with 2,614 stations (92.3% J1772, 1.8% NACS). The largest networks therefore differ mainly in plug type: J1772 for most Level 2 networks, NACS for Tesla, CCS1 and CHAdeMO for DC fast networks.
+**Answer.** Nationally, ChargePoint is by far the largest network (48,938 stations), and its stations are overwhelmingly J1772 (90.8%) with few NACS listings (2.8%). Tesla and Tesla Destination stations list NACS at 100%. In New York, ChargePoint leads with 2,614 stations (92.3% J1772, 1.8% NACS). The largest networks therefore differ mainly in plug type: J1772 for most Level 2 networks, NACS for Tesla, CCS1 and CHAdeMO for DC fast networks.
 
 **Limits.** Percentages are of stations, not ports. A listed plug does not guarantee that every vehicle can use the station (adapters, access rules, payment).
 
