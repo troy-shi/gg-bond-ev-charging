@@ -28,7 +28,7 @@ export function createQ1(countyRows, stateRows, geography) {
     .attr('stroke', '#193c34').attr('stroke-width', .7).attr('stroke-dasharray', g => byId.get(g.id).complete ? null : '2 1')
     .on('pointerenter pointermove', (e, g) => tip.show(e, `${byId.get(g.id).name}, ${byId.get(g.id).state}`, countyLines(byId.get(g.id)))).on('pointerleave', tip.hide);
   circles.append('title').text(g => `${byId.get(g.id).name}, ${byId.get(g.id).state}: ${byId.get(g.id).complete ? integer(byId.get(g.id).ports) + ' ports' : 'ports incomplete'}`);
-  const key = root.select('.q1-size-key').append('svg').attr('viewBox', '0 0 660 66').attr('role', 'img').attr('aria-label', 'Circle area reference: 100, 1,000 and 10,000 ports.');
+  const key = root.select('.q1-size-key').append('svg').attr('viewBox', `0 0 ${map.svg.attr('viewBox').split(' ')[2]} 66`).attr('role', 'img').attr('aria-label', 'Circle area reference: 100, 1,000 and 10,000 ports.');
   [100,1000,10000].forEach((v, i) => {
     key.append('circle').attr('cx', 40+i*170).attr('cy', 30).attr('r', radius(v)).attr('fill', '#25745c').attr('fill-opacity', .45).attr('stroke', '#193c34');
     key.append('text').attr('x', 65+i*170).attr('y', 35).text(`${integer(v)} ports`);

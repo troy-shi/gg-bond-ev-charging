@@ -8,7 +8,8 @@
     "test": "node --test",
     "data:q5": "node scripts/build_q5_data.js",
     "data:q6": "node scripts/build_q6_data.js",
-    "data:q123": "node scripts/build_q123_data.js"
+    "data:q123": "node scripts/build_q123_data.js",
+    "export:q123": "node scripts/export_q123_final.js"
   },
   "dependencies": {
     "@observablehq/framework": "^1.13.4",
