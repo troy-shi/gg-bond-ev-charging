@@ -14,6 +14,9 @@ The team planned and reviewed the milestone together. Some files were committed 
 
 A D3 visual narrative on how public EV charging supply is distributed across the 50 states and DC: where it is, how it compares with population, when today's stations were recorded as opening, which charging levels, networks and connectors exist, how supply relates to income and rurality, and which counties may merit a closer look.
 
+- **Final/Milestone 4 report:** [`docs/M4_report.md`](docs/M4_report.md) — Q1–Q7 answers and member contributions/disclosures.
+- **Q1–Q3 PDF contribution (for team integration):** [`output/pdf/Q1_Q3_final_contribution.pdf`](output/pdf/Q1_Q3_final_contribution.pdf).
+- **Q1–Q3 poster figures and captions:** [`docs/final/Q1_Q3_poster_text.md`](docs/final/Q1_Q3_poster_text.md). The complete group PDF and poster are assembled separately by a teammate.
 - **Milestone 3 report (D3 first draft):** [`docs/M3_report.md`](docs/M3_report.md) — Intro and Q1–Q7 implemented.
 - **Milestone 2 report:** [`docs/M2_report.md`](docs/M2_report.md)
 - **Sketches:** [`sketches/`](sketches/)
@@ -36,7 +39,7 @@ sketches/                     sketches for the storyboard, intro, and Q1–Q7 (P
 
 ## How to run the D3 visualizations (Milestone 3)
 
-Requires Node.js 18+ and npm. From the repository root:
+These commands run the current final pages as well as the original Framework setup. Requires Node.js 18+ and npm. From the repository root:
 
 ```bash
 npm ci
@@ -65,6 +68,29 @@ npm run data:q123   # optional: recopy frozen tables and validate joins/totals
 ```
 
 The [M3 report](docs/M3_report.md) includes screenshots, findings, limitations and the detailed [Milestone 3 AI-use statement](docs/M3_report.md#ai-use-statement). See [`docs/Q1_Q3_HANDOFF.md`](docs/Q1_Q3_HANDOFF.md) for Chinese review/submission instructions.
+
+## Final Q1–Q3 contribution and exports
+
+Zihang Yu's final contribution is on branch [`q1-q3-final`](https://github.com/troy-shi/gg-bond-ev-charging/tree/q1-q3-final). Its M4 sections state each question, visualization, answer and limitations. Q2 additionally exposes population-MOE rate sensitivity while retaining the original point-estimate ranks.
+
+- [`output/pdf/Q1_Q3_final_contribution.pdf`](output/pdf/Q1_Q3_final_contribution.pdf): six-page English contribution, not the complete team submission.
+- [`docs/final/figures/`](docs/final/figures/): five D3 SVG figures and 2400-pixel PNG copies for a teammate's poster.
+- [`docs/final/Q1_Q3_poster_text.md`](docs/final/Q1_Q3_poster_text.md): findings, captions, cautions and source/AI notices.
+- [`docs/final/Q1_Q3_HANDOFF.md`](docs/final/Q1_Q3_HANDOFF.md): Chinese instructions and a short presentation script.
+- [`docs/final/q123_metrics.json`](docs/final/q123_metrics.json): values recalculated from the frozen tables, not manually retyped headline data.
+
+Regenerate metrics and vector figures with `npm run export:q123`. The committed PNGs suffice to rebuild the contribution PDF: `python -m pip install reportlab pillow`, then `python scripts/build_q123_pdf.py`. Optional PNG regeneration is documented with the poster assets; it uses Playwright and a fresh browser context. PDF generation does not need Playwright. Viewing the dashboard needs neither Python nor the optional export dependencies.
+
+## Milestone versions and retained records
+
+| Milestone | Exact code version or branch | Report / artifact |
+|---|---|---|
+| M1 | No M1 report or proposal-code version is present in the current repository; the team integrator must supply the original record or its external link. | Not reconstructed from later work. |
+| M2 | [`4c02c50049ac57b21d004c7d83e5f8119b7d3e47`](https://github.com/troy-shi/gg-bond-ev-charging/tree/4c02c50049ac57b21d004c7d83e5f8119b7d3e47) | [`docs/M2_report.md`](docs/M2_report.md), original sketches and pipeline |
+| M3 retained record, including Nov 18 corrections | [`a94db6e872da845a58b4e0651a4bb2f6f0434b4f`](https://github.com/troy-shi/gg-bond-ev-charging/tree/a94db6e872da845a58b4e0651a4bb2f6f0434b4f) | [`docs/M3_report.md`](docs/M3_report.md), Intro and Q1–Q7 first-draft code |
+| M4 / final Q1–Q3 contribution | [`q1-q3-final`](https://github.com/troy-shi/gg-bond-ev-charging/tree/q1-q3-final), based on teammate integration commit `17480ea` | [`docs/M4_report.md`](docs/M4_report.md), Q1–Q3 PDF and poster components |
+
+The final group integrator should record the merged submission commit/tag and add the complete group PDF/poster. M2 and M3 reports are retained unchanged by the Q1–Q3 final update.
 
 ## Rebuild the original data pipeline (optional)
 
@@ -125,6 +151,10 @@ All maps use real Census boundaries, not the schematic shapes in some M2 sketche
 Join coverage is checked by the tests: `tests/q4.test.js` requires the 51 state features to match the 51 rows of `state_summary.csv` one to one, and `tests/q6.test.js` requires the county IDs in `q6_map_paths.json` to equal the 3,144 FIPS codes in `q6_counties.csv` (no county unmapped, no extra shape). The Q1–Q3 and Q7 tests also draw all 3,144 counties.
 
 ## AI-use statement
+
+**Final Q1–Q3:** Zihang Yu used OpenAI Codex (a GPT-6-based coding agent) for component code, final prose, Q2 population sensitivity, tests and the PDF/figure/export scripts. The new implementation and first prose draft were substantially AI-generated; the team's questions, frozen data, specifications and established design were project inputs. Details and the human/project contribution are disclosed under [AI-use statement (Zihang Yu, Q1–Q3)](docs/M4_report.md#ai-use-statement-zihang-yu-q1q3). Figures/captions supplied for the poster are included in that disclosure; the teammate's final poster composition is separate.
+
+For the whole project's documented model use: Yaxi Wang reports Codex for M3 coding and Claude Opus 5.5 through Claude Code for M4 changes and prose; Zhangzhuoyue Shi's M2/M3 records report Claude/Claude Code for pipeline, Intro, Q7 and related text (see M3 for the model names and division of work). Their own M4 disclosures are preserved in the [M4 report](docs/M4_report.md); Zhangzhuoyue's M4 entry is still pending its owner in the current baseline. These are member-reported records, not newly inferred usage. The group integrator must include any further AI used in the complete final PDF/poster.
 
 **Milestone 3:** Q1–Q3 implementation, documentation, tests and screenshots used substantial assistance from OpenAI Codex. See the detailed, member-specific disclosure in [M3 report AI-use statement](docs/M3_report.md#ai-use-statement). The entries below are retained as the Milestone 2 record.
 

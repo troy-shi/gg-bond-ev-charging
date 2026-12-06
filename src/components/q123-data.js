@@ -44,6 +44,17 @@ export function countyColors(counties, metric) {
   };
 }
 
+// Sensitivity to the ACS population margin only: port counts are held fixed.
+// This is not a confidence interval for charging demand or a rank interval.
+export function populationRateRange(county) {
+  if (!county.eligible || county.ports === null || !(county.population > 0) || !(county.populationMoe > 0)) return null;
+  const lowerPopulation = county.population - county.populationMoe;
+  return {
+    low: 100000 * county.ports / (county.population + county.populationMoe),
+    high: lowerPopulation > 0 ? 100000 * county.ports / lowerPopulation : null
+  };
+}
+
 export function annualGroups(rows) {
   return rows.map(row => ({
     year: row.opening_year_group, stations: number(row.stations), bulk: number(row.stations_on_bulk_dates),

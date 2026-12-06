@@ -43,7 +43,7 @@ export function tooltip(root) {
 
 export function countyLines(d) {
   return [
-    `${integer(d.stations)} public stations · Population ${integer(d.population)}`,
+    `${integer(d.stations)} public stations · Population ${integer(d.population)}${d.populationMoe > 0 ? ` ± ${integer(d.populationMoe)} (ACS 90% MOE)` : ""}`,
     d.complete ? `${integer(d.ports)} ports: L1 ${shown(d.l1)} / L2 ${shown(d.l2)} / DC fast ${shown(d.dc)}` : 'Port counts incomplete; not zero.',
     d.rate === null ? 'Per-capita rate unavailable' : `${d.rate.toFixed(2)} ports per 100,000 residents`,
     d.stations === 0 ? 'No stations recorded in this snapshot.' : '',

@@ -9,3 +9,6 @@ sketches/layouts/
 node_modules/
 dist/
 src/.observablehq/cache/
+
+# Local final-PDF visual QA
+/tmp/pdfs/

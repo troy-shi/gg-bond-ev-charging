@@ -1,5 +1,5 @@
 import * as d3 from 'd3';
-import {prepareCounties, orderedCounties, countyColors, metricLabel, palette, integer, decimal} from './q123-data.js';
+import {prepareCounties, orderedCounties, countyColors, metricLabel, palette, integer, decimal, populationRateRange} from './q123-data.js';
 import {countyMap, tooltip, countyLines} from './q123-ui.js';
 
 export function createQ2(rows, geography) {
@@ -57,6 +57,10 @@ export function createQ2(rows, geography) {
     }
     profile.append('p').attr('class', 'q2-rank-change').text(d.eligible ? `Count → rate rank: ${d.rankChange > 0 ? '+' : ''}${integer(d.rankChange)} places${d.rankChange > 0 ? ' (improvement)' : d.rankChange < 0 ? ' (decline)' : ' (unchanged)'}.` : 'Excluded from both rankings: one station has all port fields missing. This is not a zero.');
     if (d.small) profile.append('p').attr('class', 'q123-warning').text('Small denominator: fewer than 10,000 residents. Read the rate alongside the count and population.');
+    const populationRange = populationRateRange(d);
+    if (populationRange) profile.append('p').attr('class', 'q2-population-uncertainty q123-warning')
+      .text(`ACS population: ${integer(d.population)} ± ${integer(d.populationMoe)} (published 90% margin of error). Holding ports fixed, the population-only rate range is ${decimal(populationRange.low)}–${populationRange.high === null ? 'unbounded' : decimal(populationRange.high)} per 100,000 residents. Ranks use population point estimates; this is not a rank uncertainty interval.`);
+
     root.select('.q2-selection-status').text(`Selected: ${d.name}, ${d.state}. ${d.eligible ? `Rank ${metric === 'count' ? d.rankCount : d.rankRate} by ${metricLabel(metric).toLowerCase()}.` : 'No ranked dot: port counts incomplete.'}`);
     if (scroll && d.eligible) {
       const order = orderedCounties(counties, metric), index = order.findIndex(r => r.id === id);

@@ -1,0 +1,240 @@
+{
+  "snapshot": "2026-10-30",
+  "stations": 83666,
+  "recorded_ports": 263062,
+  "states_and_dc": 51,
+  "counties": 3144,
+  "counties_no_stations": 795,
+  "q2_eligible": 3143,
+  "top_five": [
+    "CA",
+    "NY",
+    "FL",
+    "TX",
+    "MA"
+  ],
+  "top_five_recorded_share": 0.49678402809983957,
+  "california_recorded_ports": 69630,
+  "california_recorded_share": 0.2646904532011465,
+  "top_ten_states": [
+    {
+      "state": "CA",
+      "name": "California",
+      "stations": 20380,
+      "ports": 69630
+    },
+    {
+      "state": "NY",
+      "name": "New York",
+      "stations": 5540,
+      "ports": 20563
+    },
+    {
+      "state": "FL",
+      "name": "Florida",
+      "stations": 4464,
+      "ports": 15490
+    },
+    {
+      "state": "TX",
+      "name": "Texas",
+      "stations": 3867,
+      "ports": 13160
+    },
+    {
+      "state": "MA",
+      "name": "Massachusetts",
+      "stations": 4617,
+      "ports": 11842
+    },
+    {
+      "state": "WA",
+      "name": "Washington",
+      "stations": 3233,
+      "ports": 9217
+    },
+    {
+      "state": "CO",
+      "name": "Colorado",
+      "stations": 2926,
+      "ports": 7941
+    },
+    {
+      "state": "GA",
+      "name": "Georgia",
+      "stations": 2404,
+      "ports": 7684
+    },
+    {
+      "state": "NJ",
+      "name": "New Jersey",
+      "stations": 2146,
+      "ports": 7123
+    },
+    {
+      "state": "IL",
+      "name": "Illinois",
+      "stations": 1935,
+      "ports": 6390
+    }
+  ],
+  "rank_examples": [
+    {
+      "id": "06037",
+      "name": "Los Angeles County",
+      "state": "CA",
+      "ports": 18829,
+      "population": 9808667,
+      "rate": 191.96,
+      "count_rank": 1,
+      "rate_rank": 150
+    },
+    {
+      "id": "08047",
+      "name": "Gilpin County",
+      "state": "CO",
+      "ports": 99,
+      "population": 5901,
+      "rate": 1677.68,
+      "count_rank": 408,
+      "rate_rank": 1
+    },
+    {
+      "id": "31171",
+      "name": "Thomas County",
+      "state": "NE",
+      "ports": 2,
+      "population": 564,
+      "rate": 354.61,
+      "count_rank": 2059,
+      "rate_rank": 49
+    }
+  ],
+  "population_moe_nonzero": 130,
+  "population_example": {
+    "id": "02068",
+    "name": "Denali Borough",
+    "population": 1969,
+    "moe": 81,
+    "ports": 18,
+    "rate": 914.17,
+    "range": {
+      "low": 878.0487804878048,
+      "high": 953.3898305084746
+    }
+  },
+  "annual": [
+    {
+      "group": "before 2015",
+      "stations": 1932,
+      "flagged": 0,
+      "partial": false
+    },
+    {
+      "group": "2015",
+      "stations": 1111,
+      "flagged": 0,
+      "partial": false
+    },
+    {
+      "group": "2016",
+      "stations": 1199,
+      "flagged": 0,
+      "partial": false
+    },
+    {
+      "group": "2017",
+      "stations": 1399,
+      "flagged": 0,
+      "partial": false
+    },
+    {
+      "group": "2018",
+      "stations": 1701,
+      "flagged": 0,
+      "partial": false
+    },
+    {
+      "group": "2019",
+      "stations": 2348,
+      "flagged": 0,
+      "partial": false
+    },
+    {
+      "group": "2020",
+      "stations": 5281,
+      "flagged": 1935,
+      "partial": false
+    },
+    {
+      "group": "2021",
+      "stations": 12990,
+      "flagged": 6694,
+      "partial": false
+    },
+    {
+      "group": "2022",
+      "stations": 9262,
+      "flagged": 0,
+      "partial": false
+    },
+    {
+      "group": "2023",
+      "stations": 11601,
+      "flagged": 0,
+      "partial": false
+    },
+    {
+      "group": "2024",
+      "stations": 11903,
+      "flagged": 0,
+      "partial": false
+    },
+    {
+      "group": "2025",
+      "stations": 12824,
+      "flagged": 0,
+      "partial": false
+    },
+    {
+      "group": "2026",
+      "stations": 10115,
+      "flagged": 0,
+      "partial": true
+    },
+    {
+      "group": "missing or invalid date",
+      "stations": 0,
+      "flagged": 0,
+      "partial": false
+    }
+  ],
+  "flagged_dates": {
+    "2021-01-27": 6694,
+    "2020-06-12": 1935
+  },
+  "flagged_date_stations": 8629,
+  "flagged_date_share": 0.10313627997035833,
+  "blank_dc_connector_flags": [
+    {
+      "station_id": 471556,
+      "county_fips": "37183",
+      "state": "NC"
+    },
+    {
+      "station_id": 471557,
+      "county_fips": "17113",
+      "state": "IL"
+    },
+    {
+      "station_id": 471558,
+      "county_fips": "04019",
+      "state": "AZ"
+    }
+  ],
+  "county_join": {
+    "resolved_stations": 83664,
+    "unresolved_stations": 2,
+    "cross_border_stations": 3
+  }
+}

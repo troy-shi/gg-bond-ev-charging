@@ -1,10 +1,10 @@
-# Milestone 4_report
+# Milestone 4: Final project report
 
-Team 9: GG BOND. This file holds Yaxi Wang's Milestone 4 sections for Q4–Q6 and Zhangzhuoyue Shi's sections for the Intro and Q7, to be merged into the team's Milestone 4 report. The Milestone 3 record in [`M3_report.md`](M3_report.md) is unchanged.
+Team 9: GG BOND. This report collects the team's Intro and Q1–Q7 sections. Zihang Yu's Q1–Q3 contribution includes a [PDF for team integration](../output/pdf/Q1_Q3_final_contribution.pdf) and [poster figures/captions](final/Q1_Q3_poster_text.md); the teammate assembling the group deliverables will produce the complete final PDF and poster. The Milestone 3 record in [`M3_report.md`](M3_report.md) is unchanged.
 
-**Run:** `npm ci` then `npm run dev` from the repository root, and open `/questions/intro`, `/questions/q4`, `/questions/q5`, `/questions/q6` and `/questions/q7` at the printed local address. See the [README](../README.md#how-to-run-the-d3-visualizations-milestone-3).
+**Run:** `npm ci` then `npm run dev` from the repository root, and open `/questions/intro` and `/questions/q1` through `/questions/q7` at the printed local address. See the [README](../README.md#how-to-run-the-d3-visualizations-milestone-3).
 
-**AI use:** see the AI-use statements of [Yaxi Wang](#ai-use-statement-yaxi-wang-q4q6) and [Zhangzhuoyue Shi](#ai-use-statement-zhangzhuoyue-shi-intro-and-q7) at the end of this file.
+**AI use:** see the AI-use statements of [Zihang Yu](#ai-use-statement-zihang-yu-q1q3), [Yaxi Wang](#ai-use-statement-yaxi-wang-q4q6) and [Zhangzhuoyue Shi](#ai-use-statement-zhangzhuoyue-shi-intro-and-q7) at the end of this file.
 
 ---
 
@@ -15,6 +15,50 @@ Team 9: GG BOND. This file holds Yaxi Wang's Milestone 4 sections for Q4–Q6 an
 **D3 visualization.** Page [`/questions/intro`](../src/questions/intro.md) · code [`intro.js`](../src/components/intro.js).
 
 **What it shows.** Four linked boxes, station → port → charging level → connector, each with a one-line definition and the national figure from the processed tables: 83,666 stations and 263,062 ports; a bar splits the ports into Level 1 (0.3%), Level 2 (69.5%) and DC fast (30.2%); the connector box counts stations by listed plug, led by J1772 (66,205 stations). A note says that California's port count is a subtotal and that connectors are counted by station, so one station can appear under several plugs. Below, a numbered storyline lists Q1–Q7, each linked to its page, with the transition sentence from the M2 storyboard that leads into the next question.
+
+## Q1. Geographic distribution
+
+**Question.** Where are public charging stations and ports concentrated across states, and what local patterns appear within states?
+
+**D3 visualization.** Page [`/questions/q1`](../src/questions/q1.md) · code [`q1.js`](../src/components/q1.js) · shared [data helpers](../src/components/q123-data.js) and [map helpers](../src/components/q123-ui.js).
+
+![Q1 final D3 page: county port symbols and aligned state station/port bars](final/screenshots/q1.png)
+
+**What it shows.** Circle area represents each county's recorded total ports, with reference sizes of 100, 1,000 and 10,000. The map uses real Census county geometry in Albers USA with Alaska and Hawaii as insets. Counties with no recorded station have no circle; Solano County, CA has a hollow dashed symbol for incomplete ports. Two aligned bar panels show stations and ports in the same state order, with separate fixed linear axes and hover details. All 50 states and DC are included.
+
+**Answer.** Recorded supply is concentrated: California has 69,630 ports, 26.5% of the recorded national subtotal; California, New York, Florida, Texas and Massachusetts together hold 49.7%. Los Angeles County has 18,829 recorded ports. Locations and capacity differ: Massachusetts has 4,617 stations versus Texas's 3,867, but fewer ports (11,842 versus 13,160). There are 795 counties with no stations recorded.
+
+**Limits.** The national 263,062 ports and California count are recorded subtotals because one station lacks all port counts. County and state totals use different geographic assignments: two unresolved stations remain in state totals but not county aggregates; three cross-border stations follow the spatial join at county level. Recoding a blank level count to zero is the team's assumption; three connector/count conflicts are flagged in the pipeline. Counts do not establish adequate supply relative to demand.
+
+## Q2. Population-adjusted supply
+
+**Question.** How do county rankings differ between total ports and ports per 100,000 residents?
+
+**D3 visualization.** Page [`/questions/q2`](../src/questions/q2.md) · code [`q2.js`](../src/components/q2.js) · ranking, colors and population sensitivity [`q123-data.js`](../src/components/q123-data.js).
+
+![Q2 final D3 page: linked county choropleth, ranked dots and county details](final/screenshots/q2.png)
+
+**What it shows.** The measure switch updates the map, legend, square-root dot-plot axis and county order while preserving the selected county. Clicking the map/dots or using the county menu updates both highlights and the detail panel. The ranking contains the same 3,143 eligible counties in both modes; committed national ranks preserve ties before display rounding. Hollow dots flag populations below 10,000. Hatched counties have no recorded station; the incomplete county is selectable but has no rank.
+
+**Answer.** Los Angeles County is #1 by count (18,829 ports), but #150 per capita (191.96 ports/100,000). Gilpin County, CO has 99 ports and 5,901 residents: #408 by count and #1 per capita (1,677.68). Thomas County, NE has two ports and 564 residents: #2,059 by count and #49 per capita (354.61). Population adjustment therefore changes which places appear well supplied; the numerator and denominator must remain visible together.
+
+**Population uncertainty added for the final iteration.** Of the 3,144 county rows, 130 have a nonzero published ACS population margin of error. For selected eligible counties with positive MOE, the profile now shows population ± the published 90% MOE and a population-only rate range, holding ports fixed: `100000 × ports / (population + MOE)` to `100000 × ports / (population - MOE)`. A nonpositive lower denominator has no finite upper rate. For Denali Borough, AK, 18 ports and 1,969 ± 81 residents imply a rate range of 878.05–953.39 versus a point estimate of 914.17. Rankings continue to use population point estimates; the range is not a confidence interval for ranks or charging demand.
+
+**Limits.** The rate describes residents, not EV ownership, highway traffic, visitors, use or operating conditions. Small counties can have high rates from very few ports. The population-only range excludes port-count uncertainty; a zero published MOE does not establish absence of all uncertainty. Solano County is excluded because ports are incomplete; De Baca County remains eligible because income is not needed for Q2.
+
+## Q3. Recorded opening years of current stations
+
+**Question.** Among stations present in our snapshot, how many have recorded opening dates in each year since 2015?
+
+**D3 visualization.** Page [`/questions/q3`](../src/questions/q3.md) · code [`q3.js`](../src/components/q3.js) · input [`opening_year_summary.csv`](../data/processed/opening_year_summary.csv).
+
+![Q3 final D3 page: annual recorded opening counts, flagged shared dates and partial 2026](final/screenshots/q3.png)
+
+**What it shows.** Annual bars cover 2015–2026 on a linear station-count axis. Hatched segments are part of annual totals and identify dates shared by at least 500 stations. The lighter, dashed 2026 bar is explicitly partial through October 30. Summaries retain 1,932 stations recorded before 2015 and zero missing/invalid dates, so all 14 groups reconcile to 83,666. Hover or keyboard focus exposes counts and shares.
+
+**Answer.** The 2021 group has 12,990 stations, but 6,694 share January 27. In 2020, 1,935 of 5,281 share June 12. Together the two dates account for 8,629 stations (10.3% of the current snapshot), suggesting possible bulk database entries. The 2021 peak should therefore not be read as evidence of a construction surge. The 2025 group has 12,824 stations, while 2026 has 10,115 through October 30 and is not a complete calendar year.
+
+**Limits.** These are recorded dates for stations still present in a current snapshot. Closed stations are absent and dates may be approximate or reflect database entry; bulk entry is a plausible interpretation, not a proven cause. The plot does not reconstruct historical supply, and current port counts are not assigned to past opening years.
 
 ## Q4. Charging-level mix and DC fast supply
 
@@ -72,6 +116,8 @@ These changes respond to the Milestone 2 feedback, which also applied to Milesto
 
 | View | Change | Feedback it answers |
 |---|---|---|
+| Q1–Q3 | Added direct question/answer text and final-report links; clarified blank-to-zero assumptions and date limitations. Q1 size references now use the map's scale. | Make each question answerable on the page; keep counts, assumptions and limitations visible. |
+| Q2 | Selected-county details now expose ACS population MOE and a rate sensitivity range, holding ports fixed; ranks remain point-estimate ranks. | Explain uncertainty in resident-based comparisons. |
 | Q4 | The side panel's headline now follows the map measure: DC fast ports per 100,000 in DC fast mode, Level 2 share in Level 2 mode, each with its own label. Before, it always showed the DC fast rate. | "A Level 2 share and DC-fast-per-resident rate need separate legends and labels when switched." |
 | Q4 | The page footnote now names the boundary source (Census 2024, 1:20m) instead of "State geometry reused from the M2 sketch", which read as a schematic map. | "Keep schematic sketches distinct from data geography." |
 | Q6 | The selection summary now counts counties whose ACS income margin of error crosses an edge of the brushed income range: in the default selection, 64 selected counties and 49 just outside it. The note asks readers to treat the edges as approximate. | "Explain how uncertainty affects threshold membership … acknowledge borderline selections." |
@@ -81,9 +127,20 @@ These changes respond to the Milestone 2 feedback, which also applied to Milesto
 | Intro | The storyline links every question, Q1–Q7, and the Intro and Q7 are in the site navigation. | "Organize the views in a readable narrative with clear sections or navigation." |
 | Report | Each question now states an answer from the visualization and its limits. | M4 requirement. |
 
-**Checks.** `npm test` passes (39 tests), including a new test that recounts the Q6 borderline counties and checks the note, and an updated Q4 test for the switching headline. `npm run build` succeeds. Q4 and Q6 were checked in the browser: switching the Q4 measure updates the map, legend and panel headline together, and the Q6 note appears with the default selection and disappears after Reset, with no console errors.
+**Checks.** The Q1–Q3 final update passes `npm test` (41 tests) and the nine-page production build. Its browser checks cover population-MOE selection and reset-on-selection behavior, count/rate switching, zero/incomplete counties, 390/768/1440-pixel layouts and smoke checks of Q4–Q7. The following checks were documented by the Q4–Q7 owners: `npm test` passed (39 tests), including a new test that recounts the Q6 borderline counties and checks the note, and an updated Q4 test for the switching headline. `npm run build` succeeds. Q4 and Q6 were checked in the browser: switching the Q4 measure updates the map, legend and panel headline together, and the Q6 note appears with the default selection and disappears after Reset, with no console errors.
 
 **Known issues.** Q5 has no linked map; it shows one area at a time by design. `q6_map_paths.json` was projected once while preparing the Q6 sketch, and that one-off script is not in the repository (documented in the README).
+
+### Contributions (Zihang Yu)
+
+Q1, Q2 and Q3: assigned research questions and M2 sketches/specifications; the D3 pages and shared map/ranking helpers developed with AI assistance; the copied-data preparation and Q1–Q3 regression tests; the M3 and final report sections for these questions; final takeaways, uncertainty/assumption notes, and Q2 population-MOE sensitivity; metric reconciliation, five D3 poster figures, proposed poster captions and a PDF contribution for team integration. The team data pipeline, Q4–Q7 implementations and final group poster layout remain with their documented owners.
+
+### AI-use statement (Zihang Yu, Q1–Q3)
+
+- **Models and purposes:** OpenAI Codex (a GPT-6-based coding agent) assisted with the Q1–Q3 sketches/prose in M2, the D3 implementation and M3 report, and the final changes for these questions. In this final iteration it was used for coding, data checks, figure/PDF generation and English writing.
+- **AI-generated or assisted segments:** the initial Q1–Q3 component code and shared helpers; final page takeaways and limitations; the Q2 population-MOE range and tests; the final Q1–Q3 report sections; the metric/export/PDF scripts; the five D3-derived poster figures and proposed poster captions; and this disclosure. The assistant ran automated checks and browser QA and captured the screenshots.
+- **Human/project inputs:** the assignment, question ownership, the existing team research questions, frozen dataset, M2 specifications and established site design came from the project. Zihang requested the scope and revisions, including keeping AI disclosure under a small heading and supplying only Q1–Q3 for teammate integration. The assistant's tests do not imply that Zihang has independently checked every result; any subsequent personal review or edits should be reflected in the final team disclosure.
+- **Work split:** the new implementation and first prose draft were substantially AI-generated. No measured percentage is available. The integrated group PDF and poster will be assembled by a teammate; this contribution supplies figures and text for those artifacts, not the final poster layout. Poster use of these supplied figures/captions should cite this disclosure.
 
 ## Contributions (Yaxi Wang)
 

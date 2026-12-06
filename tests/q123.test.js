@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {csvParse, sum} from 'd3';
 import {JSDOM} from 'jsdom';
-import {prepareCounties, orderedCounties, countyColors, annualGroups} from '../src/components/q123-data.js';
+import {prepareCounties, orderedCounties, countyColors, annualGroups, populationRateRange} from '../src/components/q123-data.js';
 import {createQ1} from '../src/components/q1.js';
 import {createQ2} from '../src/components/q2.js';
 import {createQ3} from '../src/components/q3.js';
@@ -96,4 +96,28 @@ test('Q3 reconciles all groups and represents bulk dates as part of totals, with
   const y2021=ui.querySelector('[data-year="2021"]');
   const a=+y2021.querySelector('.q3-other').getAttribute('height'), b=+y2021.querySelector('.q3-bulk').getAttribute('height');
   assert.ok(Math.abs(a+b-(12990/14000*370))<1e-9,'Segments must sum to annual total');
+}));
+
+
+test('Population-only sensitivity handles nonzero MOE, zeros, missing counts and a nonpositive lower denominator', () => {
+  const denali = get('02068');
+  const range = populationRateRange(denali);
+  assert.equal(range.low, 1800000 / 2050);
+  assert.equal(range.high, 1800000 / 1888);
+  assert.equal(populationRateRange(get('08047')), null, 'Zero reported MOE adds no range');
+  assert.equal(populationRateRange(get('06095')), null, 'Incomplete ports must not produce a range');
+  assert.deepEqual(populationRateRange({...denali, ports:0}), {low:0, high:0});
+  assert.equal(populationRateRange({...denali, populationMoe:denali.population}).high, null);
+});
+
+test('Q2 exposes population uncertainty on selection, preserves it across modes, and removes stale notes', () => withDOM(w => {
+  const ui=createQ2(rows,geo); document.body.append(ui);
+  const menu=ui.querySelector('#q2-county');
+  menu.value='02068'; menu.dispatchEvent(new w.Event('change'));
+  assert.match(ui.querySelector('.q2-population-uncertainty').textContent,/1,969 ± 81/);
+  assert.match(ui.querySelector('.q2-population-uncertainty').textContent,/878.05–953.39/);
+  ui.querySelector('button[data-metric="count"]').click();
+  assert.match(ui.querySelector('.q2-population-uncertainty').textContent,/90% margin of error/);
+  menu.value='06095';menu.dispatchEvent(new w.Event('change'));
+  assert.equal(ui.querySelector('.q2-population-uncertainty'),null);
 }));
