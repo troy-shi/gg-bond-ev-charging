@@ -67,7 +67,7 @@ npm run build       # production site in dist/
 npm run data:q123   # optional: recopy frozen tables and validate joins/totals
 ```
 
-The [M3 report](docs/M3_report.md) includes screenshots, findings, limitations and the detailed [Milestone 3 AI-use statement](docs/M3_report.md#ai-use-statement). See [`docs/Q1_Q3_HANDOFF.md`](docs/Q1_Q3_HANDOFF.md) for Chinese review/submission instructions.
+The [M3 report](docs/M3_report.md) includes screenshots, findings, limitations and the detailed [Milestone 3 AI-use statement](docs/M3_report.md#ai-use-statement). See [`docs/Q1_Q3_HANDOFF.md`](docs/Q1_Q3_HANDOFF.md) for the archived Milestone 3 review/submission instructions in English.
 
 ## Final Q1–Q3 contribution and exports
 
@@ -76,7 +76,7 @@ Zihang Yu's final contribution is on branch [`q1-q3-final`](https://github.com/t
 - [`output/pdf/Q1_Q3_final_contribution.pdf`](output/pdf/Q1_Q3_final_contribution.pdf): six-page English contribution, not the complete team submission.
 - [`docs/final/figures/`](docs/final/figures/): five D3 SVG figures and 2400-pixel PNG copies for a teammate's poster.
 - [`docs/final/Q1_Q3_poster_text.md`](docs/final/Q1_Q3_poster_text.md): findings, captions, cautions and source/AI notices.
-- [`docs/final/Q1_Q3_HANDOFF.md`](docs/final/Q1_Q3_HANDOFF.md): Chinese instructions and a short presentation script.
+- [`docs/final/Q1_Q3_HANDOFF.md`](docs/final/Q1_Q3_HANDOFF.md): English integration instructions and a short presentation script.
 - [`docs/final/q123_metrics.json`](docs/final/q123_metrics.json): values recalculated from the frozen tables, not manually retyped headline data.
 
 Regenerate metrics and vector figures with `npm run export:q123`. The committed PNGs suffice to rebuild the contribution PDF: `python -m pip install reportlab pillow`, then `python scripts/build_q123_pdf.py`. Optional PNG regeneration is documented with the poster assets; it uses Playwright and a fresh browser context. PDF generation does not need Playwright. Viewing the dashboard needs neither Python nor the optional export dependencies.
