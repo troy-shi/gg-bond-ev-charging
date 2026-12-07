@@ -17,6 +17,7 @@ The team planned and reviewed the milestone together. Some files were committed 
 A D3 visual narrative on how public EV charging supply is distributed across the 50 states and DC: where it is, how it compares with population, when today's stations were recorded as opening, which charging levels, networks and connectors exist, how supply relates to income and rurality, and which counties may merit a closer look.
 
 - **Live dashboard:** https://troy-shi.github.io/gg-bond-ev-charging/ — Intro and Q1–Q7.
+- **Poster:** [`docs/final/poster.pdf`](docs/final/poster.pdf) (36 × 24 in; updated here as the team finishes it)
 - **Poster and report figures:** [`docs/final/figures/`](docs/final/figures/)
 - **Milestone 4 report:** [`docs/M4_report.md`](docs/M4_report.md) — Q1–Q7 answers and member contributions/disclosures.
 - **Milestone 3 report (D3 first draft):** [`docs/M3_report.md`](docs/M3_report.md) — Intro and Q1–Q7 implemented.
