@@ -2,6 +2,8 @@
 
 CS-GY 6313 Information Visualization, Fall 2026 — **Team 9: GG BOND**
 
+**Live dashboard:** https://troy-shi.github.io/gg-bond-ev-charging/ (rebuilt from `main` by GitHub Actions on every push; see [`deploy.yml`](.github/workflows/deploy.yml))
+
 ## Team
 
 | Name | NetID | GitHub | Milestone 2 work |
@@ -40,7 +42,7 @@ sketches/                     sketches for the storyboard, intro, and Q1–Q7 (P
 
 ## How to run the D3 visualizations (Milestone 3)
 
-These commands run the current final pages as well as the original Framework setup. Requires Node.js 18+ and npm. From the repository root:
+The final pages are online at https://troy-shi.github.io/gg-bond-ev-charging/, with no installation needed. To run them locally instead: these commands run the current final pages as well as the original Framework setup. Requires Node.js 18+ and npm. From the repository root:
 
 ```bash
 npm ci
