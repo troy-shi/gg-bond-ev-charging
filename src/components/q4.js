@@ -64,6 +64,7 @@ export function createQ4(rawRows, geography) {
   root.selectAll("[data-metric]").on("click", event => {metric=event.currentTarget.dataset.metric;update();});
   root.select(".dc-button").on("click", () => {selected="DC";update();});
 
+  // AlbersUsa puts AK and HI as insets
   const projection=d3.geoAlbersUsa().fitExtent([[12,20],[948,580]],geography);
   const path=d3.geoPath(projection);
   const map=root.select(".state-map");
@@ -99,6 +100,7 @@ export function createQ4(rawRows, geography) {
     .data(features.filter(f=>["CA","TX","FL","LA","AK","HI","NV","WA","CO","IL","NY"].includes(idFor(f))))
     .join("text").attr("transform",f=>`translate(${path.centroid(f)})`).text(idFor);
 
+  // recolor the map and rebuild the state card
   function update() {
     const row=byState.get(selected);
     select.property("value",selected);

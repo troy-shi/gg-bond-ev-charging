@@ -64,6 +64,7 @@ export function createQ6(rows, geography) {
     tooltip.style('left', `${Math.max(8, tx)}px`).style('top', `${Math.max(8, ty)}px`);
   }
 
+  // two scatterplots sharing the same x/y scales
   for (const [metric, title] of [['total', 'All charging ports'], ['dc', 'DC fast charging ports']]) {
     const panel = root.select('.q6-plots').append('section').attr('class', 'panel q6-plot-panel');
     panel.append('h2').text(title);
@@ -78,6 +79,7 @@ export function createQ6(rows, geography) {
     svg.select('.q6-x-axis .domain').remove();
     svg.append('text').attr('class', 'q6-axis-title').attr('x', (left+right)/2).attr('y', H-8)
       .attr('text-anchor', 'middle').text('Median household income (2024 USD)');
+    // circle = metro, triangle = nonmetro
     const symbol = d3.symbol().size(30);
     const points = svg.append('g').attr('class', 'q6-points').attr('pointer-events', 'none')
       .selectAll('path').data(eligible, d => d.id).join('path').attr('class', 'q6-point')
@@ -88,6 +90,7 @@ export function createQ6(rows, geography) {
       .on('start', event => {
         if (suppressBrush) return;
         dragging = true; hideTooltip();
+        // only one brush at a time: clear the other plot
         if (event.sourceEvent) {
           suppressBrush = true;
           for (const p of plots) if (p.metric !== metric) p.brushGroup.call(p.brush.move, null);
@@ -134,6 +137,7 @@ export function createQ6(rows, geography) {
 
   mapHover = map.append('path').attr('class', 'q6-hover-county').attr('display', 'none').attr('pointer-events', 'none');
 
+  // recolor plots and map, then refresh the summary card
   function update(announce = true) {
     const selected = selectCounties(counties, countyType, selection), stats = summarize(selected);
     selectedIds = new Set(selected.map(d => d.id));

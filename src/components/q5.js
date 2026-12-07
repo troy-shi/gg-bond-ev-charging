@@ -9,6 +9,7 @@ export function createQ5(data,stateRows){
     <div class="q5-bottom"><span class="q5-row-note"></span><div class="q5-legend"><p>Share of stations with known connector information</p><div class="q5-swatches"></div></div></div>
     <p class="q5-help">Hover over a bar or connector cell to see its counts.</p><div class="q5-tooltip" role="tooltip" hidden></div></section>
     <div class="q5-reading"><p>A station can list several connectors, so rows can exceed 100%. Listed plugs do not guarantee vehicle access.</p><p>*Other counts stations listing at least one connector outside CCS1, CHAdeMO, J1772 and NACS. Each station is counted once.</p><p class="q5-missing"></p></div>`);
+  // US first, then states A–Z
   const options=[{state:'US',state_name:'United States (all)'},...stateRows.map(d=>({state:d.state,state_name:`${d.state_name} (${d.state})`})).sort((a,b)=>d3.ascending(a.state_name,b.state_name))];
   const select=root.select('select');
   select.selectAll('option').data(options).join('option').attr('value',d=>d.state).text(d=>d.state_name);
@@ -31,6 +32,7 @@ export function createQ5(data,stateRows){
     tip.style('left',`${Math.max(8,Math.min(left,bounds.width-box.width-8))}px`).style('top',`${Math.max(8,Math.min(top,bounds.height-box.height-8))}px`);
   }
   root.select('.q5-scroll').on('scroll',hide);
+  // redraw the chart for one state (or US)
   function render(area){
     hide();svg.selectAll('*').remove();
     const all=data.areas[area]||[],rows=displayNetworks(all);
@@ -40,6 +42,7 @@ export function createQ5(data,stateRows){
     root.select('.q5-missing').text(`${areaName}: ${number(total-known)} stations with missing connector information. Gray cells indicate no known connector information.`);
     const extra=all.findIndex(d=>d.network==='Non-Networked')>=10;
     root.select('.q5-row-note').text(all.length>10?`Top 10${extra?' + Non-Networked':''} + all other networks`:`All ${all.length} network categories`);
+    // layout: network name | station bar | connector heatmap
     const width=1400,top=70,rowHeight=49,barX=280,barWidth=350,heatX=735,cellWidth=125;
     const bottom=top+rows.length*rowHeight;
     svg.attr('viewBox',`0 0 ${width} ${bottom+65}`);
@@ -54,10 +57,12 @@ export function createQ5(data,stateRows){
     groups.append('rect').attr('class','station-bar').attr('x',barX).attr('y',5).attr('height',29).attr('rx',5)
       .attr('width',d=>scale(d.stations)).attr('fill',d=>d.network==='Non-Networked'?'#a8b1a6':'#7ead85');
     groups.append('text').attr('class','station-count').attr('x',d=>barX+scale(d.stations)+10).attr('y',25).text(d=>number(d.stations));
+    // transparent rect so the whole bar area is hoverable
     groups.append('rect').attr('class','bar-target').attr('x',barX).attr('width',heatX-barX-25).attr('height',40).attr('fill','transparent').attr('tabindex',0)
       .attr('role','img').attr('aria-label',d=>`${d.network}: ${number(d.stations)} stations; ${number(d.known)} with known connector information.`)
       .on('pointerenter pointermove focus',(event,d)=>tooltip(event,`${d.network}: ${number(d.stations)} stations; ${number(d.known)} with known connector information.${d.grouped?` Combined across ${d.grouped} network categories.`:''}`))
       .on('pointerleave blur',hide);
+    // one cell per connector, color = share of stations
     const cells=groups.selectAll('.connector-cell').data(row=>connectors.map((c,i)=>({row,connector:c,count:row.counts[i],value:share(row.counts[i],row.known),i})))
       .join('g').attr('class','connector-cell').attr('data-connector',d=>d.connector.code).attr('transform',d=>`translate(${heatX+d.i*cellWidth},0)`)
       .attr('tabindex',0).attr('role','img').attr('aria-label',cellText)
