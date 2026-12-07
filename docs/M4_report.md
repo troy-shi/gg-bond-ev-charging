@@ -169,4 +169,8 @@ Data pipeline and processed tables (`scripts/00`–`02`, `data/processed/`), inc
 
 ## AI-use statement (Zhangzhuoyue Shi, Intro and Q7)
 
-_To be written by Zhangzhuoyue Shi._
+I used Claude (Anthropic), through Claude Code, to assist with the data-processing pipeline, Intro and Q7 pages, documentation and poster-figure exports. I defined the scope, developed the initial ideas and page requirements, drew the final sketches in Excalidraw using AI-assisted design references, and chose to implement the views within the team’s Observable Framework website.
+
+Claude generated substantial portions of the code and assisted with debugging, styles, tests and report drafts. For the final iteration, I reviewed the instructor’s feedback and requested Q7 income margins of error, “near cutoff” labels, borderline-county counts and improved missing-port checks. Claude implemented these changes and the figure-export script.
+
+I remained responsible for reviewing and validating the work. My checks included rerunning the data pipeline, comparing reported values with the raw AFDC and ACS files, and inspecting the Intro and Q7 pages in the browser during Milestone 3. I requested corrections and reviewed revisions before accepting them. I also used Codex (OpenAI) to help review project files and contributions, discuss verification responsibilities, and organize and refine this disclosure. I made the decisions about what to include and reviewed and approved the final wording.
