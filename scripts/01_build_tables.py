@@ -48,9 +48,9 @@ bad_xy = st["Latitude"].isna() | st["Longitude"].isna() | ~st["Latitude"].betwee
 qa["invalid_coordinates"] = int(bad_xy.sum())
 st = st[~bad_xy]
 
-# AFDC writes a level with no ports as a blank, never as 0 (verified: no explicit zeros in the file).
-# Blank at one level is therefore 0 when the station reports ports at another level;
-# a station with all three blank has unknown supply and is flagged incomplete.
+# The snapshot contains no explicit zero counts. Treating a blank level as zero
+# when another level is reported is our cleaning assumption, not an AFDC guarantee.
+# A station with all three levels blank has unknown supply and stays incomplete.
 for new, col in LEVELS.items():
     st[new] = pd.to_numeric(st[col], errors="coerce")
 all_blank = st[list(LEVELS)].isna().all(axis=1)

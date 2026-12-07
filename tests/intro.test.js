@@ -65,6 +65,21 @@ test('stylesheet does not override share-bar segment fills', () => {
     assert.doesNotMatch(sel, /(^|[\s>+~])rect\b/, sel);
 });
 
+test('charging-level bar tiles the full width without overlaps or gaps', () => {
+  const ui = mount();
+  const segments = [...ui.querySelectorAll('.intro-seg')];
+  const counts = [key.l1_ports, key.l2_ports, key.dcfc_ports];
+  let edge = 0;
+  segments.forEach((segment, i) => {
+    const x = Number(segment.getAttribute('x'));
+    const width = Number(segment.getAttribute('width'));
+    assert.ok(Math.abs(x - edge) < 1e-9, 'Each segment starts at the preceding edge');
+    assert.ok(Math.abs(width - counts[i] / key.total_ports * 100) < 1e-9);
+    edge = x + width;
+  });
+  assert.ok(Math.abs(edge - 100) < 1e-9, 'Segments cover exactly 100%');
+});
+
 test('footnote counts incomplete stations from the data', () => {
   const ui = mount();
   const n = d3.sum(states, d => +d.stations_ports_incomplete);

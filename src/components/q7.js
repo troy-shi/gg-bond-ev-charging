@@ -209,7 +209,8 @@ export function createQ7(rows, geography) {
     const bar = root.select('.q7-bar').attr('aria-label', `${integer(s.none)} selected counties with no stations, ${integer(s.some)} with some stations`);
     bar.selectAll('span').data([['none', s.none, `${integer(s.none)} no stations`], ['some', s.some, `${integer(s.some)} some stations`]])
       .join('span').attr('class', d => `q7-seg q7-seg-${d[0]}`)
-      .style('flex-grow', d => d[1]).text(d => d[1] > 0 ? d[2] : null);
+      .attr('title', d => d[2])
+      .style('flex-grow', d => d[1]).text(d => d[1] > 0 ? d[0] === 'some' ? integer(d[1]) : d[2] : null);
     if (active && !statusOf.get(active)?.startsWith('selected') && !(showNE && statusOf.get(active) === 'not-evaluated')) active = null;
     renderTable();
     renderActive();

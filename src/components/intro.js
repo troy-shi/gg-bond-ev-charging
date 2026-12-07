@@ -54,10 +54,16 @@ function drawDiagram(host, v) {
 
   const levels = card.filter(d => d.levels);
   let acc = 0;
+  const segments = LEVELS.map(d => {
+    const width = v.levels[d.key] / share * 100;
+    const segment = {...d, x: acc, width};
+    acc += width;
+    return segment;
+  });
   levels.append('svg').attr('class', 'intro-bar').attr('viewBox', '0 0 100 12').attr('preserveAspectRatio', 'none')
     .attr('role', 'img').attr('aria-label', 'Share of ports by charging level')
-    .selectAll('rect').data(LEVELS).join('rect').attr('class', 'intro-seg')
-    .attr('x', () => acc).attr('width', d => { const w = v.levels[d.key] / share * 100; acc += w; return w; })
+    .selectAll('rect').data(segments).join('rect').attr('class', 'intro-seg')
+    .attr('x', d => d.x).attr('width', d => d.width)
     .attr('height', 12).style('fill', d => d.color)
     .append('title').text(d => `${d.label}: ${integer(v.levels[d.key])} ports`);
   levels.append('p').attr('class', 'intro-unit intro-share')
