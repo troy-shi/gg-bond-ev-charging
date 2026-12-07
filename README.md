@@ -19,6 +19,7 @@ A D3 visual narrative on how public EV charging supply is distributed across the
 - **Q1–Q3 poster figures and captions:** [`docs/final/Q1_Q3_poster_text.md`](docs/final/Q1_Q3_poster_text.md). The complete group PDF and poster are assembled separately by a teammate.
 - **Milestone 3 report (D3 first draft):** [`docs/M3_report.md`](docs/M3_report.md) — Intro and Q1–Q7 implemented.
 - **Milestone 2 report:** [`docs/M2_report.md`](docs/M2_report.md)
+- **Milestone 1 proposal:** [`docs/M1_proposal.docx`](docs/M1_proposal.docx) (Word file, as submitted)
 - **Sketches:** [`sketches/`](sketches/)
 - **Observable notebooks:** _none yet_ (if added, list each URL here with its purpose; notebooks will be public or unlisted)
 
@@ -89,7 +90,7 @@ Regenerate metrics and vector figures with `npm run export:q123`. The committed 
 
 | Milestone | Exact code version or branch | Report / artifact |
 |---|---|---|
-| M1 | No M1 report or proposal-code version is present in the current repository; the team integrator must supply the original record or its external link. | Not reconstructed from later work. |
+| M1 | No code; the proposal was a document only. | [`docs/M1_proposal.docx`](docs/M1_proposal.docx), the proposal as submitted on Oct 19, 2026 (Brightspace file `GG_BOND_Proposal_final.docx`, byte-identical) |
 | M2 | [`4c02c50049ac57b21d004c7d83e5f8119b7d3e47`](https://github.com/troy-shi/gg-bond-ev-charging/tree/4c02c50049ac57b21d004c7d83e5f8119b7d3e47) | [`docs/M2_report.md`](docs/M2_report.md), original sketches and pipeline |
 | M3 retained record, including Nov 18 corrections | [`a94db6e872da845a58b4e0651a4bb2f6f0434b4f`](https://github.com/troy-shi/gg-bond-ev-charging/tree/a94db6e872da845a58b4e0651a4bb2f6f0434b4f) | [`docs/M3_report.md`](docs/M3_report.md), Intro and Q1–Q7 first-draft code |
 | M4 / final Q1–Q3 contribution | [`q1-q3-final`](https://github.com/troy-shi/gg-bond-ev-charging/tree/q1-q3-final), based on teammate integration commit `17480ea` | [`docs/M4_report.md`](docs/M4_report.md), Q1–Q3 PDF and poster components |
