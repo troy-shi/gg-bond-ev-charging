@@ -62,6 +62,8 @@ export function annualGroups(rows) {
   }));
 }
 
+// Links are relative so the menu works when the site is served from a subpath (GitHub Pages).
 export function navigation(current = '') {
-  return `<nav class="page-nav" aria-label="Project questions"><a href="/" ${current === 'home' ? 'aria-current="page"' : ''}>Overview</a><a href="/questions/intro" ${current === 'intro' ? 'aria-current="page"' : ''}>Intro</a>${[1,2,3,4,5,6,7].map(n => `<a href="/questions/q${n}" ${current === `q${n}` ? 'aria-current="page"' : ''}>Q${n} · ${['','Geography','Per capita','Opening years','Charging levels','Networks','Income','Closer look'][n]}</a>`).join('')}</nav>`;
+  const root = current === 'home' ? './' : '../';
+  return `<nav class="page-nav" aria-label="Project questions"><a href="${root}" ${current === 'home' ? 'aria-current="page"' : ''}>Overview</a><a href="${root}questions/intro" ${current === 'intro' ? 'aria-current="page"' : ''}>Intro</a>${[1,2,3,4,5,6,7].map(n => `<a href="${root}questions/q${n}" ${current === `q${n}` ? 'aria-current="page"' : ''}>Q${n} · ${['','Geography','Per capita','Opening years','Charging levels','Networks','Income','Closer look'][n]}</a>`).join('')}</nav>`;
 }
