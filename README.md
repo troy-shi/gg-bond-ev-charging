@@ -81,6 +81,10 @@ Zihang Yu's final contribution is on branch [`q1-q3-final`](https://github.com/t
 
 Regenerate metrics and vector figures with `npm run export:q123`. The committed PNGs suffice to rebuild the contribution PDF: `python -m pip install reportlab pillow`, then `python scripts/build_q123_pdf.py`. Optional PNG regeneration is documented with the poster assets; it uses Playwright and a fresh browser context. PDF generation does not need Playwright. Viewing the dashboard needs neither Python nor the optional export dependencies.
 
+### Intro and Q7 poster figures
+
+`npm run export:intro-q7` renders the Intro and Q7 components with the frozen tables and writes three files to [`docs/final/figures/`](docs/final/figures/): `intro_vocabulary.png` (the station → port → charging level → connector diagram and its note), and `q7_screening_map.svg` with a `q7_screening_map.png` copy (the county map at the default cutoffs, with its legend, counts, borderline note and caveat). The labels and counts are read from the rendered page, not retyped. The PNGs are 2400 pixels wide and are taken with headless Google Chrome; set `CHROME_PATH` if Chrome is not in the default macOS location.
+
 ## Milestone versions and retained records
 
 | Milestone | Exact code version or branch | Report / artifact |
