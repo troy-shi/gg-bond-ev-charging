@@ -6,9 +6,9 @@ Owner: Zihang Yu (zy3493), Team 9: GG BOND.
 
 **Question.** Where are public charging stations and ports concentrated across states, and what local patterns appear within states?
 
-**D3 visualization.** Page [`/questions/q1`](../../src/questions/q1.md) · code [`q1.js`](../../src/components/q1.js) · shared [data helpers](../../src/components/q123-data.js) and [map helpers](../../src/components/q123-ui.js).
+**D3 visualization.** Page [`/questions/q1`](../../../src/questions/q1.md) · code [`q1.js`](../../../src/components/q1.js) · shared [data helpers](../../../src/components/q123-data.js) and [map helpers](../../../src/components/q123-ui.js).
 
-![Q1 final D3 page: county port symbols and aligned state station/port bars](screenshots/q1.png)
+![Q1 final D3 page: county port symbols and aligned state station/port bars](../../final/screenshots/q1.png)
 
 **What it shows.** Circle area represents each county's recorded total ports, with reference sizes of 100, 1,000 and 10,000. The map uses real Census county geometry in Albers USA with Alaska and Hawaii as insets. Counties with no recorded station have no circle; Solano County, CA has a hollow dashed symbol for incomplete ports. Two aligned bar panels show stations and ports in the same state order, with separate fixed linear axes and hover details. All 50 states and DC are included.
 
@@ -20,9 +20,9 @@ Owner: Zihang Yu (zy3493), Team 9: GG BOND.
 
 **Question.** How do county rankings differ between total ports and ports per 100,000 residents?
 
-**D3 visualization.** Page [`/questions/q2`](../../src/questions/q2.md) · code [`q2.js`](../../src/components/q2.js) · ranking, colors and population sensitivity [`q123-data.js`](../../src/components/q123-data.js).
+**D3 visualization.** Page [`/questions/q2`](../../../src/questions/q2.md) · code [`q2.js`](../../../src/components/q2.js) · ranking, colors and population sensitivity [`q123-data.js`](../../../src/components/q123-data.js).
 
-![Q2 final D3 page: linked county choropleth, ranked dots and county details](screenshots/q2.png)
+![Q2 final D3 page: linked county choropleth, ranked dots and county details](../../final/screenshots/q2.png)
 
 **What it shows.** The measure switch updates the map, legend, square-root dot-plot axis and county order while preserving the selected county. Clicking the map/dots or using the county menu updates both highlights and the detail panel. The ranking contains the same 3,143 eligible counties in both modes; committed national ranks preserve ties before display rounding. Hollow dots flag populations below 10,000. Hatched counties have no recorded station; the incomplete county is selectable but has no rank.
 
@@ -36,9 +36,9 @@ Owner: Zihang Yu (zy3493), Team 9: GG BOND.
 
 **Question.** Among stations present in our snapshot, how many have recorded opening dates in each year since 2015?
 
-**D3 visualization.** Page [`/questions/q3`](../../src/questions/q3.md) · code [`q3.js`](../../src/components/q3.js) · input [`opening_year_summary.csv`](../../data/processed/opening_year_summary.csv).
+**D3 visualization.** Page [`/questions/q3`](../../../src/questions/q3.md) · code [`q3.js`](../../../src/components/q3.js) · input [`opening_year_summary.csv`](../../../data/processed/opening_year_summary.csv).
 
-![Q3 final D3 page: annual recorded opening counts, flagged shared dates and partial 2026](screenshots/q3.png)
+![Q3 final D3 page: annual recorded opening counts, flagged shared dates and partial 2026](../../final/screenshots/q3.png)
 
 **What it shows.** Annual bars cover 2015–2026 on a linear station-count axis. Hatched segments are part of annual totals and identify dates shared by at least 500 stations. The lighter, dashed 2026 bar is explicitly partial through October 30. Summaries retain 1,932 stations recorded before 2015 and zero missing/invalid dates, so all 14 groups reconcile to 83,666. Hover or keyboard focus exposes counts and shares.
 

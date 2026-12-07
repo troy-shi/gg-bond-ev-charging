@@ -1,6 +1,6 @@
 # Milestone 4: Final project report
 
-Team 9: GG BOND. This report collects the team's Intro and Q1–Q7 sections. Zihang Yu's Q1–Q3 contribution includes a [PDF for team integration](../output/pdf/Q1_Q3_final_contribution.pdf) and [poster figures/captions](final/Q1_Q3_poster_text.md); the teammate assembling the group deliverables will produce the complete final PDF and poster. The Milestone 3 record in [`M3_report.md`](M3_report.md) is unchanged.
+Team 9: GG BOND. This report collects the team's Intro and Q1–Q7 sections. Zihang Yu's Q1–Q3 contribution includes a [PDF for team integration](archive/q1-q3-handoff/Q1_Q3_final_contribution.pdf) and [poster figures/captions](archive/q1-q3-handoff/Q1_Q3_poster_text.md); the teammate assembling the group deliverables will produce the complete final PDF and poster. The Milestone 3 record in [`M3_report.md`](M3_report.md) is unchanged.
 
 **Run:** `npm ci` then `npm run dev` from the repository root, and open `/questions/intro` and `/questions/q1` through `/questions/q7` at the printed local address. See the [README](../README.md#how-to-run-the-d3-visualizations-milestone-3).
 

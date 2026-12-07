@@ -13,7 +13,7 @@ from reportlab.lib.pagesizes import letter
 from PIL import Image as PILImage
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'output/pdf/Q1_Q3_final_contribution.pdf'
+OUT=ROOT/'docs/archive/q1-q3-handoff/Q1_Q3_final_contribution.pdf'
 OUT.parent.mkdir(parents=True, exist_ok=True)
 DATA=json.loads((ROOT/'docs/final/q123_metrics.json').read_text(encoding='utf-8'))
 GREEN=colors.HexColor('#193c34'); MUTED=colors.HexColor('#527264'); LIGHT=colors.HexColor('#edf3df')

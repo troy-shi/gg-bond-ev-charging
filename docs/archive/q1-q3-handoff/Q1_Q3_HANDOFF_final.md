@@ -4,12 +4,12 @@ Owner: Zihang Yu (zy3493). This contribution covers Q1–Q3. A teammate is respo
 
 ## Files to use
 
-- Six-page contribution PDF: [`Q1_Q3_final_contribution.pdf`](../../output/pdf/Q1_Q3_final_contribution.pdf). It includes the problem background, answers to the three questions through visualizations, limitations, individual workload, AI disclosure and links. This is the Q1–Q3 component for integration into the complete group submission.
-- Team M4 report: [`M4_report.md`](../M4_report.md). The Q1–Q3 sections and the owner's contribution/AI subsections have been added alongside the other members' existing sections.
+- Six-page contribution PDF: [`Q1_Q3_final_contribution.pdf`](Q1_Q3_final_contribution.pdf). It includes the problem background, answers to the three questions through visualizations, limitations, individual workload, AI disclosure and links. This is the Q1–Q3 component for integration into the complete group submission.
+- Team M4 report: [`M4_report.md`](../../M4_report.md). The Q1–Q3 sections and the owner's contribution/AI subsections have been added alongside the other members' existing sections.
 - Reusable report text: [`Q1_Q3_report_text.md`](Q1_Q3_report_text.md).
 - Poster text, captions and source/AI notices: [`Q1_Q3_poster_text.md`](Q1_Q3_poster_text.md).
-- Five figures: [`figures/`](figures/), each supplied as SVG and a 2400-pixel-wide PNG. Prefer SVG for scaling. A PNG supports an approximately 8-inch-wide placement at 300 DPI. The poster assembler handles the full poster's CMYK conversion, dimensions and rigid mounting.
-- Dashboard screenshots: [`screenshots/`](screenshots/). These document the running pages. Use the standalone figures for clearer poster labels.
+- Five figures: [`figures/`](../../final/figures/), each supplied as SVG and a 2400-pixel-wide PNG. Prefer SVG for scaling. A PNG supports an approximately 8-inch-wide placement at 300 DPI. The poster assembler handles the full poster's CMYK conversion, dimensions and rigid mounting.
+- Dashboard screenshots: [`screenshots/`](../../final/screenshots/). These document the running pages. Use the standalone figures for clearer poster labels.
 
 ## Final changes
 
@@ -27,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-Open the Local URL printed in the terminal and visit Q1, Q2 and Q3. On Windows, the root-level `start-q1-q3.cmd` is an optional launcher. Run the charts through the local server.
+Open the Local URL printed in the terminal and visit Q1, Q2 and Q3. Run the charts through the local server.
 
 ```text
 npm test

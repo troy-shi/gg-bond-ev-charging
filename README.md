@@ -16,18 +16,22 @@ The team planned and reviewed the milestone together. Some files were committed 
 
 A D3 visual narrative on how public EV charging supply is distributed across the 50 states and DC: where it is, how it compares with population, when today's stations were recorded as opening, which charging levels, networks and connectors exist, how supply relates to income and rurality, and which counties may merit a closer look.
 
-- **Final/Milestone 4 report:** [`docs/M4_report.md`](docs/M4_report.md) — Q1–Q7 answers and member contributions/disclosures.
-- **Q1–Q3 PDF contribution (for team integration):** [`output/pdf/Q1_Q3_final_contribution.pdf`](output/pdf/Q1_Q3_final_contribution.pdf).
-- **Q1–Q3 poster figures and captions:** [`docs/final/Q1_Q3_poster_text.md`](docs/final/Q1_Q3_poster_text.md). The complete group PDF and poster are assembled separately by a teammate.
+- **Live dashboard:** https://troy-shi.github.io/gg-bond-ev-charging/ — Intro and Q1–Q7.
+- **Poster and report figures:** [`docs/final/figures/`](docs/final/figures/)
+- **Milestone 4 report:** [`docs/M4_report.md`](docs/M4_report.md) — Q1–Q7 answers and member contributions/disclosures.
 - **Milestone 3 report (D3 first draft):** [`docs/M3_report.md`](docs/M3_report.md) — Intro and Q1–Q7 implemented.
 - **Milestone 2 report:** [`docs/M2_report.md`](docs/M2_report.md)
 - **Milestone 1 proposal:** [`docs/M1_proposal.docx`](docs/M1_proposal.docx) (Word file, as submitted)
 - **Sketches:** [`sketches/`](sketches/)
-- **Observable notebooks:** _none yet_ (if added, list each URL here with its purpose; notebooks will be public or unlisted)
+- **Archived Q1–Q3 handoff files:** [`docs/archive/q1-q3-handoff/`](docs/archive/q1-q3-handoff/) — how Q1–Q3 were passed to the teammate assembling the group deliverables.
+- **Observable notebooks:** none; the dashboard is an Observable Framework site whose source is in `src/`.
 
 ## Repository layout
 
 ```
+src/                          dashboard source: pages (src/questions/), D3 components, browser data
+tests/                        node --test regression tests for every page
+.github/workflows/deploy.yml  builds the site and publishes it to GitHub Pages
 scripts/00_download.sh        downloads every raw dataset into data/raw/
 scripts/01_build_tables.py    cleaning, county spatial join, all processed tables, QA report
 scripts/02_make_samples.py    sample tables + headline numbers used in the report (docs/samples/)
@@ -37,12 +41,14 @@ scripts/sketch_render/       local renderer that exports those layouts to PNG
 data/raw/                     raw downloads (git-ignored; recreate with 00_download.sh)
 data/processed/               processed CSVs, qa_report.json, snapshot_metadata.json
 docs/                         milestone reports and generated sample tables
+docs/final/                   exported poster/report figures and Q1–Q3 metrics
+docs/archive/                 archived team handoff files
 sketches/                     sketches for the storyboard, intro, and Q1–Q7 (PNG)
 ```
 
-## How to run the D3 visualizations (Milestone 3)
+## How to run the dashboard
 
-The final pages are online at https://troy-shi.github.io/gg-bond-ev-charging/, with no installation needed. To run them locally instead: these commands run the current final pages as well as the original Framework setup. Requires Node.js 18+ and npm. From the repository root:
+The final pages are online at https://troy-shi.github.io/gg-bond-ev-charging/, with no installation needed. To run them locally instead, with Node.js 18+ and npm, from the repository root:
 
 ```bash
 npm ci
@@ -62,7 +68,7 @@ Open the Local URL printed in the terminal (normally `http://127.0.0.1:3000`). T
 | `/questions/q6` | Income and rural–urban context | [`q6.js`](src/components/q6.js) |
 | `/questions/q7` | Adjustable county screening with income margin of error | [`q7.js`](src/components/q7.js) |
 
-Frozen browser data is in `src/data/`; **no AFDC/ACS download or API key is needed**. Initial npm install/build may need internet access. Q1–Q3 retain the M2 snapshot and definitions. On Windows, these commands work in PowerShell; `start-q1-q3.cmd` is an optional double-click launcher.
+Frozen browser data is in `src/data/`; **no AFDC/ACS download or API key is needed**. Initial npm install/build may need internet access. Q1–Q3 retain the M2 snapshot and definitions. On Windows, these commands work in PowerShell.
 
 ```bash
 npm test            # regression tests, including Q2 linked interactions
@@ -70,16 +76,15 @@ npm run build       # production site in dist/
 npm run data:q123   # optional: recopy frozen tables and validate joins/totals
 ```
 
-The [M3 report](docs/M3_report.md) includes screenshots, findings, limitations and the detailed [Milestone 3 AI-use statement](docs/M3_report.md#ai-use-statement). See [`docs/Q1_Q3_HANDOFF.md`](docs/Q1_Q3_HANDOFF.md) for the archived Milestone 3 review/submission instructions in English.
+The [M3 report](docs/M3_report.md) includes screenshots, findings, limitations and the detailed [Milestone 3 AI-use statement](docs/M3_report.md#ai-use-statement). The archived Milestone 3 review/submission instructions for Q1–Q3 are in [`docs/archive/q1-q3-handoff/`](docs/archive/q1-q3-handoff/Q1_Q3_HANDOFF_M3.md).
 
 ## Final Q1–Q3 contribution and exports
 
 Zihang Yu's final contribution is on branch [`q1-q3-final`](https://github.com/troy-shi/gg-bond-ev-charging/tree/q1-q3-final). Its M4 sections state each question, visualization, answer and limitations. Q2 additionally exposes population-MOE rate sensitivity while retaining the original point-estimate ranks.
 
-- [`output/pdf/Q1_Q3_final_contribution.pdf`](output/pdf/Q1_Q3_final_contribution.pdf): six-page English contribution, not the complete team submission.
-- [`docs/final/figures/`](docs/final/figures/): five D3 SVG figures and 2400-pixel PNG copies for a teammate's poster.
-- [`docs/final/Q1_Q3_poster_text.md`](docs/final/Q1_Q3_poster_text.md): findings, captions, cautions and source/AI notices.
-- [`docs/final/Q1_Q3_HANDOFF.md`](docs/final/Q1_Q3_HANDOFF.md): English integration instructions and a short presentation script.
+- [`Q1_Q3_final_contribution.pdf`](docs/archive/q1-q3-handoff/Q1_Q3_final_contribution.pdf) (archived): six-page English contribution, not the complete team submission.
+- [`docs/final/figures/`](docs/final/figures/): five D3 SVG figures and 2400-pixel PNG copies, used in the poster and report.
+- [`Q1_Q3_poster_text.md`](docs/archive/q1-q3-handoff/Q1_Q3_poster_text.md) and [`Q1_Q3_HANDOFF_final.md`](docs/archive/q1-q3-handoff/Q1_Q3_HANDOFF_final.md) (archived): poster captions and source/AI notices; integration instructions and a short presentation script.
 - [`docs/final/q123_metrics.json`](docs/final/q123_metrics.json): values recalculated from the frozen tables, not manually retyped headline data.
 
 Regenerate metrics and vector figures with `npm run export:q123`. The committed PNGs suffice to rebuild the contribution PDF: `python -m pip install reportlab pillow`, then `python scripts/build_q123_pdf.py`. Optional PNG regeneration is documented with the poster assets; it uses Playwright and a fresh browser context. PDF generation does not need Playwright. Viewing the dashboard needs neither Python nor the optional export dependencies.
@@ -96,8 +101,9 @@ Regenerate metrics and vector figures with `npm run export:q123`. The committed 
 | M2 | [`4c02c50049ac57b21d004c7d83e5f8119b7d3e47`](https://github.com/troy-shi/gg-bond-ev-charging/tree/4c02c50049ac57b21d004c7d83e5f8119b7d3e47) | [`docs/M2_report.md`](docs/M2_report.md), original sketches and pipeline |
 | M3 retained record, including Nov 18 corrections | [`a94db6e872da845a58b4e0651a4bb2f6f0434b4f`](https://github.com/troy-shi/gg-bond-ev-charging/tree/a94db6e872da845a58b4e0651a4bb2f6f0434b4f) | [`docs/M3_report.md`](docs/M3_report.md), Intro and Q1–Q7 first-draft code |
 | M4 / final Q1–Q3 contribution | [`q1-q3-final`](https://github.com/troy-shi/gg-bond-ev-charging/tree/q1-q3-final), based on teammate integration commit `17480ea` | [`docs/M4_report.md`](docs/M4_report.md), Q1–Q3 PDF and poster components |
+| M5 / final | `main`, deployed as the [live dashboard](https://troy-shi.github.io/gg-bond-ev-charging/) | Final summary report and poster |
 
-The final group integrator should record the merged submission commit/tag and add the complete group PDF/poster. M2 and M3 reports are retained unchanged by the Q1–Q3 final update.
+M2 and M3 reports are retained unchanged.
 
 ## Rebuild the original data pipeline (optional)
 
